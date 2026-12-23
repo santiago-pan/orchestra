@@ -30,7 +30,10 @@ nav h2:first-of-type{margin-top:4px}
 .song time{grid-row:1;grid-column:2;color:var(--muted);font:12px/23px ui-monospace,Menlo,monospace}
 .song[aria-current=true]{background:#ffffff12}
 .song[aria-current=true] b,.song[aria-current=true] time{color:var(--gold)}
-#through{display:flex;align-items:center;gap:9px;margin:22px 12px 18px;color:var(--muted);font-size:13px;cursor:pointer}
+#through{position:relative;color:var(--muted)}
+#through[aria-pressed=true]{color:var(--gold)}
+#through[aria-pressed=true]:after{content:'';position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.song:has(+#credits){margin-bottom:18px}
 #credits{margin:auto 6px 0;align-self:flex-start;color:var(--muted);font-size:13px}
 main{grid-area:2/2;display:flex;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;padding:22px 32px 20px}
 .title{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
@@ -111,8 +114,8 @@ main:fullscreen{background:#0d0907}
 </style></head>
 <body>
 <header><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" stroke="#fac786" stroke-width="2.4" stroke-linecap="round"><path d="M2 14v4m5-9v14m5-18v22m5-25v28m5-23v18m5-15v12m5-8v4"/></svg>Orchestra</div>
-<div id="look" role="group" aria-label="How to see the orchestra"><button data-look="stage" title="Dots, seen from above">Stage</button><button data-look="live" title="In three dimensions, in the concert hall">Live</button></div>
-<div id="rooms" role="group" aria-label="Where the orchestra plays"><button data-room="room">Small room</button><button data-room="hall">Concert hall</button></div></header>
+<div id="look" role="group" aria-label="How to see the orchestra"><button data-look="live" title="In three dimensions, in the concert hall">Live</button><button data-look="stage" title="Dots, seen from above">Stage</button></div>
+<div id="rooms" role="group" aria-label="Where the orchestra plays"><button data-room="hall">Concert hall</button><button data-room="room">Small room</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
 <div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
@@ -123,10 +126,11 @@ main:fullscreen{background:#0d0907}
 <button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24" width="23" height="23"><path fill="currentColor" d="M6 3L22 12L6 21Z"/></svg></button>
 <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 4H18V20H21ZM4 4L17 12L4 20Z"/></svg></button>
 <span class="clock" id="clock">0:00</span><input id="seek" type="range" min="0" value="0" step=".01" aria-label="Position"><span class="clock" id="duration"></span>
+<button id="through" aria-pressed="true" aria-label="Go on to the next song" title="Go on to the next song"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 5H18M3 11H18M3 17H10"/><path fill="currentColor" d="M14 13.5L22 18L14 22.5Z"/></svg></button>
 <input id="volume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume"></div>
 <p id="message" role="status"></p>
 </main>
-<nav aria-label="Songs"><label id="through"><input type="checkbox" checked>Go on to the next song</label><button id="credits">Credits</button></nav>
+<nav aria-label="Songs"><button id="credits">Credits</button></nav>
 <dialog aria-label="Credits"><div><span class="small">Credits</span><button id="close">Close ×</button></div><p id="credit"></p></dialog>
 <script id="songs" type="application/json">/*SONGS*/</script>
 <script>/*STAGE*/</script>
@@ -209,7 +213,7 @@ function drop(a){
   a.pause();a.song=null;a.removeAttribute('src');a.load();
 }
 // ear is the recording that sounds now. The other seats belong to the live view.
-let seat=kept('seat')||'seat',ear='hall',changing=0,lead=.085;
+let seat='seat',ear='hall',changing=0,lead=.085;
 const wanted=to=>to==='room'?'room':look==='live'&&song?.seats?.[seat]?seat:'hall';
 const active=()=>sound[ear],room=()=>song.rooms[place];
 // The clock of the hall version runs the stage in both rooms.
@@ -278,10 +282,8 @@ async function see(){
       const button=(d,name,hint,go)=>{const b=document.createElement('button');b.textContent=name;b.title=hint;b.onclick=go;d.append(b);return b};
       const seats=row('Your seat, for the sound and the view'),more=row('Camera');
       for(const [id,s] of Object.entries(live.seats))button(seats,s.name,'Watch and listen from here',()=>sit(id)).dataset.seat=id;
-      for(const [id,name] of Object.entries(live.views))button(more,name,'Moves the camera. The sound stays at your seat.',()=>{live.view(id);keep('view',id)}).dataset.view=id;
+      for(const [id,name] of Object.entries(live.views))button(more,name,'Moves the camera. The sound stays at your seat.',()=>live.view(id)).dataset.view=id;
       if(document.fullscreenEnabled)button(more,'Full screen','',full);
-      if(!live.seats[seat])seat='seat';
-      live.view(live.views[kept('view')]?kept('view'):seat);
     }
     live.song(mine.stage,desks);live.of=mine;$('#wait').hidden=true;
   }catch(e){
@@ -299,6 +301,8 @@ if(keys)for(const [name,act] of [['play',()=>{if(song&&!playing)start()}],['paus
 async function choose(i,go){
   const mine=++turn;
   stop();index=(i+songs.length)%songs.length;song=null;
+  // Every song begins in the best seat. A change of seat still on its way belongs to the song before.
+  changing++;seat='seat';live?.view(seat);
   const s=songs[index];
   keep('song',s.id);
   // The bare address stays as it is until a song is chosen.
@@ -334,7 +338,7 @@ async function move(to){
   await hear(to,.25);
 }
 // Go to a seat of the hall. The view moves at once, and the sound follows as soon as it is ready.
-function sit(name){seat=name;keep('seat',name);keep('view',name);live.view(name);hear(place,.6)}
+function sit(name){seat=name;live.view(name);hear(place,.6)}
 // Fade over to the recording for this room and the present seat.
 async function hear(to,seconds){
   const mine=song,order=++changing,next=wanted(to);
@@ -379,7 +383,7 @@ async function hear(to,seconds){
 }
 // Someone may still be holding the slider at the very end.
 let held=false;
-function over(){if($('#through input').checked&&index<songs.length-1)choose(index+1,true);else{playing=false;show()}}
+function over(){if($('#through').getAttribute('aria-pressed')==='true'&&index<songs.length-1)choose(index+1,true);else{playing=false;show()}}
 for(const [name,a] of Object.entries(sound)){
   a.addEventListener('ended',()=>{if(name===ear&&playing&&!held)over()});
   // A phone call, or music in another tab
@@ -388,10 +392,10 @@ for(const [name,a] of Object.entries(sound)){
 
 let group='';
 for(const [i,s] of songs.entries()){
-  if(s.group!==group){const h=document.createElement('h2');h.textContent=group=s.group;$('#through').before(h)}
+  if(s.group!==group){const h=document.createElement('h2');h.textContent=group=s.group;$('#credits').before(h)}
   const b=s.button=document.createElement('button');b.className='song';
   const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=s.composer;s.time=document.createElement('time');
-  b.append(title,s.time,by);b.onclick=()=>choose(i,true);$('#through').before(b);
+  b.append(title,s.time,by);b.onclick=()=>choose(i,true);$('#credits').before(b);
 }
 for(const b of document.querySelectorAll('#rooms button'))b.onclick=()=>move(b.dataset.room);
 const toggle=()=>{if(song&&!$('#play').disabled)playing?stop():start()};
@@ -403,6 +407,7 @@ $('#seek').onchange=e=>{
   if(playing&&t>=room().duration-.05)return over();
   jump(t);if(playing&&active().paused)start();
 };
+$('#through').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
 $('#volume').value=volume;$('#volume').oninput=e=>{volume=+e.target.value;keep('volume',volume);clearInterval(active().fading);active().volume=volume};
 // Someone changed the address by hand, or followed a link to another song on this page.
 addEventListener('hashchange',()=>{const i=linked();if(i>=0&&i!==index)choose(i,playing)});
