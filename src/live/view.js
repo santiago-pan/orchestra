@@ -59,10 +59,12 @@ function makeLive(canvas){
     const far=Math.hypot(x,y+3),d=wide?3.1+size*.75:2.15,ux=-x/far,uy=(-3-y)/far;
     shot([x+ux*d+(wide?0:.25*Math.sign(ux||1)),y+uy*d,h+(wide?2.55:1.95)],[x,y,h+(wide?.95:1.12)],wide?46:38);
   }
+  // A harp hides its strings and most of its player from the front.
+  function beside(x,y,h){const a=Math.atan2(-3-y,-x)-1.05;shot([x+2.7*Math.cos(a),y+2.7*Math.sin(a),h+1.75],[x+.3*Math.cos(a+1.05),y+.3*Math.sin(a+1.05),h+1.02],40)}
   function aim(t){
     if(focus){
       if(focus===house.conductor)return shot([focus.x+1.5,focus.y+3.1,2.35],[focus.x,focus.y,1.55],36);
-      const [x,y,h]=focus.place;return near(x,y,h+(focus.stands?.35:0),0,false);
+      const [x,y,h]=focus.place;if(focus.name==='Harp')return beside(x,y,h);return near(x,y,h+(focus.stands?.35:0),0,false);
     }
     const small=(info.scale??1)<1;
     if(mode==='above')return shot(small?[0,-3.4,6.4]:[0,-3.2,12.8],small?[0,.2,.4]:[0,5.2,0],small?44:52);
@@ -71,6 +73,7 @@ function makeLive(canvas){
       if(what==='conductor'&&house.conductor)return shot([1.8-1.1*u,3.5,2.5],[0,-.3,1.5],38);
       if(what!=='wide'&&what!=='conductor'){
         const list=house.players.filter(p=>p.name===what),[x,y,h]=middle(what),size=Math.max(...list.map(p=>Math.hypot(p.place[0]-x,p.place[1]-y)));
+        if(what==='Harp'){beside(x,y,h);goal.p.x+=.5*(u-.5);return}
         near(x,y,h+(list[0].stands?.3:0),Math.min(size,3),list.length>1||list[0].stands);goal.p.x+=.5*(u-.5);return;
       }
       return shot([2.2*(u-.5),small?-3.6:-5.1,small?2.5:3.5],small?[0,.3,.9]:[0,4.2,1.1],small?46:54);

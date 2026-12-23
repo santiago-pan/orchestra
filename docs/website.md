@@ -16,6 +16,8 @@ Other LilyPond files need more care: [scores/winter.py](../scores/winter.py) rea
 
 When there is only a printed score, write it out in the shorthand of [src/shorthand.py](../src/shorthand.py), which refuses a bar that does not add up, a tie that leads nowhere or a slur left open. [Morning Mood](../scores/source/Grieg_Op.46_1.txt) was made this way, and [scores/grieg.py](../scores/grieg.py) times it from a recording. So was [In the Hall of the Mountain King](../scores/source/Grieg_Op.46_4.txt), in 4/4 and with the whole percussion, timed in [scores/king.py](../scores/king.py).
 
+An engraved file can have slips of its own. The scene from *Swan Lake* was compared with the score printed in 1900, and [scores/swan.py](../scores/swan.py) lists every note it puts right, so that the file itself stays as it was published. It also lets the strings of the harp ring on.
+
 ## Links to a song
 
 Every song has an address made from its id. Online it is `/brahms-3`; from the disk it is `Orchestra.html#brahms-3`. Both forms work in both places. The address follows the song that is chosen, and an unknown one opens the page as usual. [web.py](../web.py) also writes the page once for each song in `dist/pages`, so that a shared link shows its title, and [deploy.sh](../deploy.sh) puts them online without `.html`. An id in [library.json](../library.json) is therefore a public address: do not change it later.

@@ -74,6 +74,14 @@ https://s9.imslp.org/files/imglnks/usimg/a/ac/IMSLP02017-Grieg_-_Peer_Gynt_Suite
 Its timing was measured from the Musopen Symphony recording, public domain. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg
 
+Tchaikovsky • Swan Lake, Act II, No. 10, Scene, as in the suite Op. 20a, engraved by Eugene Gajewski, 2024, CC0 1.0, IMSLP #917974
+https://imslp.org/wiki/Swan_Lake_(suite),_Op.20a_(Tchaikovsky,_Pyotr)
+The file is stored unchanged as scores/source/Tchaikovsky_Op.20a_1.mxl. It was checked against the full score printed by Jurgenson in 1900,
+IMSLP #247444, public domain, and the notes corrected from it are listed in scores/swan.py.
+Its timing was measured from two public domain recordings, the second by John Barbirolli and the London Philharmonic, 1933. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Swan_Lake_Op.20_-_Act_II_Pt.1.ogg
+https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.10._Sc%C3%A8ne.ogg
+
 Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
 https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
 https://creativecommons.org/licenses/by/3.0/

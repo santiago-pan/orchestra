@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import grieg, king, summer as vivaldi
+from scores import grieg, king, summer as vivaldi, swan
 from scores.engraved import Piece
 from src.score import ROOT
 
@@ -88,9 +88,15 @@ def mountain():
             (50,'Full orchestra'),(58,'Higher'),(66,'The chase'),(74,'Crashes'),(86,'Drum roll')],
         credits=king.CREDITS)
 
+def lake():
+    return Piece('Scene from Swan Lake','Pyotr Ilyich Tchaikovsky  /  Act II  ·  Op. 20',swan.score(),None,beat=1,clock=swan.clock(),
+        balance={'Horn':-3,'Timpani':-1,'Violins':8.5,'Violins II':5,'Harp':-6.5},range=.92,leads=swan.LEADS,
+        chapters=[(1,'Harp'),(2,'Oboe'),(19,'Horns'),(26,'Strings'),(34,'Climbing'),(48,'The descent'),(52,'Full orchestra'),(60,'Echoes'),(68,'Last shiver')],
+        credits=swan.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
-    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain)}
+    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake)}
 
 def make(piece, out, concert):
     parts,shapes = piece.score()
