@@ -68,6 +68,16 @@ class SoundTests(unittest.TestCase):
         self.assertLess(level(loud,.5,1.5)-level(soft,.5,1.5),4)
         self.assertLess(level(loud,2,2.4),level(loud,1.1,1.5)-20)
 
+    def test_a_released_key_leaves_no_other_note_behind(self):
+        # There is a recording for every second key. The keys between borrow one, and its ring has to be tuned too.
+        for pitch in (55,67,69,75):
+            x = play('Harpsichord',[Note(.5,.7,pitch,100)])[round(.74*RATE):round(1.04*RATE)]
+            wave = np.abs(np.fft.rfft(x*np.hanning(len(x)),1<<18))
+            def tone(p):
+                at = [440*2**((p-69)/12)*h*(1<<18)/RATE for h in (1,2,3)]
+                return np.sqrt(sum(wave[round(f*.98):round(f*1.02)].max()**2 for f in at))
+            self.assertGreater(20*np.log10(tone(pitch)/tone(pitch-1)),6,pitch)
+
     def test_the_oboe_has_vibrato_and_a_full_tone(self):
         x = phrasing.play_line('Oboe',[Note(.5,3.5,71,75)],4*RATE,RATE,np.random.default_rng(1),source)
         f = 440*2**(2/12)

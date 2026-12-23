@@ -148,8 +148,11 @@ def harpsichord(notes, frames, rng):
         y = np.interp(np.arange(count)*ratio,np.arange(len(x)),x)*np.exp(-np.maximum(0,t-held)/.055)
         y[-240:] *= np.linspace(1,0,len(y[-240:]))
         mono[a:a+count] += y*level
-        _,path,_ = min(CATALOG['harpsichord release'],key=lambda r:abs(r[0]-n.pitch))
+        # The string still sounds a little as the jack falls, so this is tuned to the note as well.
+        root,path,_ = min(CATALOG['harpsichord release'],key=lambda r:abs(r[0]-n.pitch))
         off = string(ROOT/'samples'/path)
+        ratio *= 2**((key-root)/12)
+        off = np.interp(np.arange(int((len(off)-1)/ratio))*ratio,np.arange(len(off)),off)
         b = a+round(held*RATE)
         off = off[:max(0,frames-b)]
         mono[b:b+len(off)] += off*level
