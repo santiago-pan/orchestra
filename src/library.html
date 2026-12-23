@@ -111,7 +111,7 @@ main:fullscreen{background:#0d0907}
 <div id="rooms" role="group" aria-label="Where the orchestra plays"><button data-room="room">Small room</button><button data-room="hall">Concert hall</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
-<div class="links"><button id="link" title="Copy a link that opens this song" hidden>Copy link</button><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a><button id="credits">Credits</button></div></div>
+<div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a><button id="credits">Credits</button></div></div>
 <div id="stage"><canvas role="img" aria-label="The orchestra on stage seen from above. A dot lights up while its player plays."></canvas><canvas id="live" tabindex="0" role="img" aria-label="The orchestra playing in a concert hall, seen from the audience. Drag to look around and scroll to zoom." hidden></canvas><div id="wait" role="status" hidden>Opening the hall…</div><div id="views" role="group" aria-label="Where to watch from" hidden></div><span id="who" hidden></span></div>
 <div id="chapters"></div>
 <div class="transport">
@@ -402,14 +402,6 @@ $('#seek').onchange=e=>{
 $('#volume').value=volume;$('#volume').oninput=e=>{volume=+e.target.value;keep('volume',volume);clearInterval(active().fading);active().volume=volume};
 // Someone changed the address by hand, or followed a link to another song on this page.
 addEventListener('hashchange',()=>{const i=linked();if(i>=0&&i!==index)choose(i,playing)});
-if(location.protocol.startsWith('http')&&navigator.clipboard){
-  const b=$('#link');b.hidden=false;
-  b.onclick=async()=>{
-    try{await navigator.clipboard.writeText(new URL(address(songs[index].id),location.href).href);b.textContent='Link copied'}
-    catch{b.textContent='Could not copy'}
-    clearTimeout(b.back);b.back=setTimeout(()=>{b.textContent='Copy link'},1800);
-  };
-}
 $('#credits').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();
 document.onkeydown=e=>{
   if($('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;

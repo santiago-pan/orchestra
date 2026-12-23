@@ -61,7 +61,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Purcell** | *The Cold Song* from *King Arthur*, for strings and horn | 51 | 2:08 |
 | **attr. Purcell** | *Ground in C minor*, excerpts for string quartet | 4 | 1:58 |
 
-Every piece has its own address, such as [orchestra.pancarneiro.com/summer](https://orchestra.pancarneiro.com/summer). **Copy link**, beside the title, gives you the one that is open.
+Every piece has its own address, such as [orchestra.pancarneiro.com/summer](https://orchestra.pancarneiro.com/summer). The address bar follows the song that is open.
 
 <details>
 <summary><strong>Keyboard controls</strong></summary>
