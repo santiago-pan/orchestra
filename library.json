@@ -1,0 +1,20 @@
+[
+ {"id": "fate", "title": "Symphony No. 5: Opening", "composer": "Ludwig van Beethoven", "about": "The famous first movement, complete with its repeat",
+  "group": "Well known", "hall": {"folder": "Fate-Hall"}, "room": {"folder": "Fate"}},
+ {"id": "beethoven-5", "title": "Symphony No. 5: Finale", "composer": "Ludwig van Beethoven", "about": "The hushed scherzo returns and breaks into the finale",
+  "group": "Well known", "hall": {"folder": "Fifth-Concert-Oboe", "audio": "Concert.m4a", "starts": 34}, "room": {"folder": "Fifth-Oboe"}},
+ {"id": "allegretto", "title": "Symphony No. 7: Allegretto", "composer": "Ludwig van Beethoven", "about": "The solemn march of the second movement, complete",
+  "group": "Well known", "hall": {"folder": "Allegretto-Hall"}, "room": {"folder": "Allegretto"}},
+ {"id": "brahms-3", "title": "Symphony No. 3: Poco allegretto", "composer": "Johannes Brahms", "about": "The third movement, complete",
+  "group": "Well known", "hall": {"folder": "Brahms-3-Hall"}, "room": {"folder": "Brahms-3"}},
+ {"id": "brandenburg-3", "title": "Brandenburg Concerto No. 3", "composer": "Johann Sebastian Bach", "about": "The first movement, complete, for nine strings, bass and harpsichord",
+  "group": "Well known", "hall": {"folder": "Brandenburg-3-Hall"}, "room": {"folder": "Brandenburg-3"}},
+ {"id": "morning-mood", "title": "Morning Mood", "composer": "Edvard Grieg", "about": "Peer Gynt, the opening minute",
+  "group": "Well known", "hall": {"folder": "Morning-Oboe"}, "room": {"folder": "Morning-Room-Oboe"}},
+ {"id": "fur-elise", "title": "Für Elise", "composer": "Ludwig van Beethoven", "about": "The opening theme, arranged for orchestra",
+  "group": "Well known", "hall": {"folder": "Elise-Hall-Oboe"}, "room": {"folder": "Elise-Oboe"}},
+ {"id": "cold-song", "title": "The Cold Song", "composer": "Henry Purcell", "about": "From King Arthur, for strings and horn",
+  "group": "Well known", "hall": {"folder": "Cold-Whole-Hall"}, "room": {"folder": "Cold-Whole"}},
+ {"id": "ground", "title": "Ground in C minor", "composer": "Attributed to Henry Purcell", "about": "Excerpts, for string quartet",
+  "group": "Well known", "hall": {"folder": "Ground-Hall"}, "room": {"folder": "Ground"}}
+]

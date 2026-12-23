@@ -1,0 +1,87 @@
+"""Well-known pieces from engraved scores. Run one in both rooms with python -m scores.repertoire fate.
+
+Every score is from OpenScore Orchestra (CC0) in scores/source. See engraved.py for what each choice means.
+"""
+import argparse
+from pathlib import Path
+
+from scores.common import publish
+from scores.engraved import Piece
+from src.score import ROOT
+
+SCORE = 'Score: OpenScore Orchestra, edited by Mark Gotham and others, from {}. CC0 1.0\nhttps://github.com/MarkGotham/Hauptstimme\n'
+
+def fate():
+    return Piece('Symphony No. 5, first movement','Ludwig van Beethoven  /  Allegro con brio','Beethoven_Op.67_1.mxl',
+        # Beethoven asks for 216. Most orchestras are a little steadier.
+        {1:196,(5,1.9):196,6:206,59:204,63:201,94:208,124:209,125:204,196:203,228:206,(267,1.9):200,
+         268:66,(268,9.9):60,269:206,303:204,346:208,374:211,(478,1.9):206,479:200,(482,1.9):200,483:208,491:211,502:204},
+        beat=2,holds={2:1.0,5:1.5,21:1.1,24:1.4,128:1.3,249:1.1,252:1.6,268:.8,479:1.2,482:1.7},
+        leads=[('Clarinet',1,5,-4),('Clarinet 2',1,5,-4),('Bassoon 1',303,306,3),('Oboe 1',268,268,3)],
+        chapters=[(1,'The motif'),(59,'Horn call'),(63,'Second theme'),(1,'Repeat',2),(125,'Development'),(248,'Return'),
+            (268,'Oboe alone'),(374,'Coda')],
+        credits=f"""Ludwig van Beethoven (1770-1827), Symphony No. 5 in C minor, Op. 67
+First movement, Allegro con brio, complete with its repeat.
+{SCORE.format('the edition at IMSLP #575952')}""")
+
+def allegretto():
+    return Piece('Symphony No. 7, second movement','Ludwig van Beethoven  /  Allegretto','Beethoven_Op.92_2.mxl',
+        # Beethoven asks for 76. Most orchestras are slower.
+        {1:62,3:66,75:67,101:67,102:70,138:70,150:67,183:68,214:67,225:70,247:68,255:67,270:65,275:60,(277,1):52,(278,1.9):48},
+        beat=1,range=.85,arco={'Violin 2':183},pluck=(255,274),
+        leads=[('Clarinet 1',102,138,3),('Bassoon 1',102,138,2),('Flute 1',150,173,2),
+            ('Violin 2',27,50,2.5),('Violoncello 1',27,50,-1),('Violoncello 2',27,74,-2),('Violoncello 1',51,74,-2),('Violin 1',51,74,1)],
+        chapters=[(1,'Opening chord'),(3,'The march'),(27,'Second violins'),(51,'First violins'),(75,'Full orchestra'),(102,'In A major'),
+            (150,'The march returns'),(183,'Fugue'),(225,'A major again'),(255,'Last bars')],
+        credits=f"""Ludwig van Beethoven (1770-1827), Symphony No. 7 in A major, Op. 92
+Second movement, Allegretto, complete.
+{SCORE.format('the edition at IMSLP #06800')}Two corrections: the second violins take up the bow again at bar 183, and the strings are plucked in bars 255-274. The transcription leaves out both.""")
+
+def brahms():
+    return Piece('Symphony No. 3, third movement','Johannes Brahms  /  Poco allegretto','Brahms_Op.90_3.mxl',
+        {1:40,2:42,12:41,13:42,(24,1):40,25:42,(40,1):39,42:42,(54,.9):38,55:43,78:41,93:41,97:39,(100,.9):35,101:40,102:42,(112,1):41,
+         113:42,(140,1):39,142:42,150:43,157:41,162:38,164:36,165:34,(166,.9):34},
+        beat=.5,holds={100:.9},dynamics={('Violin 1',13):'mp'},
+        leads=[('Violoncello',1,12,5),('Violin 1',42,54,-2),('Flute 1',41,52,3),('Oboe 1',41,52,3),
+            ('Horn 1',101,112,4),('Oboe 1',113,124,5),('Bassoon 1',125,128,4),('Clarinet 1',127,132,4),('Violin 1',141,151,5),('Violoncello',141,151,3)],
+        chapters=[(1,'Cellos'),(13,'Violins'),(25,'Dialogue'),(41,'Horn and winds'),(55,'Middle section'),(101,'Horn alone'),(113,'Oboe'),
+            (125,'Bassoon and clarinet'),(141,'Violins return'),(153,'Close')],
+        credits=f"""Johannes Brahms (1833-1897), Symphony No. 3 in F major, Op. 90
+Third movement, Poco allegretto, complete.
+{SCORE.format('the edition at IMSLP #317593')}One correction: the first violins enter softly at bar 13, mezza voce, where the transcription has forte.""")
+
+def brandenburg():
+    seats = {f'{name} {i+1}':(desk,i) for name,desk in (('Violin','Violins'),('Viola','Violas'),('Violoncello','Cellos')) for i in range(3)}
+    return Piece('Brandenburg Concerto No. 3, first movement','Johann Sebastian Bach  /  Allegro','Bach_BWV.1048_1.mxl',
+        {1:94,134:94,136:90,137:74},beat=1,holds={137:.8},divided=True,seats=seats|{'Violone':('Double bass',0),'Harpsichord':('Harpsichord',0)},
+        balance={'Violins':4.5,'Violas':1.5,'Cellos':-1,'Double bass':-1,'Harpsichord':-5},
+        # The opening theme in the lower strings
+        leads=[(f'Viola {i}',20,21,3) for i in (1,2,3)]+[(f'Violoncello {i}',33,36,3) for i in (1,2,3)],
+        chapters=[(1,'Opening theme'),(20,'Violas'),(33,'Cellos'),(79,'Second violins'),(107,'Theme returns'),(127,'Last return')],
+        credits=f"""Johann Sebastian Bach (1685-1750), Brandenburg Concerto No. 3 in G major, BWV 1048
+First movement, complete. Three violins, three violas, three cellos, violone and harpsichord.
+{SCORE.format('https://musescore.com/score/5090058')}The harpsichord plays the printed bass line. A player would improvise chords above it.""")
+
+# id: (folder in previews, piece)
+PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg)}
+
+def make(piece, out, concert):
+    parts,shapes = piece.score()
+    publish(out,piece.title,piece.subtitle,piece.credits(),parts,piece.duration,piece.midi(parts,shapes),piece.chapters(),
+            piece.balance,shapes,lossless=False,concert=concert,beats=piece.beats(),divided=piece.divided)
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('piece',choices=PIECES)
+    parser.add_argument('--only',choices=['room','hall'],help='Render one of the two rooms')
+    parser.add_argument('--out',type=Path,help='Folder of the small room version. The hall is put beside it, with -Hall in its name')
+    args = parser.parse_args()
+    folder,build = PIECES[args.piece]
+    room = args.out or ROOT/'previews'/folder
+    outs = [(o,c) for o,c,name in ((room,False,'room'),(room.with_name(room.name+'-Hall'),True,'hall')) if args.only in (None,name)]
+    for out,_ in outs:
+        if out.exists():
+            parser.error(f'{out} exists. Choose an unused --out folder to preserve previous renders.')
+    piece = build()
+    for out,concert in outs:
+        make(piece,out,concert)

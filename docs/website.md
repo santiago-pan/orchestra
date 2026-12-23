@@ -1,0 +1,30 @@
+# The page
+
+`Orchestra.html` holds every song in [library.json](../library.json), in both rooms. It opens from a web server or straight from the disk, with the `library` folder beside it. For the sound itself see [engine.md](engine.md).
+
+## Add a song
+
+1. Render it twice, once with `--hall`: `.venv/bin/python render.py song.mid --player --out previews/Song` and `.venv/bin/python render.py song.mid --player --hall --out previews/Song-Hall`. A score in [scores](../scores) works the same way.
+2. Add an entry to [library.json](../library.json) with an id, title, composer, a short line about it, a group, and the two folders. `starts` is only for a hall version with something before the music, such as tuning.
+3. Run `.venv/bin/python library.py`, or `.venv/bin/python library.py the-id` for that song alone. It stops if the two rooms do not hold the same performance.
+
+From an engraved score (MusicXML, .mxl) step 1 is shorter. Put the file in [scores/source](../scores/source) and add a piece to [scores/repertoire.py](../scores/repertoire.py): the file, the tempo at a few bars, the conductor's beat, chapters and credits. Then `.venv/bin/python -m scores.repertoire the-id` renders both rooms, in about a minute. Repeats, first and second endings, fermatas, dynamics, bowing, trills and transposing instruments are read from the score. A piece can also say who leads and where, how long each fermata lasts, and correct a mistake in the transcription. [scores/engraved.py](../scores/engraved.py) explains every choice.
+
+## How it is made
+
+[library.py](../library.py) builds the page from [src/library.html](../src/library.html). The people are drawn in code too, with nothing downloaded: [faces.js](../src/live/faces.js) sculpts ten faces and grows ten hairstyles lock by lock, [people.js](../src/live/people.js) cuts the clothes, and each player gets a mix of these that stays the same every time. Those near you are drawn in full detail and the others more simply. The live view is in [src/live](../src/live) and needs nothing extra from a new song: players, bows, breaths and beats all follow from its seats and notes. An instrument that is new to the library needs a shape in [instruments.js](../src/live/instruments.js). The stage in [src/stage.js](../src/stage.js) is shared with the mixer pages.
+
+## Publishing
+
+The page is at **https://orchestra.pancarneiro.com**. After a change, build it with `library.py` as usual, then publish it with the AWS CLI signed in:
+
+```sh
+./deploy.sh
+```
+
+[web.py](../web.py) makes the online version in `dist`: the same page without the mixer pages, which are about 1 GB. Songs play while they load, so it moves the index of each recording to the front of the file; the sound stays exactly the same. It also adds the icon, the link preview and the licence of the concert recordings with the Concertgebouw audience, which must stay with them (CC BY-SA 3.0). [deploy.sh](../deploy.sh) uploads what changed, the page last, and clears the CloudFront cache.
+
+The site is set up like Voyage: a private S3 bucket in Frankfurt that only its CloudFront distribution can read, the wildcard certificate in us-east-1, and Route 53 aliases for IPv4 and IPv6. The ignored `.deploy.env` holds `BUCKET`, `REGION` and `DIST_ID`.
+
+Safari plays only what a tap has started, so the first tap frees all the players of the page at once. On iPhone and iPad a page cannot set the volume, so a change of seat there is a direct switch instead of a crossfade.
+

@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+samples/
+cache/
+backups/
+previews/
+library/
+Orchestra.html
+.deploy.env
+dist/
+strings-test/
+.claude/
+*.pyc

@@ -1,0 +1,46 @@
+"""The version of the page that goes online."""
+import json
+import re
+import struct
+import unittest
+import web
+from src.score import ROOT
+
+def box(kind, body):
+    return struct.pack('>I4s',len(body)+8,kind)+body
+
+class WebTests(unittest.TestCase):
+    def test_index_moves_to_the_front_and_still_finds_the_sound(self):
+        start = len(box(b'ftyp',b'M4A '))
+        def index(*spots):
+            stco = box(b'stco',struct.pack('>II',0,len(spots))+struct.pack(f'>{len(spots)}I',*spots))
+            return box(b'moov',box(b'mvhd',b'head')+box(b'trak',box(b'mdia',box(b'minf',box(b'stbl',stco)))))
+        sound = box(b'mdat',b'firstsecond')
+        moved = web.index_first(box(b'ftyp',b'M4A ')+sound+index(start+8,start+13))
+        self.assertEqual([b[0] for b in web.boxes(moved)],['ftyp','moov','mdat'])
+        at = moved.index(b'stco')+12
+        first,second = struct.unpack_from('>2I',moved,at)
+        self.assertEqual((moved[first:first+5],moved[second:second+6]),(b'first',b'second'))
+        self.assertEqual(web.index_first(moved),moved)
+
+    @unittest.skipUnless((ROOT/'dist/index.html').exists(),'Run web.py')
+    def test_site_is_complete_and_holds_nothing_private(self):
+        page = (ROOT/'dist/index.html').read_text()
+        self.assertNotIn('id="mixer"',page)
+        songs = json.loads(re.search(r'<script id="songs"[^>]*>(.*?)</script>',page,re.S)[1])
+        for text in [page]+[(ROOT/'dist/library/songs'/(s['id']+'.js')).read_text() for s in songs]:
+            self.assertNotRegex(text,r'/Users/|previews/|localhost')
+        for s in songs:
+            self.assertRegex(s['v'],r'^[0-9a-f]{10}$')
+            data = json.loads((ROOT/'dist/library/songs'/(s['id']+'.js')).read_text()[len('deliver('):-3])
+            for path in [r['audio'] for r in data['rooms'].values()]+list(data['seats'].values()):
+                with (ROOT/'dist'/path).open('rb') as f:
+                    self.assertIn(b'moov',f.read(64),path)
+            # Whoever hears the borrowed audience must be told its licence.
+            if s['id']=='beethoven-5':
+                self.assertIn('shared under CC BY-SA 3.0: https://creativecommons.org',data['credits'])
+        for name in re.findall(r'(?:href|content)="(?:https://orchestra\.pancarneiro\.com/)?([\w-]+\.(?:svg|png|jpg))"',page):
+            self.assertTrue((ROOT/'dist'/name).exists(),name)
+
+if __name__=='__main__':
+    unittest.main()

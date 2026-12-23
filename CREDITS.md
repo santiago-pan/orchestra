@@ -1,0 +1,61 @@
+Orchestra • Sample and performance credits
+
+Orchestral and chamber scoring for The Light You Left On by OpenAI Codex for Voyage.
+These arrangements add parts to the original programmed piano performance.
+For custom MIDI renders the composition and performance belong to the supplied score.
+
+VSCO 2 Community Edition • Versilian Studios / Sam Gossner and Ivy Audio / Simon Dalzell
+https://vis.versilstudios.com/vsco-community.html
+https://github.com/sgossner/VSCO-2-CE • CC0 1.0, see samples/LICENSE and samples/Readme.txt.
+The solo violins, string sections, bass, woodwinds, brass, harp and percussion
+use a selection of the recordings with tuning, dynamics, envelopes and hall processing.
+Flemish harpsichord from the Versilian Community Sample Library, by the same team.
+https://github.com/sgossner/VCSL • CC0 1.0
+
+OpenScore Orchestra • engraved scores, Mark Gotham and contributors, CC0 1.0
+https://github.com/MarkGotham/Hauptstimme
+Used in scores/source: Beethoven's Symphony No. 5, from the edition at IMSLP #575952, the Allegretto of his Symphony No. 7,
+from IMSLP #06800, the third movement of Brahms's Symphony No. 3, from IMSLP #317593, and the first movement of Bach's
+Brandenburg Concerto No. 3, from https://musescore.com/score/5090058.
+The score files are kept as published. Their notes are CC0 1.0. The analysis notes inside them are
+CC BY-SA, by the same project, and are not used in the sound.
+
+Karoryfer x bigcat cello • Karoryfer Lecolds and bigcat instruments, performed by Kamila Borowiak
+https://github.com/sfzinstruments/karoryfer-bigcat.cello • CC0 1.0
+Used for the solo cello's pizzicato and short bows, and as strokes for its tremolo.
+
+Audience • Beeld en Geluid (Netherlands Institute for Sound and Vision), CC BY-SA 3.0
+"Concertgebouw Amsterdam, beginapplaus en geroezemoes" and "Concertgebouw Amsterdam, slotapplaus en geroezemoes"
+https://commons.wikimedia.org/wiki/Category:Audio_files_of_applause
+https://creativecommons.org/licenses/by-sa/3.0/
+Used in the concert version of the Beethoven: excerpts joined, filtered, faded and mixed with the orchestra.
+Anything shared with this audience in it must keep this credit and carry the same licence, CC BY-SA 3.0.
+
+University of Iowa Electronic Music Studios • Musical Instrument Samples, Lawrence Fritts
+Solo viola by Manuel Tabora and solo cello by Yoo-Jung Chang, May 11, 2012.
+Engineers Shane Hoose, Zach Zubow and Brian Penkrot.
+https://theremin.music.uiowa.edu/mis.html
+https://theremin.music.uiowa.edu/MIS-Pitches-2012/MISViola2012.html
+https://theremin.music.uiowa.edu/MIS-Pitches-2012/MISCello2012.html
+Wind scales performed by Christine Bellomy (B-flat clarinet), Sonja Feig (flute),
+Kira Wharton (oboe), Max Wharton (bassoon) and Jessica Wiskus (French horn).
+Recordings by the University of Iowa Electronic Music Studios.
+Technicians John Ritz, Eric Durian, Michael Cash, Matt Hallaron and Scott Adamson.
+https://theremin.music.uiowa.edu/MISBbclarinet.html
+https://theremin.music.uiowa.edu/MISflute.html
+https://theremin.music.uiowa.edu/MISoboe.html
+https://theremin.music.uiowa.edu/MISbassoon.html
+https://theremin.music.uiowa.edu/MISFrenchhorn.html
+Used with tuning, tone shaping, phrasing, sustain and hall processing.
+Concert Hall B from Apple Space Designer is used for room processing when installed locally.
+The impulse response is not included in the sample library.
+
+Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
+https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+https://creativecommons.org/licenses/by/3.0/
+The Voyage editions retain the original Grand Piano take, rebalanced in the mix.
+For other MIDI files, the renderer samples the local Salamander library directly.
+
+three.js 0.159.0 • Copyright 2010-2023 Three.js Authors, MIT licence
+https://threejs.org
+Draws the live view. Stored in vendor/three with its licence.
