@@ -128,10 +128,10 @@ function audience(room){
   for(const s of Object.values(SEATS))for(const at of [s.at,s.close])for(let i=places.length-1;i>=0;i--){
     const [x,y,h]=places[i];if(Math.hypot(x-at[0],y-at[1])<.5&&Math.abs(h+1.3-at[2])<.9)places.splice(i,1);
   }
-  const cloth=new T.MeshStandardMaterial({roughness:.95}),skin=new T.MeshStandardMaterial({roughness:.8}),plush=new T.MeshStandardMaterial({color:'#7a2a25',roughness:.9});
+  const cloth=new T.MeshStandardMaterial({roughness:.95,side:T.DoubleSide}),skin=new T.MeshStandardMaterial({roughness:.8,vertexColors:true}),plush=new T.MeshStandardMaterial({color:'#7a2a25',roughness:.9});
   const seat=merge(tint('#fff',box(.54,.12,.5,0,.42,0),box(.54,.62,.1,0,.72,-.27),box(.05,.3,.4,-.28,.5,0),box(.05,.3,.4,.28,.5,0)));
   const person=merge(tint('#fff',turned([[0,.42],[.19,.44],[.17,.6],[.16,.78],[.2,.96],[.17,1.05],[.06,1.11],[0,1.12]],12).applyMatrix4(new T.Matrix4().makeScale(1.08,1,.68)),limb(V(.1,.52,.05),V(.1,.52,.46),.085,.07,8),limb(V(-.1,.52,.05),V(-.1,.52,.46),.085,.07,8)));
-  const head=merge([...tint('#fff',ball(.1,0,1.25,.01,.86,1.14,1,12,9))]),hair=merge(tint('#fff',new T.SphereGeometry(.112,12,8,0,6.2832,0,1.75).rotateX(-.45).translate(0,1.262,-.006)));
+  const head=merge([...tint('#fff',ball(.1,0,1.25,.01,.86,1.14,1,14,10),ball(.014,0,1.232,.110,1,1.2,1,6,5)),...tint('#1a100c',...[1,-1].map(s=>ball(.0115,s*.034,1.257,.096,1,1.25,.7,6,5))),...tint('#8a4a40',ball(.012,0,1.196,.095,1.9,.4,.6,6,4))]),hair=merge(tint('#fff',new T.SphereGeometry(.118,14,9,0,6.2832,0,1.72).rotateX(-.45).translate(0,1.262,.001)));
   const here=places.map(p=>[...p,r()<.93]),make=(g,m,list,tone)=>{
     const o=new T.InstancedMesh(g,m,list.length),c=new T.Color();
     list.forEach(([x,y,h,turn],i)=>{

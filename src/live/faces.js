@@ -1,11 +1,11 @@
 // Heads, hair and hands. Each is a solid described by its distance to any point, like clay: parts melt together, and hollows are pressed in.
 // In a head, y is up from the neck and z is forward. The eyes are at .104 and the mouth at .04.
 const melt=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25},press=(a,b,k)=>-melt(-a,b,k);
-const egg=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/(a*a),y/(b*b),z/(c*c));return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const egg=(x,y,z,a,b,c)=>{x/=a;y/=b;z/=c;const k=Math.sqrt(x*x+y*y+z*z);x/=a;y/=b;z/=c;const g=Math.sqrt(x*x+y*y+z*z);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
 const orb=(x,y,z,r)=>Math.sqrt(x*x+y*y+z*z)-r;
 function stick(x,y,z,ax,ay,az,bx,by,bz,r1,r2){
   const X=bx-ax,Y=by-ay,Z=bz-az;x-=ax;y-=ay;z-=az;
-  const h=clamp((x*X+y*Y+z*Z)/(X*X+Y*Y+Z*Z));return Math.hypot(x-X*h,y-Y*h,z-Z*h)-(r1+(r2-r1)*h);
+  const h=clamp((x*X+y*Y+z*Z)/(X*X+Y*Y+Z*Z));x-=X*h;y-=Y*h;z-=Z*h;return Math.sqrt(x*x+y*y+z*z)-(r1+(r2-r1)*h);
 }
 // A surface from rows and columns of points. Closed all round if it is a ring.
 function sheet(rows,cols,at,ring=false){
@@ -24,52 +24,50 @@ function painted(g,tone){
   g.setAttribute('color',new T.BufferAttribute(c,3));return g;
 }
 
-const EYE=[.0310,.1040,.0665],BALL=.0122;
+// People are drawn in the manner of an animated film: large bright eyes, soft features, a slight smile and hair in smooth shapes.
+const EYE=[.0318,.1000,.0605],BALL=.0180;
 // Five men, then five women. 1 is usual.
 const FACES=[
-  {man:1,wide:1,jaw:1,chin:1,nose:[1,1,1],lips:.9,brow:1,cheek:1,age:.15},
-  {man:1,wide:1.05,jaw:1.12,chin:1.15,nose:[1.08,1.15,1.05],lips:.8,brow:1.25,cheek:.8,age:.55},
-  {man:1,wide:.95,jaw:.88,chin:.95,nose:[1.12,.92,1.18],lips:.85,brow:1,cheek:1.05,age:.35},
-  {man:1,wide:1.04,jaw:1.02,chin:1,nose:[.95,1.28,.95],lips:1.35,brow:.95,cheek:1.1,age:.1,beard:true},
-  {man:1,wide:1,jaw:1.08,chin:1.05,nose:[1.12,1.1,1.12],lips:.75,brow:1.2,cheek:.75,age:1},
-  {man:0,wide:.95,jaw:.84,chin:.86,nose:[.92,.86,.86],lips:1.15,brow:.35,cheek:1.05,age:0},
-  {man:0,wide:.98,jaw:.88,chin:.9,nose:[1,.92,.96],lips:1,brow:.45,cheek:.95,age:.35},
-  {man:0,wide:1,jaw:.86,chin:.84,nose:[.86,1.05,.80],lips:1.4,brow:.3,cheek:1.2,age:0},
-  {man:0,wide:.93,jaw:.80,chin:.92,nose:[1.05,.85,1.02],lips:1.05,brow:.4,cheek:1.15,age:.15},
-  {man:0,wide:1,jaw:.90,chin:.92,nose:[1,1,.95],lips:.8,brow:.45,cheek:.85,age:.8},
+  {man:1,wide:1,jaw:1,chin:1,nose:[1,1,1],lips:1,brow:1,cheek:1,age:0},
+  {man:1,wide:1.04,jaw:1.14,chin:1.18,nose:[1.05,1.15,1.10],smile:.5,lips:.9,brow:1.25,cheek:.9,age:.4},
+  {man:1,wide:.94,jaw:.86,chin:.92,nose:[1.15,.92,1.18],smile:1.2,lips:.9,brow:.9,cheek:1,age:.1},
+  {man:1,wide:1.05,jaw:1.04,chin:1.05,nose:[.95,1.28,1],lips:1.25,brow:1.1,cheek:1.1,age:.1,beard:true},
+  {man:1,wide:1,jaw:1.06,chin:1.08,nose:[1.15,1.12,1.12],smile:.8,lips:.8,brow:1.3,cheek:.9,age:1},
+  {man:0,wide:.95,jaw:.78,chin:.84,nose:[.90,.84,.80],lips:1.15,brow:.7,cheek:1.05,age:0},
+  {man:0,wide:.98,jaw:.84,chin:.90,nose:[1,.90,.92],smile:.6,lips:1.05,brow:.75,cheek:1,age:.2},
+  {man:0,wide:1.02,jaw:.82,chin:.82,nose:[.85,1.05,.78],smile:1.2,lips:1.35,brow:.65,cheek:1.2,age:0},
+  {man:0,wide:.93,jaw:.74,chin:.88,nose:[1.05,.85,.98],smile:.8,lips:1.15,brow:.7,cheek:1.1,age:0},
+  {man:0,wide:1,jaw:.86,chin:.92,nose:[1,1,.95],lips:.95,brow:.75,cheek:1.05,age:.8},
 ];
-const lipsAt=(x,y,z,f)=>Math.min(stick(x,y,z,0,.0450,.0908,.0235,.0418,.0795,.0040*f.lips+.0008,.0018),stick(x,y,z,0,.0358,.0900,.0205,.0400,.0805,.0052*f.lips+.0007,.0020));
-function headAt(f){
-  const {man,wide:w,jaw:j,chin:c,nose:[long,broad,out],brow,cheek,age}=f,neck=man?.0535:.0445,tipY=.0665-.007*(long-1)*3,tipZ=.1035+.022*(out-1);
+// The mouth turns up a little at the corners.
+const lipsAt=(x,y,z,f)=>Math.min(stick(x,y,z,0,.0436,.0895,.0190,.0434,.0790,.0032*f.lips+.0006,.0006),stick(x,y,z,0,.0360,.0882,.0170,.0405,.0785,.0045*f.lips+.0006,.0008));
+// From afar the lips are left out, and only the line of the mouth is drawn.
+function headAt(f,fine=true){
+  const {man,wide:w,jaw:j,chin:c,nose:[long,broad,out],cheek,age}=f,neck=man?.0500:.0400,tipY=.0685-.012*(long-1),tipZ=.1015+.020*(out-1);
   return (x,y,z)=>{
     x=Math.abs(x);
     let d=egg(x,y-.128,z+.012,.0750,.0860,.0960);
-    d=melt(d,egg(x,y-.064,z-.020,.0560*w,.0760,.0620),.034);
-    d=melt(d,stick(x,y,z,.0465*j*w,.034,.004,.0130*j,-.001,.066,.0135,.0125),.030);
-    d=melt(d,egg(x,y+.0005,z-.0725,.0165*c,.0125,.0125*c),.020);
-    d=melt(d,egg(x-.0410*w,y-.0760,z-.0560,.0175,.0150,.0170*cheek),.026);
-    d=melt(d,egg(x-.0400*w,y-.0480,z-.0360,.0180,.0300,.0270*(1.02-.06*age)),.030);
-    d=melt(d,stick(x,y,z,.010,.1215,.0790,.0440,.1195,.0610,.0050+.0032*brow,.0055),.020);
-    d=press(d,egg(x-.0310,y-.1035,z-.0940,.0200,.0125,.0205),.013);
-    d=melt(d,egg(x,y-.0410,z-.0640,.0300,.0250,.0250),.022);
+    // The face is one soft shape, with a jaw, a chin and cheeks.
+    d=melt(d,egg(x,y-.066,z-.014,.0600*w,.0720,.0680),.036);
+    d=melt(d,stick(x,y,z,.0420*j*w,.034,.008,.0120*j,.0035,.060,.0150,.0140),.036);
+    d=melt(d,egg(x,y-.0030,z-.0680,.0170*c,.0125,.0130*c),.026);
+    d=melt(d,egg(x-.0390*w,y-.0640,z-.0510,.0200,.0190,.0200*cheek),.030);
+    d=melt(d,stick(x,y,z,.012,.1250,.0745,.0420,.1240,.0590,.0050+.0014*man,.0050),.026);
+    d=press(d,egg(x-EYE[0],y-EYE[1],z-.0945,.0215,.0170,.0175),.016);
+    d=melt(d,egg(x,y-.0400,z-.0640,.0260,.0220,.0225),.024);
     // Nose
-    d=melt(d,stick(x,y,z,0,.1130,.0800,0,tipY+.004,tipZ-.003,man?.0048:.0038,man?.0072:.0058),man?.013:.011);
-    d=melt(d,orb(x,y-tipY,z-tipZ,.0082+.0016*(broad-1)),.007);
-    d=melt(d,egg(x-.0112*broad,y-tipY+.0030,z-tipZ+.0115,.0058*(.5+.5*broad),.0062,.0082),.006);
-    d=press(d,egg(x-.0058*broad,y-tipY+.0088,z-tipZ+.0068,.0030*broad,.0030,.0048),.003);
+    d=melt(d,stick(x,y,z,0,.1120,.0740,0,tipY+.004,tipZ-.007,man?.0052:.0040,man?.0076:.0062),.016);
+    d=melt(d,orb(x,y-tipY,z-tipZ,(man?.0088:.0076)+.0020*(broad-1)),.010);
+    d=melt(d,egg(x-.0100*broad,y-tipY+.0022,z-tipZ+.0100,.0058*(.4+.6*broad),.0056,.0078),.008);
+    d=press(d,egg(x-.0052*broad,y-tipY+.0088,z-tipZ+.0050,.0026*broad,.0022,.0036),.003);
     // Mouth
-    d=melt(d,lipsAt(x,y,z,f),.0045);
-    d=press(d,stick(x,y,z,0,.0408,.0974,.0262,.0416,.0815,.0013,.0011),.0035);
-    d=press(d,egg(x,y-.0245,z-.1005,.0160,.0065,.0110),.014);
-    d=press(d,stick(x,y,z,0,.0555,.0985,0,.0490,.0980,.0022,.0026),.006);
-    // Lines beside the mouth and hollow cheeks come with the years.
-    d=press(d,stick(x,y,z,.0185,.0620,.0905,.0295,.0420,.0790,.0002+.0013*age,-.0004),.007+.004*age);
-    if(age>.3){d=press(d,stick(x,y,z,.0200,.0910,.0830,.0400,.0890,.0720,.0008*age,.0004),.006);d=press(d,egg(x-.0730,y-.0440,z-.0600,.0160,.0220,.0240),.016*age)}
-    d=press(d,egg(x-.0830,y-.1290,z-.0450,.0110,.0260,.0260),.020);
+    if(fine){d=melt(d,lipsAt(x,y,z,f),.006);d=press(d,Math.min(stick(x,y,z,0,.0402,.0945,.0130,.0410,.0900,.0009,.0009),stick(x,y,z,.0130,.0410,.0900,.0235,.0412+.0030*(f.smile??1),.0815,.0009,.0002)),.0035)}
+    d=press(d,egg(x,y-.0235,z-.0990,.0150,.0060,.0100),.016);
+    // The years leave a fold beside the mouth.
+    if(age>.3)d=press(d,stick(x,y,z,.0190,.0610,.0880,.0300,.0440,.0770,.0002+.0006*age,-.0004),.008);
     // Neck
-    d=melt(d,stick(x,y,z,0,.040,-.024,0,-.11,-.024,neck,neck*.95),.026);
-    d=melt(d,stick(x,y,z,.050,.040,-.028,.010,-.10,.028,.0085,.0070),.022);
-    if(man)d=melt(d,orb(x,y+.034,z-.0290,.0075),.016);
+    d=melt(d,stick(x,y,z,0,.040,-.022,0,-.11,-.024,neck,neck*1.04),.026);
+    if(man)d=melt(d,orb(x,y+.034,z-.0250,.0065),.018);
     return Math.max(d,-.104-y);
   };
 }
@@ -82,19 +80,28 @@ function ear(fine){
     let h=.0035;
     h+=.0062*Math.exp(-(((q-.86)/.12)**2))*(ca>.55&&sa<.5?.35:1)*(sa<-.72?.45:1);
     h+=.0048*Math.exp(-(((q-.52)/.13)**2))*(ca<.2?1:.2)*(sa<-.75?.2:1);
-    h-=.0062*Math.exp(-((Math.hypot(x*q-.0030,y*q+.0035)/.0085)**2));
+    h-=.0050*Math.exp(-((Math.hypot(x*q-.0030,y*q+.0035)/.0085)**2));
     if(ca>.6)h+=.004*Math.exp(-(((a>3.1416?a-6.2832:a)/.38)**2))*Math.exp(-(((q-.75)/.2)**2));
     if(q>.97)h=-.001;
     return V(h,y*q,x*q);
   };
   const g=sheet(rows,cols,(u,j)=>top(u,j),true),back=sheet(3,cols,(u,j)=>{const v=top(mix(1,.5,u),j);v.x=-.001-.007*u;return v},true);
   const p=g.attributes.position;let tip=0;for(let i=0;i<p.count;i++)tip+=g.attributes.normal.getX(i);if(tip<0)flipped(g);
-  const m=new T.Matrix4().compose(V(.0735,.0885,-.0100),Q().setFromEuler(new T.Euler(-.16,-.42,-.10)),ONE);
-  const tone=(x)=>{const k=clamp(.62+x*62,.45,1);return[k,k*.90,k*.87]};
+  const m=new T.Matrix4().compose(V(.0725,.0860,-.0100),Q().setFromEuler(new T.Euler(-.16,-.42,-.10)),ONE);
+  const tone=(x)=>{const k=clamp(.76+x*40,.64,1);return[k,k*.93,k*.90]};
   for(const s of [g,back])painted(s,tone).applyMatrix4(m);
   return[g,back];
 }
-const FRONT=.2;
+// The line of the mouth, thin at both ends
+function mouthLine(f,at,fine){
+  const n=V(),long=.0232,tall=fine?.00085:.0013,rise=.0030*(f.smile??1);
+  const g=sheet(4,fine?26:12,(u,j)=>{
+    const a=j*2-1,x=a*long,y=.0402+rise*Math.max(0,Math.abs(a)-.25)**1.5*1.5+(u*2-1)*tall*Math.sqrt(1.02-a*a);
+    let z=.115;for(let i=0;i<22;i++)z-=at(x,y,z)*.8;const p=V(x,y,z);slope(at,p,n);return p.addScaledVector(n,fine?.00025:.0011);
+  });
+  if(g.attributes.normal.getZ(30)<0)flipped(g);
+  return painted(g,()=>[.34,.17,.16]);
+}
 function sculptHead(f,at,fine){
   const o=V(0,.074,.004),pole=V(0,.064,.104).sub(o).normalize(),side=V(1,0,0),up=side.clone().cross(pole).multiplyScalar(-1);
   // Rings around the nose. They are closest in the face.
@@ -107,148 +114,114 @@ function sculptHead(f,at,fine){
   const n=g.attributes.normal,p=g.attributes.position;let way=0;for(let i=0;i<p.count;i+=7)way+=n.getX(i)*p.getX(i);if(way<0)flipped(g);
   painted(g,(x,y,z,i)=>{
     const X=Math.abs(x),nx=n.getX(i),ny=n.getY(i),nz=n.getZ(i);
-    // Hollows are darker.
-    const open=clamp(at(x+nx*.012,y+ny*.012,z+nz*.012)/.012,0,1),k=mix(.58,1,open);
+    // Hollows are a little darker and warmer.
+    const open=clamp(at(x+nx*.012,y+ny*.012,z+nz*.012)/.012,0,1),k=mix(.82,1,open);
     let c=[k,k*mix(.90,1,open),k*mix(.86,1,open)];
     const by=(m,t)=>{c=c.map((v,q)=>v*mix(1,t[q],clamp(m)))};
-    by(Math.exp(-(((X-.042)/.017)**2)-((y-.070)/.016)**2)*(z>.03?.6:0),[1.02,.84,.80]);
-    by(Math.exp(-((X/.012)**2)-((y-.066)/.010)**2)*(z>.09?.5:0),[1.02,.85,.82]);
-    by(z>.03?smooth((.0012-lipsAt(X,y,z,f))/.0016):0,f.man?[.86,.62,.58]:[.86,.46,.46]);
-    if(f.beard)by(smooth((.046-y+Math.max(0,X-.03)*1.1)/.008)*smooth((y+.030)/.012)*smooth((z+.012)/.012)*smooth((lipsAt(X,y,z,f)-.002)/.003)*.85,[.42,.38,.36]);
-    if(f.man)by(smooth((.060-y)/.012)*smooth((y+.030)/.02)*smooth((z+.01)/.04)*.55,[.84,.86,.90]);
-    by(Math.exp(-(((X-.031)/.017)**2)-((y-.097)/.009)**2)*(z>.04?.35+.3*f.age:0),[.84,.74,.74]);
-    // Skin is never one even tone.
-    const m=1+.022*Math.sin(x*310+y*170)*Math.sin(y*260-z*190)+.015*Math.sin(x*900)*Math.sin(y*840+z*700);
-    return c.map(v=>v*m);
+    // Rosy cheeks and nose
+    by(Math.exp(-(((X-.041)/.017)**2)-((y-.064)/.014)**2)*(z>.03?(f.man?.5:.9):0),[1.03,.88,.85]);
+    by(Math.exp(-((X/.012)**2)-((y-.068)/.010)**2)*(z>.09?.5:0),[1.04,.84,.80]);
+    by(z>.03?smooth((.0010-lipsAt(X,y,z,f))/(fine?.0018:.0040)):0,f.man?[.92,.70,.66]:[.92,.50,.50]);
+    return c;
   });
-  const parts=[[g,'#fff']];
+  const parts=[[g,'#fff'],[mouthLine(f,at,fine),'#fff']];
   for(const s of [1,-1]){for(const e of ear(fine))parts.push([s>0?e:mirrored(e),'#fff']);parts.push([lidShape(false,fine).translate(s*EYE[0],EYE[1],EYE[2]),'#fff'])}
   return merge(parts);
 }
-// A lid is a piece of a ball a little larger than the eye. Its edge makes the almond shape.
-function lidShape(upper,fine=true){
-  const cols=fine?20:8,rows=fine?7:3,r=BALL+(upper?.00125:.0009),rim=a=>(1-a*a)**.62,wide=1.08;
-  const edge=a=>upper?.015+.235*rim(a)+.02*a:-.015-.265*rim(a);
-  const g=sheet(rows+1,cols,(u,j,i)=>{
-    const a=j*2-1,e=edge(a),k=Math.max(0,i-1)/rows,far=upper?1.35:-1.15,b=mix(e,far,k),R=i?r:BALL-.0004,q=a*wide;
-    return V(R*Math.sin(q)*Math.cos(b*.9),R*Math.sin(b),R*Math.cos(q)*Math.cos(b));
+// How far a lid turns to close the eye
+const SHUT=.86;
+// A lid is a piece of a ball a little larger than the eye. Its edge makes the almond shape, and the upper one has lashes.
+function lidShape(upper,fine=true,lash=1){
+  const cols=fine?32:12,rows=fine?9:4,r=BALL+(upper?.0013:.0010),rim=a=>Math.max(0,1-(a/.80)**2)**.55,wide=1.28,edge=a=>upper?.01+.44*rim(a):-.01-.40*rim(a);
+  const g=sheet(rows+2,cols,(u,j,i)=>{
+    const a=j*2-1,e=edge(a),q=a*wide,band=upper?.085*lash*rim(a):.03*rim(a);
+    const b=i<2?e:i===2?e+(upper?band:-band):mix(e+(upper?band:-band),upper?2.15:-1.2,((i-2)/rows)**1.3),R=i?r+(upper&&i<3?.0007*lash:0):BALL-.0004;
+    return V(R*Math.sin(q),R*Math.cos(q)*Math.sin(b),R*Math.cos(q)*Math.cos(b));
   });
-  const n=g.attributes.normal,p=g.attributes.position;let out=0;for(let i=cols+1;i<p.count;i++)out+=n.getZ(i);if(out<0)flipped(g);
-  return painted(g,(x,y,z,i)=>{const row=Math.floor(i/(cols+1));if(upper&&row<2)return[.10,.06,.05];if(row<2)return[.72,.50,.46];const k=mix(.80,.94,row/rows);return[k,k*.90,k*.87]});
+  const n=g.attributes.normal,p=g.attributes.position;let out=0;for(let i=cols+1;i<p.count;i++)out+=n.getX(i)*p.getX(i)+n.getY(i)*p.getY(i)+n.getZ(i)*p.getZ(i);if(out<0)flipped(g);
+  return painted(g,(x,y,z,i)=>{const row=Math.floor(i/(cols+1));if(upper&&row<3)return[.055,.035,.03];if(row<2)return[.94,.78,.74];const k=mix(.86,1,(row-2)/rows);return[k,k*.93,k*.90]});
 }
-const eyeball=()=>painted(new T.SphereGeometry(BALL,22,16),(x,y,z)=>{const k=clamp(z/BALL),l=mix(1,.42,smooth((y/BALL-.02)/.42));return[mix(.50,.74,k)*l,mix(.38,.70,k)*l,mix(.35,.66,k)*l]});
+// White, in the shade of the lid at the top
+const eyeball=()=>painted(new T.SphereGeometry(BALL,26,18),(x,y,z)=>{const k=clamp(z/BALL),l=mix(1,.55,smooth((y/BALL-.12)/.40));return[mix(.66,.92,k)*l,mix(.58,.89,k)*l,mix(.55,.86,k)*l]});
+// A point of light in each eye makes it alive. It stays where the lamp is while the eye turns.
+const sparkle=()=>[1,-1].flatMap(s=>[[-.30,.27,.0021],[.27,-.20,.0010]].map(([a,b,r])=>painted(new T.CircleGeometry(r,12).applyMatrix4(new T.Matrix4().compose(V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(BALL+.0006).add(V(s*EYE[0],EYE[1],EYE[2])),Q().setFromEuler(new T.Euler(-b,a,0,'YXZ')),ONE)),()=>r>.0015?[5,4.8,4.5]:[1.6,1.5,1.4])));
 function irisShape(){
-  const R=.0064,at=q=>Math.sqrt(BALL*BALL-q*q);
-  const g=sheet(9,24,(u,j)=>{const q=Math.max(1e-5,u*R),a=j*6.2832;return V(Math.cos(a)*q,Math.sin(a)*q,at(q)+.00022*(1-u*.8))},true);
+  const R=.0098,at=q=>Math.sqrt(BALL*BALL-q*q);
+  const g=sheet(11,28,(u,j)=>{const q=Math.max(1e-5,u*R),a=j*6.2832;return V(Math.cos(a)*q,Math.sin(a)*q,at(q)+.00022*(1-u*.8))},true);
   if(g.attributes.normal.getZ(30)<0)flipped(g);
-  return painted(g,(x,y)=>{const q=Math.hypot(x,y)/R,a=Math.atan2(y,x);if(q<.40)return[.004,.004,.004];const l=mix(1,.55,smooth((y/BALL-.05)/.4)),k=l*(q>.88?.22:.75+.35*Math.sin(a*17+Math.sin(a*5)*2)*.5+(q<.6?.35:0));return[k,k,k]});
+  // Lighter below, where the light falls through
+  return painted(g,(x,y)=>{const q=Math.hypot(x,y)/R,a=Math.atan2(y,x);if(q<.47)return[.004,.004,.004];const l=mix(1.35,.55,smooth(y/R*.6+.5)),k=l*(q>.90?.25:.85+.18*Math.sin(a*14+Math.sin(a*5)*2));return[k,k,k]});
 }
-const glassesShape=()=>merge(tint('#fff',...[1,-1].flatMap(s=>[ring(.0205,.0011,0,0,0,0,0,0,6.2832,34).applyMatrix4(new T.Matrix4().makeScale(1.08,.86,1)).applyMatrix4(new T.Matrix4().compose(V(s*.0315,.1005,.0865),euler(.06,s*.16,0),ONE)),pipe([[s*.0525,.1055,.0830],[s*.066,.1060,.060],[s*.0765,.1055,-.004],[s*.0770,.0980,-.020]],.0011,16)]),pipe([[-.0105,.1025,.0905],[0,.1065,.0930],[.0105,.1025,.0905]],.0011,10)));
+const glassesShape=()=>merge(tint('#fff',...[1,-1].flatMap(s=>[ring(.0245,.0013,0,0,0,0,0,0,6.2832,40).applyMatrix4(new T.Matrix4().makeScale(1.05,.90,1)).applyMatrix4(new T.Matrix4().compose(V(s*.0330,.0985,.0850),euler(.05,s*.20,0),ONE)),pipe([[s*.0580,.1040,.0790],[s*.0730,.1050,.050],[s*.0790,.1045,-.004],[s*.0790,.0960,-.020]],.0013,16)]),pipe([[-.0085,.1010,.0895],[0,.1045,.0915],[.0085,.1010,.0895]],.0013,10)));
 
-// Hair grows in locks: each starts at a root, follows the comb over the head, and falls. A thin layer underneath hides the scalp.
-class Locks{
-  constructor(seed,sides){this.r=chance(seed);for(let i=0;i<5;i++)this.r();this.sides=sides;this.p=[];this.n=[];this.c=[];this.uv=[];this.i=[]}
-  // Points along the lock, the way out at each, half its width and thickness, and its brightness
-  add(points,outs,width,thick,tone,blunt=.15){
-    const m=points.length-1,s=this.sides,first=this.p.length/3,u=this.r();
-    if(m<1)return;
-    points.forEach((p,i)=>{
-      const d=points[Math.min(m,i+1)].clone().sub(points[Math.max(0,i-1)]).normalize(),b=d.clone().cross(outs[i]).normalize(),n=b.clone().cross(d),t=i/m,k=Math.min(1,.55+t*2)*Math.max(i===m?.05:blunt,1-t**3.2);
-      for(let j=0;j<s;j++){
-        const a=j/s*6.2832,x=Math.cos(a),y=Math.sin(a),q=p.clone().addScaledVector(b,x*width*k).addScaledVector(n,y*thick*k);
-        const m2=b.clone().multiplyScalar(x*.75).addScaledVector(n,y*.45+.95).normalize();
-        this.p.push(q.x,q.y,q.z);this.n.push(m2.x,m2.y,m2.z);const l=tone*mix(.80,1.04,Math.min(1,t*2.5))*(y<-.2?.6:1);this.c.push(l,l,l);this.uv.push(u+(x+1)*.5*.22,t);
-      }
-    });
-    for(let i=0;i<m;i++)for(let j=0;j<s;j++){const a=first+i*s+j,b=first+i*s+(j+1)%s;this.i.push(a,a+s,b,b,a+s,b+s)}
-  }
-  shape(){
-    const g=new T.BufferGeometry();
-    for(const [k,a,n] of [['position',this.p,3],['normal',this.n,3],['color',this.c,3],['uv',this.uv,2]])g.setAttribute(k,new T.BufferAttribute(new Float32Array(a),n));
-    g.setIndex(this.i);return g;
-  }
-}
-const HEAD=headAt({...FACES[0],wide:.97}),skull=(x,y,z)=>{x=Math.abs(x);let d=egg(x,y-.128,z+.012,.0750,.0860,.0960);d=melt(d,egg(x,y-.064,z-.020,.0560,.0760,.0620),.034);d=melt(d,egg(x-.0720,y-.0880,z+.012,.0110,.0290,.0170),.012);return melt(d,stick(x,y,z,0,.04,-.024,0,-.11,-.024,.050,.052),.026)};
-// The same with the shoulders, for long hair
-const upTo=(x,y,z)=>Math.min(skull(x,y,z),melt(stick(Math.abs(x),y,z,0,-.085,-.036,.15,-.125,-.026,.044,.052),egg(x,y+.31,z+.022,.165,.25,.118),.04));
+const skull=(x,y,z)=>{x=Math.abs(x);let d=egg(x,y-.128,z+.012,.0750,.0860,.0960);d=melt(d,egg(x,y-.066,z-.014,.0600,.0720,.0680),.036);return melt(d,stick(x,y,z,0,.04,-.022,0,-.11,-.024,.048,.050),.026)};
 function slope(at,p,out){const e=.0012,d=at(p.x,p.y,p.z);return out.set(at(p.x+e,p.y,p.z)-d,at(p.x,p.y+e,p.z)-d,at(p.x,p.y,p.z+e)-d).normalize()}
-const hairline=(front,side,back,part=0)=>(x,y,z)=>{const c=(z+.012)/Math.max(1e-4,Math.hypot(x,z+.012));return(c>0?mix(side,front,smooth(c*1.75-.62))+.012*Math.exp(-(((c-.80)/.13)**2)):mix(side,back,smooth(-c*1.35)))+part*x*Math.max(0,c)*.3};
-const toward=(x,y,z)=>p=>V(x-p.x,y-p.y,z-p.z).normalize();
-// edge: where hair begins. comb: which way it lies. long, lift and wide in metres. fall: how heavy it is.
-const HAIRS=[
+// The height where hair begins, all round the head
+const hairline=(front,side,back)=>(x,y,z)=>{const c=(z+.012)/Math.max(1e-4,Math.hypot(x,z+.012));return c>0?mix(side,front,smooth(c*2-.75)):mix(side,back,smooth(-c*1.35))};
+const bump=(v,at,wide)=>Math.exp(-(((v-at)/wide)**2));
+// Strands lie side by side around a point: from the crown down, from the brow back, or towards a knot.
+const down=(x,y,z)=>Math.atan2(x,-(z+.018))*.085+Math.abs(x)*1.2*smooth((z+.055)/.03)*smooth((.10-y)/.05),low=z=>.095-.105*smooth(-z/.085),back=(x,y,z)=>Math.atan2(x,y-low(z))*.090,to=(ky,kz)=>(x,y,z)=>{const a=V(0,.13-ky,.02-kz).normalize(),Y=y-ky,Z=z-kz,up=Y*a.z-Z*a.y;return Math.atan2(x,up)*.075};
+// Where strands meet they are fine, and pressed in less.
+const meet=(a,b)=>smooth((Math.hypot(a,b)-.014)/.045);
+// Hair that hangs beside the face is smoother.
+const loose=(x,y,z)=>1-.9*smooth((.115-y)/.03)*smooth((z+.075)/.03);
+// knot: how far a place is from where the strands meet, from 0 to 1. edge: where hair begins. lift: how thick it is. across: which strand a place belongs to. more: what hangs or is tied.
+const PART=.030,HAIRS=[
   // Men: side parting, swept back, short, thin on top, long and wavy
-  {n:560,edge:hairline(.176,.116,.040),comb:p=>{const s=p.x>.026?1:-1;return V(s*1.1,.05,-.35+(p.z>.05?.25:0))},long:.066,lift:.0165,wide:.0040,fall:.35,wave:.0016},
-  {n:560,edge:hairline(.178,.116,.036),comb:p=>V(p.x*5,.10,-1),long:.074,lift:.0175,wide:.0040,fall:.35,wave:.0014},
-  {n:900,edge:hairline(.177,.117,.045),comb:p=>V(p.x*7,-.25,p.z>.02?.9:-.35),long:.024,lift:.0098,wide:.0030,fall:.1,wave:.001,messy:.5},
-  {n:620,edge:hairline(.250,.124,.040),comb:p=>V(p.x*3,-.45,-1),long:.030,lift:.0065,wide:.0034,fall:.3,wave:.001},
-  {n:600,edge:hairline(.180,.112,.012),comb:p=>V(p.x*5,.18,-1),long:.115,lift:.0235,wide:.0046,fall:.55,wave:.0045},
+  {edge:hairline(.170,.112,.034),lift:(x,y,z,k)=>(.008+.014*smooth((y-.135)/.05))*(1-.55*k*bump(x,PART,.006)*smooth((y-.15)/.03)*smooth((z+.05)/.03))+.012*bump(x,-.018,.040)*smooth((z-.020)/.05)*smooth((y-.15)/.03),across:(x,y,z)=>y<.150?down(x,y,z):z*.9+Math.abs(x-PART)*.35},
+  {edge:hairline(.172,.114,.032),lift:(x,y,z,k)=>.008+.015*smooth((y-.140)/.05)+.007*smooth((z-.02)/.05)*smooth((y-.165)/.02),across:back,knot:(x,y,z)=>meet(x,y-low(z))},
+  {edge:hairline(.168,.112,.036),lift:(x,y,z,k)=>.0065+.0065*smooth((y-.150)/.05)+.0016*Math.sin(x*330+z*90)*Math.sin(z*310-x*60),across:down,knot:(x,y,z)=>meet(x,z+.018),flat:.4},
+  {edge:(x,y,z)=>hairline(.40,.112,.034)(x,y,z),lift:(x,y,z,k)=>.0075*(1-smooth((y-.148)/.022))-.006*smooth((y-.150)/.018),across:down},
+  {edge:hairline(.173,.108,.004),lift:(x,y,z,k)=>.012+.014*smooth((y-.140)/.05)+.008*smooth(-(z+.03)/.05)+.003*Math.sin(y*150+z*60),across:(x,y,z)=>back(x,y,z)+.006*Math.sin(y*70+z*50),knot:(x,y,z)=>meet(x,y-low(z))},
   // Women: low bun, long, chin length, pony tail, curls
-  {n:560,edge:hairline(.180,.108,.030),comb:p=>{const g=toward(0,.080,-.118)(p),s=p.x>0?1:-1;g.x+=s*1.3*clamp((p.y-.17)/.035);return g},long:.15,lift:.0125,wide:.0040,fall:0,wave:.001,stop:V(0,.080,-.112),bun:V(0,.078,-.134)},
-  {n:640,edge:hairline(.179,.104,.020),comb:p=>V((p.x>.018?1:-1)*(p.y>.12?1:.12),-.75,-.55),long:.300,lift:.0165,wide:.0050,fall:.9,wave:.0040,free:true},
-  {n:640,edge:hairline(.179,.104,.020),comb:p=>V((p.x>-.02?1:-1)*(p.y>.12?1:.1),-.80,-.30),long:.170,lift:.0190,wide:.0050,fall:.9,wave:.0024,free:true,floor:-.012},
-  {n:560,edge:hairline(.180,.110,.032),comb:toward(0,.142,-.118),long:.15,lift:.0125,wide:.0040,fall:0,wave:.001,stop:V(0,.142,-.110),tail:V(0,.142,-.112)},
-  {n:900,edge:hairline(.178,.104,.016),comb:p=>V(p.x*6,.1,-.2),long:.050,lift:.0330,wide:.0036,fall:.2,wave:.0070,messy:1.6,curl:true},
+  {edge:hairline(.170,.106,.026),lift:(x,y,z,k)=>.0085+.0045*smooth((y-.15)/.04)-.005*k*bump(x,.012,.004)*smooth((z-.0)/.04),across:to(.080,-.105),knot:(x,y,z)=>meet(x,Math.hypot(y-.080,z+.105)),more:(x,y,z)=>egg(x,y-.082,z+.130,.034,.034,.027)},
+  {edge:hairline(.172,.100,.010),lift:(x,y,z,k)=>.0135+.005*smooth((y-.15)/.04)-.007*k*bump(x,.014,.005)*smooth((y-.13)/.05),across:down,knot:loose,fringe:true,more:(x,y,z)=>{const X=Math.abs(x);let d=stick(X,y,z,.064,.120,-.026,.068,.020,-.040,.022,.025);d=melt(d,stick(X,y,z,.068,.020,-.040,.050,-.105,-.086,.025,.012),.03);return melt(d,egg(x,y-.015,z+.082,.074,.135,.034),.035)}},
+  {edge:hairline(.172,.100,.018),lift:(x,y,z,k)=>.0145+.006*smooth((y-.15)/.04)-.007*k*bump(x,-.014,.005)*smooth((y-.13)/.05),across:down,knot:loose,fringe:true,more:(x,y,z)=>{const X=Math.abs(x);let d=stick(X,y,z,.066,.120,-.020,.071,.030,-.012,.024,.025);d=melt(d,egg(x,y-.055,z+.062,.080,.062,.048),.03);return Math.max(d,.004-y)}},
+  {edge:hairline(.170,.108,.030),lift:(x,y,z,k)=>.0085+.004*smooth((y-.15)/.04),across:to(.150,-.108),knot:(x,y,z)=>meet(x,Math.hypot(y-.150,z+.108)),more:(x,y,z)=>{let d=stick(x,y,z,0,.150,-.100,0,.156,-.128,.013,.019);d=melt(d,stick(x,y,z,0,.156,-.128,0,.105,-.160,.020,.027),.012);d=melt(d,stick(x,y,z,0,.105,-.160,.004,.030,-.158,.027,.023),.012);return melt(d,stick(x,y,z,.004,.030,-.158,.008,-.035,-.140,.022,.005),.012)}},
+  {edge:hairline(.170,.098,.004),lift:(x,y,z,k)=>{const s=.0065*Math.sin(x*205+1)*Math.sin(y*205)*Math.sin(z*205+2)+.003*Math.sin(x*390+y*90)*Math.sin(y*380+z*120);return .024+.012*smooth((y-.12)/.06)+s},across:(x,y,z)=>x*.7+y*.4+z*.6+.010*Math.sin(y*160+x*90)*Math.sin(z*150),flat:.35,over:.013},
 ];
+// Hair is one smooth solid with the strands pressed into it.
+const waves=u=>.5+.32*Math.sin(u*330+1.6*Math.sin(u*90))+.18*Math.sin(u*610+2*Math.sin(u*130));
+function hairAt(s,deep=.0022){
+  return (x,y,z)=>{
+    const c=skull(x,y,z);const m=s.more?s.more(x,y,z):1,far=Math.min(c-.042,m-.008);if(far>.004)return far;const u=s.across(x,y,z),e=s.edge(x,y,z)+.0022*Math.sin(u*420+Math.sin(u*170)*2);
+    // It ends in a round edge, just over the skin.
+    const cover=clamp((y-e+.005)/(s.over||.022)),deepest=.016;let d=c+deepest-(s.lift(x,y,z,deep?1:0)+deepest)*(1-(1-cover)**3.2);d=Math.max(d,(e-.022-y)*.5);
+    if(s.more)d=melt(d,m,s.fringe?.018:.006);
+    // Hair is kept out of the face.
+    if(s.fringe)d=press(d,egg(x,y-.070,z-.085,.0615,.0985,.0800),.010);
+    return deep&&d<.02?d+deep*(s.flat??1)*(s.knot?s.knot(x,y,z):1)*(1-waves(u)):d;
+  };
+}
+// Turn a solid into a surface that keeps its finest lines, in how it catches the light and in its tone.
+function solid(at,size,h,across,tone=()=>1){
+  const g=cast(at,...size,h),p=g.attributes.position,q=g.attributes.normal,uv=new Float32Array(p.count*2),n=V(),v=V();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);slope(at,v,n);if(Number.isFinite(n.x)&&n.lengthSq()>.5)q.setXYZ(i,n.x,n.y,n.z);uv[i*2]=across(v.x,v.y,v.z)*14;uv[i*2+1]=.5}
+  g.setAttribute('uv',new T.BufferAttribute(uv,2));return painted(g,tone);
+}
 function growHair(k,fine){
-  const s=HAIRS[k],L=new Locks(k*77+5,fine?4:3),{r}=L,at=s.free?upTo:skull,n=V(),seg=fine?(s.long>.2?12:s.long>.12?9:s.curl?8:s.long<.04?4:6):(s.long>.12?6:3),many=Math.round(s.n*(fine?(s.curl?1.6:2.2):.62)),wide=s.wide*(fine?.86:1.8);
-  const shell=sheet(fine?34:22,fine?52:34,(u,j)=>{
-    const a=u*3.1416,b=j*6.2832,d=V(Math.sin(a)*Math.sin(b),Math.cos(a),Math.sin(a)*Math.cos(b)),o=V(0,.105,-.010),R=outward(skull,o,d,.09),p=o.addScaledVector(d,R),cover=smooth((p.y-s.edge(p.x,p.y,p.z))/.016);
-    return p.addScaledVector(d,mix(-.026,s.lift*(s.curl?.50:fine?.26:.55),cover));
-  },true);
-  {const p=shell.attributes.position,q=shell.attributes.normal;let w=0;for(let i=0;i<p.count;i++)w+=q.getX(i)*p.getX(i);if(w<0)flipped(shell)}
-  painted(shell,()=>[.30,.30,.30]);shell.setAttribute('uv',new T.BufferAttribute(new Float32Array(shell.attributes.position.count*2).fill(.5),2));
-  for(let i=0;i<many;i++){
-    const y=1-(i+.5)/many*1.75,a=i*2.39996,q=Math.sqrt(Math.max(0,1-y*y)),d=V(Math.cos(a)*q,y,Math.sin(a)*q),o=V(0,.112,-.012);
-    let p=o.clone().addScaledVector(d,outward(skull,o,d,.09));
-    if(p.y<s.edge(p.x,p.y,p.z)+.001+.004*r())continue;
-    // A bald crown keeps only a few hairs.
-    const lay=r(),phase=r()*6.28,step=s.long*(.75+.4*r())/seg,jitter=V(r()-.5,r()-.5,r()-.5).multiplyScalar(s.messy||.16),points=[],outs=[];
-    let way=s.comb(p).normalize().add(jitter);
-    for(let m=0;m<=seg;m++){
-      slope(at,p,n);
-      const t=m/seg,lift=s.lift*(.30+.70*lay)*(t<.3?mix(.62,1,t/.3):mix(1,.80,(t-.3)/.7)),h=at(p.x,p.y,p.z);
-      if(h<lift||!s.free||p.y>.10)p.addScaledVector(n,(lift-h)*(m?.75:1));
-      // Combed out of the face
-      if(s.free&&p.z>.030&&p.y<.158){const out=.050+.012*smooth((.158-p.y)/.05);if(Math.abs(p.x)<out)p.x+=(Math.sign(p.x||1)*out-p.x)*.8}
-      const b=way.clone().cross(n).normalize(),w=s.wave*Math.sin(phase+t*(s.curl?15:7)+p.y*20)*Math.min(1,t*2);
-      points.push(p.clone().addScaledVector(b,w).addScaledVector(n,s.curl?s.wave*Math.cos(phase+t*15)*.8:0));outs.push(n.clone());
-      if(s.stop&&p.distanceTo(s.stop)<.022)break;
-      if(s.floor!==undefined&&p.y<s.floor+.02*lay-.012)break;
-      way.multiplyScalar(.8).addScaledVector(s.comb(p).normalize().add(jitter),.45);way.y-=s.fall*(.25+t);
-      way.addScaledVector(n,-way.dot(n)*(at(p.x,p.y,p.z)<.03?1:.3)).normalize();
-      // At the nape and past the head it hangs.
-      p=p.clone().addScaledVector(way,step);
-    }
-    L.add(points,outs,wide*(.7+.6*r()),wide*.30,(.72+.40*r())*(.70+.38*lay));
-  }
-  if(s.bun){
-    const c=s.bun,N=fine?90:26;
-    for(let i=0;i<N;i++){const tilt=r()*1.5-.75,from=r()*6.28,R=.031+.006*r(),ax=V(Math.sin(tilt)*.7,Math.cos(from*.5)*.5,-1).normalize(),u=ax.clone().cross(V(0,1,.2)).normalize(),v=ax.clone().cross(u),points=[],outs=[],off=(r()-.5)*.034;
-      for(let m=0;m<=8;m++){const a=from+m*.33,q=Math.sqrt(Math.max(.0001,R*R-off*off)),d=u.clone().multiplyScalar(Math.cos(a)*q).addScaledVector(v,Math.sin(a)*q).addScaledVector(ax,off);points.push(c.clone().add(d));outs.push(d.normalize())}
-      L.add(points,outs,wide*1.1,wide*.5,.62+.5*r())}
-  }
-  if(s.tail){
-    const N=fine?130:34;
-    for(let i=0;i<N;i++){const a=r()*6.28,q=Math.sqrt(r()),points=[],outs=[],side=V(Math.cos(a)*q,Math.sin(a)*q*.8,0);let p=s.tail.clone().addScaledVector(side,.011),way=V(side.x*.35,.25+side.y*.3,-1).normalize();const len=.23*(.75+.3*r());
-      for(let m=0;m<=9;m++){points.push(p.clone().addScaledVector(V(1,0,0),.003*Math.sin(m*.8+a)));outs.push(V(side.x,.1,-.6).normalize());way.y-=.42;way.x*=.8;way.normalize();p=p.clone().addScaledVector(way,len/9);const h=upTo(p.x,p.y,p.z);if(h<.012)p.z-=.012-h}
-      L.add(points,outs,wide,wide*.5,.60+.55*r())}
-    L.add([V(-.001,.142,-.106),V(0,.142,-.112),V(0,.141,-.119)],[V(0,1,0),V(0,1,0),V(0,1,0)],.015,.015,.12,1);
-  }
-  return merge([[L.shape(),'#fff'],[shell,'#fff']]);
+  const s=HAIRS[k],at=hairAt(s,fine?.0022:0),low=s.more&&s.fringe?-.135:-.045;
+  return merge([[solid(at,[[-.125,.125],[low,.262],[-.215,.112]],fine?.0036:.0098,s.across,(x,y,z)=>{const l=mix(.90,mix(.72,1.10,waves(s.across(x,y,z))),s.knot?s.knot(x,y,z):1)*mix(.72,1,smooth((y-low)/.14));return[l,l,l]}),'#fff']]);
 }
 // Eyebrows, and a beard for one of them, in the colour of the hair
 function browShape(f,at){
-  const L=new Locks(91,3),{r}=L,n=V(),front=(x,y)=>{let z=.125;for(let i=0;i<22;i++)z-=at(x,y,z)*.8;return V(x,y,z)};
-  const strand=(p,way,long,lift,wide,tone,seg=2)=>{const points=[],outs=[];for(let m=0;m<=seg;m++){slope(at,p,n);p=p.clone().addScaledVector(n,lift*(m?1:.4)-at(p.x,p.y,p.z));points.push(p);outs.push(n.clone());way.addScaledVector(n,-way.dot(n)).normalize();p=p.clone().addScaledVector(way,long/seg)}L.add(points,outs,wide,wide*.55,tone)};
-  const thick=f.man?1:.72;
-  for(const s of [1,-1])for(let i=0;i<46;i++){const u=i/45,y=.1218+(f.man?.0035:.0055)*Math.sin(u*2.5)-.0035*u*u+(r()-.5)*.0046*thick*(1-.6*u);strand(front(s*(.0125+.0335*u),y),V(s,mix(.75,-.30,Math.min(1,u*1.4)),0),.0085,.0011,.00095*thick+.0003,.75+.4*r())}
-  if(f.beard)for(let i=0;i<1100;i++){
-    const a=(r()*2-1)*1.5,x=Math.sin(a)*.066,y=-.022+.085*r(),d=V(Math.sin(a),0,Math.cos(a)),o=V(0,y,.010),p=o.addScaledVector(d,outward(at,V(0,y,.010),d,.07,14)),X=Math.abs(p.x);
-    // Not on the lips, and up to the ears at the side
-    if(lipsAt(X,p.y,p.z,f)<.0035||(p.y>.052&&X<.040)||(X>.024&&X<.044&&p.y>.036)||p.z<-.002||(X<.0105&&p.y>.022&&p.y<.034&&r()<.6))continue;
-    strand(p,V(Math.sign(x)*.12,-1,.05),.011,.0026,.0013,.65+.5*r());
+  const front=(x,y)=>{let z=.125;for(let i=0;i<22;i++)z-=at(x,y,z)*.8;return V(x,y,z)},n=V(),list=[];
+  for(const s of [1,-1]){
+    const mid=u=>front(s*(.0135+.0360*u),.1262+.0050*Math.sin(u*2.6)-.0045*u*u);
+    const g=sheet(16,8,(u,j)=>{const p=mid(u),d=mid(Math.min(1,u+.05)).sub(mid(Math.max(0,u-.05))).normalize();slope(at,p,n);const b=n.clone().cross(d).normalize(),a=j*6.2832,k=Math.sqrt(clamp(u*9+.05))*(1-u**2.6*.92);return p.addScaledVector(b,Math.cos(a)*.0033*f.brow*k).addScaledVector(n,.0002+Math.sin(a)*.0021*k)},true);
+    const p=g.attributes.position,q=g.attributes.normal,m=mid(.5);let w=0;for(let i=0;i<p.count;i++)w+=q.getZ(i)*(p.getZ(i)-m.z)+q.getY(i)*(p.getY(i)-m.y);if(w<0)flipped(g);
+    g.setAttribute('uv',new T.BufferAttribute(new Float32Array(p.count*2).fill(.5),2));list.push([painted(g,()=>[.85,.85,.85]),'#fff']);
   }
-  return merge([[L.shape(),'#fff']]);
+  if(f.beard){
+    const across=(x,y,z)=>Math.atan2(x,z)*.07,beard=(x,y,z)=>{
+      const X=Math.abs(x),d=at(x,y,z);if(d>.03)return d-.01;
+      // Up to the ears at the side, round the mouth in front
+      const top=X<.034?.0600-.012*smooth((X-.012)/.020):mix(.0470,.1200,smooth((X-.046)/.026)**1.5),lips=smooth((Math.min(lipsAt(X,y,z,f),stick(X,y,z,0,.0402,.0900,.0225,.0420,.0800,.0030,.0022))-.0024)/.0040),k=Math.min(clamp((top-y)/.007),clamp((y+.018)/.014),clamp((z+.004)/.012),lips);
+      return d+.004-(.0078+.003*smooth((.02-y)/.03))*(1-(1-k)**1.5)+.0008*(1-waves(across(x,y,z)));
+    };
+    list.push([solid(beard,[[-.085,.085],[-.045,.130],[-.020,.115]],.0036,across,(x,y,z)=>{const l=mix(.70,1.05,waves(across(x,y,z)));return[l,l,l]}),'#fff']);
+  }
+  return merge(list);
 }
 
 // A solid turned into a surface: one point in each cell it passes through
@@ -259,6 +232,9 @@ function cast(at,[x0,x1],[y0,y1],[z0,z1],h){
     const d=at(x0+i*h,y0+j*h,z0+k*h);let skip=Math.max(1,Math.floor(Math.abs(d)*.8/h));while(skip-->0&&i<nx)f[id(i++,j,k)]=d;
   }
   for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+    // Most cells are all on one side.
+    const q=id(i,j,k),o=f[q]<0,J=nx,K=nx*ny;
+    if(f[q+1]<0===o&&f[q+J]<0===o&&f[q+J+1]<0===o&&f[q+K]<0===o&&f[q+K+1]<0===o&&f[q+K+J]<0===o&&f[q+K+J+1]<0===o)continue;
     let n=0,sx=0,sy=0,sz=0;
     for(let e=0;e<12;e++){
       const ax=e>>2,u=e&1,v=e>>1&1,a=ax===0?[0,u,v]:ax===1?[u,0,v]:[u,v,0],b=[...a];b[ax]=1;
@@ -307,8 +283,8 @@ const strands=()=>drawn(256,16,(g,w,h)=>{const r=chance(12);for(let x=0;x<w;x++)
 // What people are made of. The same light, a little softer on skin.
 function complexion(){
   const on=typeof document!=='undefined',std=o=>new T.MeshStandardMaterial({vertexColors:true,...o});
-  const skin=std({roughness:.55,envMapIntensity:.8});
+  const skin=std({roughness:.62,envMapIntensity:.9});
   // Light goes a little way into skin and comes out red, most of all where light turns to shade.
-  skin.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nfloat soft=clamp(1.-dot(reflectedLight.directDiffuse,vec3(1.4)),0.,1.);reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(.105,.030,.014)*soft;')};
-  return{skin,hair:std({roughness:.74,envMapIntensity:.55,map:on?strands():null}),eye:std({roughness:.06,envMapIntensity:1.6})};
+  skin.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nfloat soft=clamp(1.-dot(reflectedLight.directDiffuse,vec3(1.4)),0.,1.);reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(.170,.075,.045)*soft;')};
+  return{skin,hair:std({roughness:.52,envMapIntensity:.9,map:on?strands():null}),eye:std({roughness:.12,envMapIntensity:1})};
 }

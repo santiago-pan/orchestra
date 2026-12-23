@@ -259,9 +259,9 @@ class House{
   // The shapes of someone's head
   person({face,hair}){
     const t=this.troupe,{skin,hair:locks,eye}=this.stuff,two=(name,make,stuff,cast=true)=>{if(!t.kinds[name])t.kind(name,later(name+'full',()=>make(true)),stuff,cast,kept(name+'far',()=>make(false)))},f=FACES[face];
-    two('head'+face,fine=>sculptHead(f,headAt(f),fine),skin);two('hair'+hair,fine=>growHair(hair,fine),locks);two('lid',fine=>merge([[lidShape(true,fine),'#fff']]),skin,false);
+    two('head'+face,fine=>sculptHead(f,headAt(f,fine),fine),skin);two('hair'+hair,fine=>growHair(hair,fine),locks);two(f.man?'lid':'lashes',fine=>merge([[lidShape(true,fine,f.man?1:1.6),'#fff']]),skin,false);
     t.kind('brow'+face,kept('brow'+face,()=>browShape(f,headAt(f))),locks,false);
-    t.kind('eyes',kept('eyes',()=>merge(tint('#fff',...[1,-1].map(s=>eyeball().translate(s*EYE[0],EYE[1],EYE[2]))))),eye,false);t.kind('iris',kept('iris',()=>merge([[irisShape(),'#fff']])),eye,false);t.kind('glasses',kept('glasses',glassesShape),this.stuff.varnish,false);
+    t.kind('eyes',kept('eyes',()=>merge(tint('#fff',...[1,-1].map(s=>eyeball().translate(s*EYE[0],EYE[1],EYE[2])),...sparkle()))),eye,false);t.kind('iris',kept('iris',()=>merge([[irisShape(),'#fff']])),eye,false);t.kind('glasses',kept('glasses',glassesShape),this.stuff.varnish,false);
   }
   // Who is near enough to be drawn in full, seen from p with an opening of fov degrees
   watch(p,ahead,fov){

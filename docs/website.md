@@ -22,7 +22,7 @@ Every song has an address made from its id. Online it is `/brahms-3`; from the d
 
 ## How it is made
 
-[library.py](../library.py) builds the page from [src/library.html](../src/library.html). The people are drawn in code too, with nothing downloaded: [faces.js](../src/live/faces.js) sculpts ten faces and grows ten hairstyles lock by lock, [people.js](../src/live/people.js) cuts the clothes, and each player gets a mix of these that stays the same every time. Those near you are drawn in full detail and the others more simply. The live view is in [src/live](../src/live) and needs nothing extra from a new song: players, bows, breaths and beats all follow from its seats and notes. An instrument that is new to the library needs a shape in [instruments.js](../src/live/instruments.js). The stage in [src/stage.js](../src/stage.js) is shared with the mixer pages.
+[library.py](../library.py) builds the page from [src/library.html](../src/library.html). The people are drawn in code too, with nothing downloaded: [faces.js](../src/live/faces.js) sculpts ten faces and ten hairstyles in the manner of an animated film, with large eyes and soft features, [people.js](../src/live/people.js) cuts the clothes, and each player gets a mix of these that stays the same every time. Those near you are drawn in full detail and the others more simply. The live view is in [src/live](../src/live) and needs nothing extra from a new song: players, bows, breaths and beats all follow from its seats and notes. An instrument that is new to the library needs a shape in [instruments.js](../src/live/instruments.js). The stage in [src/stage.js](../src/stage.js) is shared with the mixer pages.
 
 ## Publishing
 

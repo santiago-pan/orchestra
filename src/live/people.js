@@ -171,14 +171,14 @@ function looks(r){
   const woman=r()<.5,face=(woman?5:0)+Math.floor(r()*5),skin=Math.floor(r()*SKIN.length),dark=[2,4,5,7].includes(skin),f=FACES[face],old=f.age>.7||r()<.10;
   const tone=old?6+Math.floor(r()*2):dark?[0,5,1][Math.floor(r()*3)]:[0,1,2,3,4,8,2,1][Math.floor(r()*8)];
   const hair=woman?5+Math.floor(r()*5):f.age>.5&&r()<.45?3:f.beard&&r()<.5?2:[0,1,2,0,2][Math.floor(r()*5)];
-  return{woman,face,skin:SKIN[skin],hair:hair===9&&r()<.4?5:hair,tone:HAIR[tone],iris:dark||r()<.55?['#3a2214','#4a2c18','#2a1a12'][Math.floor(r()*3)]:['#4d6a80','#5b6b4a','#6b5a34','#5a6670'][Math.floor(r()*4)],glasses:r()<(old?.6:.22),dress:woman&&r()<.55,skirt:woman&&r()<.6};
+  return{woman,face,skin:SKIN[skin],hair:hair===9&&r()<.4?5:hair,tone:HAIR[tone],iris:dark||r()<.55?['#6b3f22','#7a4a26','#4a2c1a'][Math.floor(r()*3)]:['#5b86a6','#6f8a58','#8a7440','#6d8290'][Math.floor(r()*4)],glasses:r()<(old?.6:.22),dress:woman&&r()<.55,skirt:woman&&r()<.6};
 }
 // A living head: it blinks, and its eyes go from place to place.
 class Face{
   constructor(house,who,phase){
     const add=(k,t)=>house.troupe.add(k,t);this.house=house;this.phase=phase;house.person(who);
     this.still=[add('head'+who.face,who.skin),add('brow'+who.face,who.tone),add('hair'+who.hair,who.tone),add('eyes'),...(who.glasses?[add('glasses',phase>3?'#17171a':'#8a7444')]:[])];
-    this.iris=[1,-1].map(()=>add('iris',who.iris));this.lids=[1,-1].map(()=>add('lid',who.skin));
+    this.iris=[1,-1].map(()=>add('iris',who.iris));this.lids=[1,-1].map(()=>add(FACES[who.face].man?'lid':'lashes',who.skin));
   }
   // aim(n) is where to look during the nth stretch of time.
   pose(t,head,near,aim){
@@ -192,7 +192,7 @@ class Face{
     const back=head.clone().invert(),n=Math.floor(t/2.6+phase),u=smooth(((t/2.6+phase)-n)*2.6/.13);
     const turn=k=>{const p=aim(k,dice).applyMatrix4(back);p.y-=EYE[1];return[clamp(Math.atan2(p.x,p.z),-.55,.55),clamp(Math.atan2(p.y,Math.hypot(p.x,p.z)),-.50,.25)]};
     const a=turn(n-1),b=turn(n),yaw=mix(a[0],b[0],u),pitch=mix(a[1],b[1],u),q=t/3.3+phase*2,w=Math.floor(q),shut=Math.exp(-((((q-w)-.15-.7*dice(w+500))*3.3/.060)**2));
-    const lid=clamp(Math.max(0,-pitch)*.55-Math.max(0,pitch)*.4+.03,-.1,.3)*(1-shut)+.56*shut;
+    const lid=clamp(Math.max(0,-pitch)*.55-Math.max(0,pitch)*.4+.05,-.02,.3)*(1-shut)+SHUT*shut;
     for(const [i,s] of [[0,1],[1,-1]]){
       const at=[s*EYE[0],EYE[1],EYE[2]];
       put(this.iris[i],M().multiplyMatrices(head,pose(at,Q().setFromEuler(new T.Euler(-pitch,yaw,0,'YXZ')))));put(this.lids[i],M().multiplyMatrices(head,pose(at,euler(lid,0,0))));
