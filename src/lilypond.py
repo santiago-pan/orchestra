@@ -175,6 +175,28 @@ def part(name, text, bar, fixes=()):
     r.notes.sort(key=lambda n:(n.bar,n.at,n.pitch))
     return Part(name,r.notes,r.signs),r.now,r.held
 
+def english(name, text, bar):
+    """One part with English note names and no heading, as in the Malahieude edition of King Arthur.
+
+    Returns the part and where it begins and ends, in quarters from the first bar line. Words, trill lines and
+    printing are left out here. What is left still has to be understood by the Reader, down to the last note."""
+    text = re.sub(r'%.*','',text)
+    text = re.sub(r'\\(?:version|language|clef)\s+"[^"]*"|\\override[^\n]*|\^?\\markup\s*\{[^{}]*\}|\^\\[A-Z]+','',text)
+    text = re.sub(r'\\(?:TO|TN|melismaEnd|melisma|partcombine\w+|cresc|p|f)(?![A-Za-z])|\\!','',text)
+    text = re.sub(r'R1\*3/4','r2.',text)
+    upbeat = re.search(r'\\partial\s+(\d+)',text)
+    text = re.sub(r'\\partial\s+\d+','',text)
+    text = re.sub(r'(?<![A-Za-z\\])([a-g])([fs]?)(?![A-Za-z])',lambda m:m[1]+{'f':'es','s':'is','':''}[m[2]],text)
+    # A length may stand apart from its note.
+    text = re.sub(r"(?<![A-Za-z\\])([a-g](?:es|is)?[',]*) +(?=\d)",r'\1',text)
+    r = Reader(text,Fraction(bar))
+    r.now = begin = -length(upbeat[1]) if upbeat else Fraction(0)
+    while r.i<len(r.items):
+        r.one(*r.take())
+    if r.slurred or r.ties:
+        raise ValueError(f'{name} ends inside a slur or a tie')
+    return Part(name,sorted(r.notes,key=lambda n:(n.bar,n.at,n.pitch)),[]),begin,r.now
+
 def read(folder, files, bar, fixes={}):
     """A score from {part name: file}. Every part must be equally long. fixes is {part name: [(printed, corrected)]}."""
     found = {name:part(name,(folder/file).read_text(),bar,fixes.get(name,())) for name,file in files.items()}

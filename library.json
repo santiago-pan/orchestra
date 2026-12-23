@@ -13,10 +13,8 @@
   "group": "Well known", "hall": {"folder": "Summer-Tuned-Hall"}, "room": {"folder": "Summer-Tuned"}},
  {"id": "morning-mood", "title": "Morning Mood", "composer": "Edvard Grieg", "about": "The sunrise from Peer Gynt, complete",
   "group": "Well known", "hall": {"folder": "Morning-Whole-Hall"}, "room": {"folder": "Morning-Whole"}},
- {"id": "fur-elise", "title": "Für Elise", "composer": "Ludwig van Beethoven", "about": "The opening theme, arranged for orchestra",
-  "group": "Well known", "hall": {"folder": "Elise-Hall-Oboe"}, "room": {"folder": "Elise-Oboe"}},
- {"id": "cold-song", "title": "The Cold Song", "composer": "Henry Purcell", "about": "From King Arthur, for strings and horn",
-  "group": "Well known", "hall": {"folder": "Cold-Whole-Hall"}, "room": {"folder": "Cold-Whole"}},
- {"id": "ground", "title": "Ground in C minor", "composer": "Attributed to Henry Purcell", "about": "Excerpts, for string quartet",
-  "group": "Well known", "hall": {"folder": "Ground-Hall"}, "room": {"folder": "Ground"}}
+ {"id": "cold-song", "title": "The Cold Song", "composer": "Henry Purcell", "about": "With the winter scene around it in King Arthur",
+  "group": "Well known", "hall": {"folder": "Winter-Hall"}, "room": {"folder": "Winter"}},
+ {"id": "ground", "title": "Ground in C minor", "composer": "Attributed to Henry Purcell", "about": "Complete, for string quartet",
+  "group": "Well known", "hall": {"folder": "Ground-Whole-Hall"}, "room": {"folder": "Ground-Whole"}}
 ]

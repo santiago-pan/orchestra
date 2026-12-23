@@ -67,7 +67,10 @@ class Player{
   }
   // Bend an arm so that the palm reaches a point. elbow and palm are directions.
   reach(arm,torso,to,elbow,palm){
-    const [a,b]=ARM,s=point(torso,(this.broad||SHOULDER[0])*arm.side,SHOULDER[1],SHOULDER[2]),d=to.clone().sub(s),far=d.length(),L=clamp(far,.12,a+b-.002);
+    const [a,b]=ARM,s=point(torso,(this.broad||SHOULDER[0])*arm.side,SHOULDER[1],SHOULDER[2]),d=to.clone().sub(s);let far=d.length();
+    // For a long reach the shoulder comes along, by three centimetres at most.
+    const give=clamp(far-a-b+.002,0,.03);if(give){s.addScaledVector(d,give/far);d.multiplyScalar(1-give/far);far-=give}
+    const L=clamp(far,.12,a+b-.002);
     this.stretch=Math.max(this.stretch,far-L);
     d.divideScalar(far||1);
     const x=(a*a-b*b+L*L)/(2*L),y=Math.sqrt(Math.max(0,a*a-x*x)),side=elbow.addScaledVector(d,-elbow.dot(d)).normalize();

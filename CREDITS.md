@@ -57,6 +57,13 @@ https://creativecommons.org/licenses/by-sa/4.0/
 The third movement is stored unchanged in scores/source/Vivaldi_Op.8_2_3. The changes made to it are in scores/summer.py.
 Those files, and every recording made from them here, keep this credit and carry the same licence, CC BY-SA 4.0.
 
+Choral Public Domain Library • Purcell, King Arthur, Act III, CC BY 3.0
+Engraved by Jean-Charles Malahieude from Edward Taylor's edition of 1843. IMSLP #194168.
+https://imslp.org/wiki/King_Arthur,_Z.628_(Purcell,_Henry)
+https://creativecommons.org/licenses/by/3.0/
+Five numbers are stored unchanged in scores/source/Purcell_Z.628_3. The changes made to them are in scores/winter.py.
+Those files, and every recording made from them here, keep this credit.
+
 Grieg • Peer Gynt Suite No. 1, Op. 46, Morning Mood, written out here from the full score at IMSLP #02014, public domain
 https://s9.imslp.org/files/imglnks/usimg/7/74/IMSLP02014-Grieg_-_Peer_Gynt_Suite_No.1-1%2C_Op.46-1_%28Full_Score%29.pdf
 Its timing was measured from the Musopen Symphony recording, public domain. None of that sound is used.
