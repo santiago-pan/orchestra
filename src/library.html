@@ -20,7 +20,8 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:13px 28
 #rooms,#look{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0d0d0d70}
 #rooms button,#look button{padding:8px 18px;color:var(--muted)}
 #rooms button[aria-pressed=true],#look button[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
-nav{grid-area:2/1;border-right:1px solid var(--line);overflow-y:auto;padding:20px 14px 24px}
+nav{grid-area:2/1;display:flex;flex-direction:column;border-right:1px solid var(--line);overflow-y:auto;padding:20px 14px 16px}
+nav>*{flex:none}
 nav h2{font:550 11px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:22px 12px 8px}
 nav h2:first-of-type{margin-top:4px}
 .song{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:8px}
@@ -29,7 +30,8 @@ nav h2:first-of-type{margin-top:4px}
 .song time{grid-row:1;grid-column:2;color:var(--muted);font:12px/23px ui-monospace,Menlo,monospace}
 .song[aria-current=true]{background:#ffffff12}
 .song[aria-current=true] b,.song[aria-current=true] time{color:var(--gold)}
-#through{display:flex;align-items:center;gap:9px;margin:22px 12px 0;color:var(--muted);font-size:13px;cursor:pointer}
+#through{display:flex;align-items:center;gap:9px;margin:22px 12px 18px;color:var(--muted);font-size:13px;cursor:pointer}
+#credits{margin:auto 6px 0;align-self:flex-start;color:var(--muted);font-size:13px}
 main{grid-area:2/2;display:flex;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;padding:22px 32px 20px}
 .title{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .small{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:550}
@@ -80,10 +82,12 @@ main:fullscreen{background:#0d0907}
   :root[data-view=live] #stage{position:static;pointer-events:none}
   :root[data-view=live] #live{pointer-events:auto}
   :root[data-view=live] #views{pointer-events:auto;right:32px;top:62px;bottom:auto;z-index:1}
+  /* The published page has no mixer to leave room for. */
+  :root[data-view=live] main:not(:has(#mixer)) #views{top:24px}
   :root[data-view=live] main:after{content:'';position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#0d090700,#0d0907d9 62%);pointer-events:none}
   :root[data-view=live] main:before{content:'';position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#0d0907a8,#0d090700);pointer-events:none;z-index:1}
 }
-@media(min-width:861px) and (max-width:1320px){:root[data-view=live] #views{left:26px;right:auto;top:118px;align-items:flex-start}}
+@media(min-width:861px) and (max-width:1320px){:root[data-view=live] main #views,:root[data-view=live] main:not(:has(#mixer)) #views{left:26px;right:auto;top:118px;align-items:flex-start}}
 @media(max-width:860px){
   html,body{height:auto}
   body{display:block}
@@ -111,7 +115,7 @@ main:fullscreen{background:#0d0907}
 <div id="rooms" role="group" aria-label="Where the orchestra plays"><button data-room="room">Small room</button><button data-room="hall">Concert hall</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
-<div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a><button id="credits">Credits</button></div></div>
+<div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
 <div id="stage"><canvas role="img" aria-label="The orchestra on stage seen from above. A dot lights up while its player plays."></canvas><canvas id="live" tabindex="0" role="img" aria-label="The orchestra playing in a concert hall, seen from the audience. Drag to look around and scroll to zoom." hidden></canvas><div id="wait" role="status" hidden>Opening the hall…</div><div id="views" role="group" aria-label="Where to watch from" hidden></div><span id="who" hidden></span></div>
 <div id="chapters"></div>
 <div class="transport">
@@ -122,7 +126,7 @@ main:fullscreen{background:#0d0907}
 <input id="volume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume"></div>
 <p id="message" role="status"></p>
 </main>
-<nav aria-label="Songs"><label id="through"><input type="checkbox" checked>Go on to the next song</label></nav>
+<nav aria-label="Songs"><label id="through"><input type="checkbox" checked>Go on to the next song</label><button id="credits">Credits</button></nav>
 <dialog aria-label="Credits"><div><span class="small">Credits</span><button id="close">Close ×</button></div><p id="credit"></p></dialog>
 <script id="songs" type="application/json">/*SONGS*/</script>
 <script>/*STAGE*/</script>
