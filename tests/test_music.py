@@ -55,7 +55,7 @@ class ScoreTests(unittest.TestCase):
                 path = Path(temp)/'test.mid'
                 mid.save(path)
                 parts = performance(mido.MidiFile(path))
-            self.assertEqual(set(parts),set(lantern.CHAMBER) if chamber else set(DESKS)-KIT-{'Violins II','Harpsichord'})
+            self.assertEqual(set(parts),set(lantern.CHAMBER) if chamber else set(DESKS)-KIT-{'Violins II','Harpsichord','Solo violin'})
             self.assertEqual(sorted((round(n.start,4),n.pitch,n.velocity,round(n.end,4))
                                     for n in parts['Piano']),
                              sorted((t,p,v,end) for t,p,_,v,end in reference))

@@ -221,7 +221,7 @@ def voices(desk):
 
 # Every other piece. Seats are added only for the players it has.
 # Soloists sit along the front edge, with a piano in the middle and the conductor behind it.
-CHAIRS_MORE = {'Violin I':[(-2.7,-.8)], 'Violin II':[(-1.6,-1)], 'Viola':[(1.6,-1)], 'Cello':[(2.7,-.8)], 'Piano':[(0,-.75)],
+CHAIRS_MORE = {'Solo violin':[(-1.25,-.2)], 'Violin I':[(-2.7,-.8)], 'Violin II':[(-1.6,-1)], 'Viola':[(1.6,-1)], 'Cello':[(2.7,-.8)], 'Piano':[(0,-.75)],
     'Snare drum':[(-3.8,11.2)], 'Suspended cymbal':[(-5,10.9)], 'Triangle':[(-6.1,10.4)], 'Bass drum':[(0,12)], 'Cymbals':[(3.2,11.4)],
     'Harpsichord':[(0,1.1)], 'Harp':[(-6.9,5.7)], 'Glockenspiel':[(-2.6,11.5)], 'Tuba':[(6.4,9)],
     'Flute':[(-3.9,7.4),(-5,7.1)], 'Oboe':[(2.8,7.5),(3.9,7.3)], 'Piccolo':[(-3.9,6.4),(-5,6.1),(-6,5.4)],
@@ -243,9 +243,15 @@ DIVIDED = {'Violins':[wedge(155,178,(3.1,1),(4.4,2)),wedge(131,154,(3.1,1),(4.4,
     'Cellos':[wedge(30,45,(3.4,1),(4.8,1)),wedge(15,30,(3.4,1),(4.8,1)),wedge(0,15,(3.4,1),(4.8,1))],
     'Double bass':[[(6.1,3.2)]]}
 DIVIDED_NAMES = {'Violins':[-4.6,-.45], 'Violas':[1.5,5.05], 'Cellos':[4.3,-.45], 'Double bass':[6.1,3.85]}
+# Smaller orchestras: the seats of each section, and how many groups they are heard as. Everyone else has their usual chair.
+ENSEMBLES = {'strings':{
+    'Violins':(wedge(140,179,(3.1,2),(4.4,2),(5.7,2)),3), 'Violins II':(wedge(97,138,(3.1,2),(4.4,3)),2),
+    'Violas':(wedge(47,85,(3.1,2),(4.4,2)),2), 'Cellos':(wedge(6,42,(3.2,1),(4.5,2)),2), 'Double bass':([(6.1,3.2)],1)}}
+ENSEMBLE_NAMES = {'strings':{'Violins':[-4.9,-.55], 'Violins II':[-2.6,5.0], 'Violas':[2.4,4.9], 'Cellos':[4.3,-.35], 'Double bass':[6.1,3.85],
+    'Solo violin':[-2.0,-.8], 'Harpsichord':[0,1.65]}}
 # Level in dB beside the smaller room of stage.py, so that a balance made there still holds here.
 # Measured in the full orchestra's seats; trim() corrects it for any other seat.
-TRIM = {'Violin I':-1.9,'Violin II':-2.0,'Viola':-0.9,'Cello':-1.6,'Violins':-4.4,'Violins II':-4.4,'Violas':-5.3,'Cellos':-2.5,
+TRIM = {'Solo violin':-1.9,'Violin I':-1.9,'Violin II':-2.0,'Viola':-0.9,'Cello':-1.6,'Violins':-4.4,'Violins II':-4.4,'Violas':-5.3,'Cellos':-2.5,
     'Double bass':-3.7,'Harp':-4,'Glockenspiel':-7.1,'Flute':-6.7,'Oboe':-6.4,'Clarinet':-4.8,'Bassoon':-4.9,'Piccolo':-6.6,
     'Horn':-6.5,'Trumpet':-7.6,'Trombone':-5.3,'Tuba':-7.2,'Timpani':-6.7,
     'Harpsichord':-2.8,'Snare drum':-6.5,'Bass drum':-5.9,'Cymbals':-5.9,'Suspended cymbal':-7.1,'Triangle':-1.4}
@@ -288,7 +294,7 @@ def cast(parts):
 def chamber(parts):
     return all(desk in CHAMBER and (desk not in WINDS or not any(n.player for n in notes)) for desk,notes in parts.items())
 
-def seats(parts, divided=False):
+def seats(parts, divided=False, ensemble=None):
     """The seats of one piece after cast()."""
     out = []
     for desk,notes in parts.items():
@@ -296,6 +302,9 @@ def seats(parts, divided=False):
             out.append(Seat(desk,0,*CHAMBER[desk][0]))
         elif divided and desk in DIVIDED:
             out += [Seat(desk,player,*at) for player in sorted({n.player for n in notes}) for at in DIVIDED[desk][player]]
+        elif ensemble and desk in ENSEMBLES[ensemble]:
+            places,groups = ENSEMBLES[ensemble][desk]
+            out += [Seat(desk,i*groups//len(places),*at) for i,at in enumerate(places)]
         elif desk in GROUPS:
             out += [s for s in seating() if s.desk==desk]
         else:
@@ -321,13 +330,13 @@ def voice_job(task):
     keep = store and (lambda mono,side:store.keep(desk,voice,mono,side,chairs,float(db)))
     return render_voice(*rest,keep=keep)*np.float32(10**(db/20))
 
-def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, store=None):
+def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, store=None, ensemble=None):
     """A stem for every desk of a piece. parts have been through cast().
 
     recordings are finished stereo takes to use for a desk, as (samples, how much hall they need).
     store is a places.Dry that keeps every player before the room, to hear them from other seats.
     """
-    chairs = seats(parts,divided)
+    chairs = seats(parts,divided,ensemble)
     tasks = []
     for desk,notes in parts.items():
         for voice in sorted({s.voice for s in chairs if s.desk==desk}):
@@ -338,8 +347,9 @@ def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, s
                 tasks.append((desk,('recorded',x,None,frames,room,at)))
             else:
                 apart = divided and desk in DIVIDED
+                count = 1 if apart else ENSEMBLES[ensemble][desk][1] if ensemble and desk in GROUPS else None
                 mine = [n for n in notes if not (desk in WINDS or apart) or n.player==voice]
-                tasks.append((desk,('played',desk,voice,mine,frames,shapes.get(desk),at,piano,1 if apart else None,theirs,store)))
+                tasks.append((desk,('played',desk,voice,mine,frames,shapes.get(desk),at,piano,count,theirs,store)))
     stems = {}
     with ProcessPoolExecutor(7,initializer=quiet_threads) as pool:
         for (desk,_),x in zip(tasks,pool.map(voice_job,[t for _,t in tasks])):
@@ -372,9 +382,9 @@ def beats(mid, first=None):
     count = np.arange(-int(first//step),int((end-first)//step)+1)
     return [[round(float(np.interp(first+k*step,at,clock)),3),int(k%bar==0)] for k in count]
 
-def stage(parts, times, divided=False):
+def stage(parts, times, divided=False, ensemble=None):
     """What the player draws."""
     small = chamber(parts)
-    return dict(seats=[[s.desk,s.voice,s.x,s.y] for s in seats(parts,divided)],scale=.5 if small else 1,
+    return dict(seats=[[s.desk,s.voice,s.x,s.y] for s in seats(parts,divided,ensemble)],scale=.5 if small else 1,
         beats=[] if small else times,conductor=None if small else [0,.95] if 'Piano' in parts else [0,-.35],
-        **(dict(names=DIVIDED_NAMES) if divided else {}))
+        **(dict(names=DIVIDED_NAMES) if divided else dict(names=ENSEMBLE_NAMES[ensemble]) if ensemble else {}))

@@ -9,6 +9,8 @@
   "group": "Well known", "hall": {"folder": "Brahms-3-Hall"}, "room": {"folder": "Brahms-3"}},
  {"id": "brandenburg-3", "title": "Brandenburg Concerto No. 3", "composer": "Johann Sebastian Bach", "about": "The first movement, complete, for nine strings, bass and harpsichord",
   "group": "Well known", "hall": {"folder": "Brandenburg-3-Hall"}, "room": {"folder": "Brandenburg-3"}},
+ {"id": "summer", "title": "Summer: Presto", "composer": "Antonio Vivaldi", "about": "The storm from The Four Seasons, for solo violin and strings",
+  "group": "Well known", "hall": {"folder": "Summer-Hall"}, "room": {"folder": "Summer"}},
  {"id": "morning-mood", "title": "Morning Mood", "composer": "Edvard Grieg", "about": "Peer Gynt, the opening minute",
   "group": "Well known", "hall": {"folder": "Morning-Oboe"}, "room": {"folder": "Morning-Room-Oboe"}},
  {"id": "fur-elise", "title": "Für Elise", "composer": "Ludwig van Beethoven", "about": "The opening theme, arranged for orchestra",

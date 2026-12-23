@@ -1,4 +1,5 @@
 """The version of the page that goes online."""
+from html import escape
 import json
 import re
 import struct
@@ -39,6 +40,17 @@ class WebTests(unittest.TestCase):
             # Whoever hears the borrowed audience must be told its licence.
             if s['id']=='beethoven-5':
                 self.assertIn('shared under CC BY-SA 3.0: https://creativecommons.org',data['credits'])
+            if s['id']=='summer':
+                self.assertIn('shared under the same licence, CC BY-SA 4.0',data['credits'])
+        # Every song has a page of its own, with its name in the preview of a shared link.
+        self.assertEqual({p.stem for p in (ROOT/'dist/pages').glob('*.html')},{s['id'] for s in songs})
+        for s in songs:
+            self.assertRegex(s['id'],r'^[a-z0-9-]+$')
+            self.assertFalse((ROOT/'dist'/s['id']).exists(),'This address belongs to a file')
+            alone = (ROOT/'dist/pages'/(s['id']+'.html')).read_text()
+            self.assertIn(f'<link rel="canonical" href="{web.SITE}{s["id"]}">',alone)
+            self.assertIn(f'<meta property="og:title" content="{escape(s["title"])}, {escape(s["composer"])}">',alone)
+            self.assertEqual(alone[alone.index('<style>'):],page[page.index('<style>'):])
         for name in re.findall(r'(?:href|content)="(?:https://orchestra\.pancarneiro\.com/)?([\w-]+\.(?:svg|png|jpg))"',page):
             self.assertTrue((ROOT/'dist'/name).exists(),name)
 

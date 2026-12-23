@@ -23,7 +23,7 @@ function direct(desks,length){
       // Who really plays in this stretch, and not only rings on in the hall
       let busy=0;for(let k=0;k<12;k++){const x=t+(k+.5)/12*long;if(d.notes.some(n=>n[0]<x+.3&&n[1]>x-.3))busy++}
       if(busy<7)return;
-      const v=busy*1.5+sum/(b-a)-usual[i]*.75-Math.max(0,30-(t-used[i]))*1.1+(WINDS[d.name]?6:0);
+      const v=busy*1.5+sum/(b-a)-usual[i]*.75-Math.max(0,30-(t-used[i]))*1.1+(WINDS[d.name]?6:d.name==='Solo violin'?10:0);
       if(sum/(b-a)>18&&v>top){top=v;best=i}
     });
     // Begin wide, and come back to the whole orchestra and the conductor in between.

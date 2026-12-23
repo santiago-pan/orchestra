@@ -25,5 +25,9 @@ aws s3 cp dist/icon.svg "$dest/icon.svg" --content-type image/svg+xml --cache-co
 aws s3 cp dist/icon-180.png "$dest/icon-180.png" --content-type image/png --cache-control "$week" --only-show-errors
 aws s3 cp dist/share.jpg "$dest/share.jpg" --content-type image/jpeg --cache-control 'public,max-age=86400' --only-show-errors
 aws s3 cp dist/index.html "$dest/index.html" --content-type 'text/html; charset=utf-8' --cache-control 'no-cache,max-age=0,must-revalidate' --only-show-errors
+# Each song's own address, such as /brahms-3
+for page in dist/pages/*.html; do
+  aws s3 cp "$page" "$dest/$(basename "$page" .html)" --content-type 'text/html; charset=utf-8' --cache-control 'no-cache,max-age=0,must-revalidate' --only-show-errors
+done
 aws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths '/*' --query 'Invalidation.Id' --output text
 echo 'Published. CloudFront needs a minute or so to show it everywhere.'

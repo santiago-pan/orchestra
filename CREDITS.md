@@ -50,6 +50,13 @@ Used with tuning, tone shaping, phrasing, sustain and hall processing.
 Concert Hall B from Apple Space Designer is used for room processing when installed locally.
 The impulse response is not included in the sample library.
 
+Mutopia Project • Vivaldi, Il cimento dell'armonia e dell'inventione, Concerto II "L'estate", CC BY-SA 4.0
+Mutopia-2010/02/08-336, engraved by an anonymous maintainer from a facsimile of the 1725 print.
+https://github.com/MutopiaProject/MutopiaProject/tree/a7a4cb420d/ftp/VivaldiA/O8/summer
+https://creativecommons.org/licenses/by-sa/4.0/
+The third movement is stored unchanged in scores/source/Vivaldi_Op.8_2_3. The changes made to it are in scores/summer.py.
+Those files, and every recording made from them here, keep this credit and carry the same licence, CC BY-SA 4.0.
+
 Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
 https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
 https://creativecommons.org/licenses/by/3.0/

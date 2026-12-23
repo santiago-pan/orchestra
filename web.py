@@ -1,5 +1,6 @@
 """Build dist/: the library page as a website, without the mixer pages. deploy.sh publishes it."""
 import hashlib
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -10,14 +11,17 @@ import sys
 from src.score import ROOT
 
 SITE = 'https://orchestra.pancarneiro.com/'
-ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Brahms, Bach, Grieg and Purcell. Choose your seat, or stand among the players.'
+ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Brahms, Bach, Grieg and Purcell. Choose your seat, or stand among the players.'
 OUT = ROOT/'dist'
-HEAD = f'''<meta name="description" content="{ABOUT}">
-<link rel="canonical" href="{SITE}">
+def head(path='', title='Orchestra', about=ABOUT):
+    """What a browser tab, a search engine and a link preview say about the page, or about one song."""
+    title,about = escape(title),escape(about)
+    return f'''<meta name="description" content="{about}">
+<link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#1a1613">
-<meta property="og:type" content="website"><meta property="og:url" content="{SITE}"><meta property="og:title" content="Orchestra">
-<meta property="og:description" content="{ABOUT}">
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{title}">
+<meta property="og:description" content="{about}">
 <meta property="og:image" content="{SITE}share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">'''
 AUDIENCE = '''The concert hall recordings of this song, from every seat, include the audience credited below.
@@ -88,7 +92,15 @@ def build():
     page,mixers = re.subn(r'<a id="mixer".*?</a>','',page)
     if mixers!=1 or page.count('<!--WEB-->')!=1:
         sys.exit('Orchestra.html is not as expected. Run library.py first.')
-    put(OUT/'index.html',page.replace('<!--WEB-->',HEAD).encode())
+    put(OUT/'index.html',page.replace('<!--WEB-->',head()).encode())
+    # The same page at the address of each song, so that a shared link shows its name. deploy.sh serves these without .html.
+    for old in (OUT/'pages').glob('*.html'):
+        if old.stem not in {s['id'] for s in songs}:
+            old.unlink()
+    for s in songs:
+        name = f"{s['title']}, {s['composer']}"
+        alone = page.replace('<!--WEB-->',head(s['id'],name,f"{s['about']}. Played by a virtual orchestra in a 3D concert hall. Choose your seat."))
+        put(OUT/'pages'/(s['id']+'.html'),alone.replace('<title>Orchestra</title>',f'<title>{escape(name)}</title>').encode())
     put(OUT/'credits.txt',(ROOT/'CREDITS.md').read_bytes())
     for source in [*(ROOT/'src/web').glob('*.*'),*(ROOT/'vendor/three').glob('*')]:
         if not source.name.startswith('.'):

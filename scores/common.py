@@ -17,12 +17,13 @@ def desk_audio(job):
     os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
     return render_part(*job)
 
-def publish(out, title, subtitle, credits, parts, duration, midi, chapters, balance={}, shapes={}, lossless=True, concert=False, compare=None, beats=None, divided=False):
+def publish(out, title, subtitle, credits, parts, duration, midi, chapters, balance={}, shapes={}, lossless=True, concert=False, compare=None, beats=None, divided=False, ensemble=None):
     """parts hold Notes in seconds, balance is a trim in dB and shapes is expression over time.
 
     concert seats the players in the large hall and draws the stage. compare is an earlier render of the same score.
     beats are the conductor's, as (seconds, opens a bar). They are read from midi otherwise.
     divided gives each player of a string section a line and a place of their own.
+    ensemble is a smaller orchestra from hall.ENSEMBLES.
     lossless embeds the exact stems in the player. Long pieces for many players load faster without it.
     """
     frames = round(duration*RATE)
@@ -38,11 +39,11 @@ def publish(out, title, subtitle, credits, parts, duration, midi, chapters, bala
     store = places.Dry(out/'dry') if concert else None
     if concert:
         parts = hall.cast(parts)
-        info['stage'] = hall.stage(parts,[[round(t,3),strong] for t,strong in beats] if beats else hall.beats(midi),divided)
+        info['stage'] = hall.stage(parts,[[round(t,3),strong] for t,strong in beats] if beats else hall.beats(midi),divided,ensemble)
         info['takes'] = TAKES
     with ProcessPoolExecutor(min(6,len(parts))) as pool:
         if concert:
-            stems = hall.render(parts,frames,shapes,divided=divided,store=store).values()
+            stems = hall.render(parts,frames,shapes,divided=divided,store=store,ensemble=ensemble).values()
         else:
             stems = pool.map(desk_audio,[(desk,notes,frames,None,shapes.get(desk),divided) for desk,notes in parts.items()])
         for (desk,notes),x in zip(parts.items(),stems):

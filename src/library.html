@@ -111,7 +111,7 @@ main:fullscreen{background:#0d0907}
 <div id="rooms" role="group" aria-label="Where the orchestra plays"><button data-room="room">Small room</button><button data-room="hall">Concert hall</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
-<div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a><button id="credits">Credits</button></div></div>
+<div class="links"><button id="link" title="Copy a link that opens this song" hidden>Copy link</button><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a><button id="credits">Credits</button></div></div>
 <div id="stage"><canvas role="img" aria-label="The orchestra on stage seen from above. A dot lights up while its player plays."></canvas><canvas id="live" tabindex="0" role="img" aria-label="The orchestra playing in a concert hall, seen from the audience. Drag to look around and scroll to zoom." hidden></canvas><div id="wait" role="status" hidden>Opening the hall…</div><div id="views" role="group" aria-label="Where to watch from" hidden></div><span id="who" hidden></span></div>
 <div id="chapters"></div>
 <div class="transport">
@@ -136,7 +136,13 @@ const keep=(k,v)=>{try{localStorage.setItem('orchestra.'+k,v)}catch{}},kept=k=>{
 // One player for each place to listen from: the small room, the best seat in the hall, and the other seats
 const sound=Object.fromEntries(['room','hall','front','podium','inside','balcony'].map(k=>[k,new Audio()])),loaded={},waiting={};
 let place=ROOMS.includes(kept('room'))?kept('room'):'hall',volume=Number(kept('volume')??1);
-let index=Math.max(0,songs.findIndex(s=>s.id===kept('song'))),song=null,stage=null,desks=[],playing=false,turn=0;
+// Every song has an address: /brahms-3 online, and Orchestra.html#brahms-3 from the disk. Both are understood everywhere.
+const online=!!$('link[rel=canonical]'),address=id=>online?'/'+id:'#'+id;
+function linked(){
+  for(const name of [location.hash.slice(1),location.pathname.split('/').pop()]){const i=songs.findIndex(s=>s.id===name);if(i>=0)return i}
+  return -1;
+}
+let index=linked()>=0?linked():Math.max(0,songs.findIndex(s=>s.id===kept('song'))),song=null,stage=null,desks=[],playing=false,turn=0;
 
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 // Online, the address of a file changes when the song does, so that no browser keeps an old one.
@@ -291,6 +297,8 @@ async function choose(i,go){
   stop();index=(i+songs.length)%songs.length;song=null;
   const s=songs[index];
   keep('song',s.id);
+  // The bare address stays as it is until a song is chosen.
+  if(linked()!==index&&(mine>1||linked()>=0))try{history.replaceState(null,'',address(s.id)+(online?location.search:''))}catch{}
   $('#message').textContent='';$('#play').disabled=true;$('#chapters').replaceChildren();
   tell(s);$('h1').textContent=s.title;$('#composer').textContent=s.composer;$('#about').textContent=s.about;
   document.title=s.title+' · Orchestra';
@@ -392,6 +400,16 @@ $('#seek').onchange=e=>{
   jump(t);if(playing&&active().paused)start();
 };
 $('#volume').value=volume;$('#volume').oninput=e=>{volume=+e.target.value;keep('volume',volume);clearInterval(active().fading);active().volume=volume};
+// Someone changed the address by hand, or followed a link to another song on this page.
+addEventListener('hashchange',()=>{const i=linked();if(i>=0&&i!==index)choose(i,playing)});
+if(location.protocol.startsWith('http')&&navigator.clipboard){
+  const b=$('#link');b.hidden=false;
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(new URL(address(songs[index].id),location.href).href);b.textContent='Link copied'}
+    catch{b.textContent='Could not copy'}
+    clearTimeout(b.back);b.back=setTimeout(()=>{b.textContent='Copy link'},1800);
+  };
+}
 $('#credits').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();
 document.onkeydown=e=>{
   if($('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;

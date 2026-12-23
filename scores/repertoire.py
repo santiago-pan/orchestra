@@ -1,11 +1,12 @@
 """Well-known pieces from engraved scores. Run one in both rooms with python -m scores.repertoire fate.
 
-Every score is from OpenScore Orchestra (CC0) in scores/source. See engraved.py for what each choice means.
+The scores are in scores/source, from OpenScore Orchestra (CC0) unless a piece says otherwise. See engraved.py for what each choice means.
 """
 import argparse
 from pathlib import Path
 
 from scores.common import publish
+from scores import summer as vivaldi
 from scores.engraved import Piece
 from src.score import ROOT
 
@@ -62,13 +63,24 @@ def brandenburg():
 First movement, complete. Three violins, three violas, three cellos, violone and harpsichord.
 {SCORE.format('https://musescore.com/score/5090058')}The harpsichord plays the printed bass line. A player would improvise chords above it.""")
 
+def summer():
+    return Piece('Summer, third movement','Antonio Vivaldi  /  The Four Seasons  ·  Presto',vivaldi.score(),
+        {1:150,40:149,41:147,49:145,(51,0):143,55:150,74:147,85:151,97:147,101:151,109:147,113:151,116:146,120:151,(128,0):150,(129,2):141,(130,0):132},
+        beat=1,holds={5:.45},ensemble='strings',stress=.14,
+        balance={'Solo violin':5,'Violins':3.5,'Violins II':2.5,'Violas':1,'Cellos':0,'Double bass':-1,'Harpsichord':-7},
+        # The soloist plays along with the first violins between the solos, as one of them.
+        leads=[('Violin solo',a,b,-3) for a,b in ((1,39),(55,73),(85,96),(101,108),(113,115),(120,130))]+[('Violin solo',109,112,1),('Violin solo',116,119,3)],
+        chapters=[(1,'The storm breaks'),(10,'Falling scales'),(21,'Rushing upwards'),(40,'Violin alone'),(55,'Orchestra'),(74,'Second solo'),
+            (85,'Unison'),(97,'Over one long note'),(101,'Scales return'),(109,'Leaping bow'),(120,'Last storm')],
+        credits=vivaldi.CREDITS)
+
 # id: (folder in previews, piece)
-PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg)}
+PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer)}
 
 def make(piece, out, concert):
     parts,shapes = piece.score()
     publish(out,piece.title,piece.subtitle,piece.credits(),parts,piece.duration,piece.midi(parts,shapes),piece.chapters(),
-            piece.balance,shapes,lossless=False,concert=concert,beats=piece.beats(),divided=piece.divided)
+            piece.balance,shapes,lossless=False,concert=concert,beats=piece.beats(),divided=piece.divided,ensemble=piece.ensemble)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])

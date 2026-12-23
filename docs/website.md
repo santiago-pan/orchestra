@@ -10,6 +10,12 @@
 
 From an engraved score (MusicXML, .mxl) step 1 is shorter. Put the file in [scores/source](../scores/source) and add a piece to [scores/repertoire.py](../scores/repertoire.py): the file, the tempo at a few bars, the conductor's beat, chapters and credits. Then `.venv/bin/python -m scores.repertoire the-id` renders both rooms, in about a minute. Repeats, first and second endings, fermatas, dynamics, bowing, trills and transposing instruments are read from the score. A piece can also say who leads and where, how long each fermata lasts, and correct a mistake in the transcription. [scores/engraved.py](../scores/engraved.py) explains every choice.
 
+Mutopia publishes LilyPond files instead. [src/lilypond.py](../src/lilypond.py) reads their plain notation into the same form and checks every bar line, and [scores/summer.py](../scores/summer.py) shows what a piece may add: a double bass, a harpsichord and dynamics that the edition leaves out. A `Solo violin` stands beside the conductor, and `ensemble='strings'` seats a small string orchestra instead of the full sections.
+
+## Links to a song
+
+Every song has an address made from its id. Online it is `/brahms-3`; from the disk it is `Orchestra.html#brahms-3`. Both forms work in both places. The address follows the song that is chosen, and an unknown one opens the page as usual. [web.py](../web.py) also writes the page once for each song in `dist/pages`, so that a shared link shows its title, and [deploy.sh](../deploy.sh) puts them online without `.html`. An id in [library.json](../library.json) is therefore a public address: do not change it later.
+
 ## How it is made
 
 [library.py](../library.py) builds the page from [src/library.html](../src/library.html). The people are drawn in code too, with nothing downloaded: [faces.js](../src/live/faces.js) sculpts ten faces and grows ten hairstyles lock by lock, [people.js](../src/live/people.js) cuts the clothes, and each player gets a mix of these that stays the same every time. Those near you are drawn in full detail and the others more simply. The live view is in [src/live](../src/live) and needs nothing extra from a new song: players, bows, breaths and beats all follow from its seats and notes. An instrument that is new to the library needs a shape in [instruments.js](../src/live/instruments.js). The stage in [src/stage.js](../src/stage.js) is shared with the mixer pages.

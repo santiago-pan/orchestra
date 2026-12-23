@@ -9,10 +9,11 @@ import re
 import mido
 import numpy as np
 
-from src.musicxml import read
+from src.musicxml import Score, read
 from src.score import DESKS, ROOT, WINDS, Note
 
 LEVELS = {'ppp':18,'pp':26,'p':38,'mp':50,'mf':62,'f':84,'ff':104,'fff':112}
+SOLOISTS = {'Solo violin'}
 SECTIONS = {'Violins','Violins II','Violas','Cellos','Double bass'}
 # Trims in dB for a full orchestra. First violins and trumpets lead, and the woodwinds sit inside it.
 BALANCE = {'Piccolo':4.5,'Flute':-2.5,'Oboe':1,'Clarinet':-3,'Bassoon':-3.5,'Horn':-2,'Trumpet':5,'Trombone':0,'Timpani':1.5,
@@ -22,11 +23,11 @@ HOLD, BREATH = 1.2, .22
 TRILL = .075
 
 SEATS = [(r'Piccolo','Piccolo'),(r'Flute','Flute'),(r'Oboe','Oboe'),(r'Clarinet','Clarinet'),
-    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),
-    (r'Violins? (1|I)','Violins'),(r'Violins? (2|II)','Violins II'),(r'Violas?','Violas'),(r'(Violonc|C)ello?s?','Cellos'),(r'Contrabass|Double ?bass','Double bass')]
+    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
+    (r'Violin solo','Solo violin'),(r'Violins? (1|I)','Violins'),(r'Violins? (2|II)','Violins II'),(r'Violas?','Violas'),(r'(Violonc|C)ello?s?','Cellos'),(r'Contrabass|Double ?bass','Double bass')]
 
 ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani',
-    'Harp','Harpsichord','Violins','Violins II','Violas','Cellos','Double bass']
+    'Harp','Harpsichord','Solo violin','Violins','Violins II','Violas','Cellos','Double bass']
 # Players at a desk with another name
 EXTRA = {'Contrabassoon':('Bassoon',2),'Alto Trombone':('Trombone',0),'Tenor Trombone':('Trombone',1),'Bass Trombone':('Trombone',2)}
 
@@ -132,8 +133,8 @@ def library():
 
 class Piece:
     def __init__(self, title, subtitle, source, tempo, beat, chapters, credits, route=None, seats={}, balance={}, holds=None,
-                 leads=(), arco={}, pluck=None, after={}, divided=False, dynamics={}, range=1):
-        """source is the score, or one for each movement by number.
+                 leads=(), arco={}, pluck=None, after={}, divided=False, dynamics={}, range=1, ensemble=None, stress=0):
+        """source is the score, or one for each movement by number: a file in scores/source, or a Score.
 
         tempo is {bar or (bar, position): quarter notes a minute}, or a function returning (quarter, tempo) points for the whole route.
         beat is how many quarter notes the conductor beats, for each movement. chapters are (bar, name) or (bar, name, time through).
@@ -144,11 +145,14 @@ class Piece:
         pluck is (first bar, last bar) where the strings are plucked and the transcription does not say so.
         dynamics is {(part, bar): dynamic} where the transcription has a wrong one.
         range below 1 brings the soft dynamics nearer to the loud ones, for listening at home.
+        ensemble is a smaller orchestra from hall.ENSEMBLES.
+        stress leans on the beats, for music in even notes: a share of the loudness on the first note of a bar, and half of it on other beats.
         divided keeps the players of a string section on lines of their own, as in a concerto for nine strings.
         """
         self.title, self.subtitle, self.text, self.divided = title,subtitle,credits,divided
+        self.ensemble, self.stress = ensemble,stress
         self.sources = source if isinstance(source,dict) else {1:source}
-        self.scores = {m:read(ROOT/'scores/source'/path) for m,path in self.sources.items()}
+        self.scores = {m:s if isinstance(s,Score) else read(ROOT/'scores/source'/s) for m,s in self.sources.items()}
         for (name,bar),value in dynamics.items():
             part = next(p for s in self.scores.values() for p in s.parts if name in (p.name,plain(p.name)))
             wrong = [i for i,s in enumerate(part.signs) if s[0]==bar and s[2]=='dynamic']
@@ -263,7 +267,8 @@ class Piece:
         level = lambda q: float(np.interp(q,*zip(*points)))
         beside = lambda q: level(q)/float(np.interp(q,*zip(*shape))) if shape else 1
         bowed = min((bar for k,bar in self.arco.items() if k in (part.name,plain(part.name),(movement,part.name),(movement,plain(part.name)))),default=10**9)
-        strings = desk in SECTIONS
+        # A soloist bows like a section, and shapes the dynamics alone.
+        strings, bowed_alone = desk in SECTIONS, desk in SOLOISTS
         for n in part.notes:
             q = bars[n.bar-1]+float(n.at)
             if opening-1e-6<=q<closing:
@@ -275,7 +280,7 @@ class Piece:
                 # Grace notes lead into the beat.
                 a = here(q)-.072*(len(graces)-i)
                 v = 86*beside(q) if strings else level(q)*.86
-                notes.append(Note(a,a+.072,n.pitch,round(v),'slur' if i and strings else '',player))
+                notes.append(Note(a,a+.072,n.pitch,round(v),'slur' if i and (strings or bowed_alone) else '',player))
             into = slurred or bool(graces)
             for n in chord:
                 plucked = strings and (n.pizzicato and n.bar<bowed or self.pluck[0]<=n.bar<=self.pluck[1])
@@ -290,7 +295,7 @@ class Piece:
                     for i in range(count):
                         a,b = here(q)+whole*i/count,here(q)+whole*(i+1)/count
                         v = 100*beside(q) if strings else level(q)
-                        notes.append(Note(a,b,n.pitch+(0 if i%2 else n.above),round(v),'slur' if i and strings else '',player))
+                        notes.append(Note(a,b,n.pitch+(0 if i%2 else n.above),round(v),'slur' if i and (strings or bowed_alone) else '',player))
                     continue
                 for i,(offset,length) in enumerate(pieces):
                     at = q+float(offset)
@@ -310,8 +315,8 @@ class Piece:
                         elif not n.slurred:
                             size -= min(.06,.17*size)
                         if size<=.215 and not joined:
-                            style = 'spiccato' if strings else 'staccato'
-                        elif slurred and strings:
+                            style = 'spiccato' if strings or bowed_alone else 'staccato'
+                        elif slurred and (strings or bowed_alone):
                             style = 'slur'
                     if self.held and 'fermata' in n.marks and a+size<self.seconds(self.end)-.1:
                         size -= BREATH
@@ -322,6 +327,9 @@ class Piece:
                         v = min(118,level(at+.05)+(12 if hit(at) else 0))
                         swell = round(level(at+float(length)-.05))
                         swell = swell if size>.45 and abs(swell-v)>3 and not hit(at) else 0
+                    if self.stress:
+                        place = at-float(bars[n.bar-1])
+                        v = min(118,v*(1+self.stress*(1 if place<1e-6 else .5 if abs(place-round(place))<1e-6 else -.25)))
                     if desk=='Harpsichord':
                         style,swell = '',0
                     notes.append(Note(a,a+size,n.pitch,round(max(1,v)),style,player,swell))

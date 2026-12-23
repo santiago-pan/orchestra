@@ -24,7 +24,7 @@ SECTIONS = {
 }
 
 # Solo desks: recordings, level in dB, habitual lead or lag in seconds
-SOLOS = {'Violin I': ('violin',-5.6,-.004), 'Violin II': ('violin',-5.2,.004), 'Viola': ('viola',-2.9,.003), 'Cello': ('cello',-4.1,0.)}
+SOLOS = {'Solo violin': ('violin',-5.6,-.004), 'Violin I': ('violin',-5.6,-.004), 'Violin II': ('violin',-5.2,.004), 'Viola': ('viola',-2.9,.003), 'Cello': ('cello',-4.1,0.)}
 # Recorded strengths as (used below this velocity, bank). Others have a quiet and a loud bank.
 LAYERS = {
     'cello spiccato': ((45,' p'),(62,' mp'),(84,' mf'),(999,' f')), 'cello pizzicato': ((999,''),),
@@ -41,7 +41,7 @@ LINKED = {'slur','slide'}
 SHORT = {'pizzicato': (3.,1.8,.16,.040), 'spiccato': (2.,.9,.10,.090)}
 # The lower strings ring more freely. Keep every desk level with its own long notes.
 RESONANCE = {
-    ('Violin I','pizzicato'):.5, ('Violin II','pizzicato'):.5, ('Viola','pizzicato'):1.9,
+    ('Solo violin','pizzicato'):.5, ('Solo violin','spiccato'):1.4, ('Violin I','pizzicato'):.5, ('Violin II','pizzicato'):.5, ('Viola','pizzicato'):1.9,
     ('Violin I','spiccato'):1.4, ('Violin II','spiccato'):1.9, ('Viola','spiccato'):1.3,
     ('Cellos','pizzicato'):-1.6, ('Double bass','pizzicato'):-3.4, ('Double bass','spiccato'):-1.8}
 

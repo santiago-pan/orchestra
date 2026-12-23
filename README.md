@@ -19,7 +19,7 @@
 
 [![The orchestra seen from the conductor's podium during the finale of Beethoven's Fifth, with the list of songs beside it](docs/images/hero.jpg)](https://orchestra.pancarneiro.com/)
 
-**Orchestra** is a virtual symphony orchestra that plays Beethoven, Brahms, Bach, Grieg and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
+**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Brahms, Bach, Grieg and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
 
 <p align="center">
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
@@ -55,10 +55,13 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Beethoven** | Symphony No. 7, Allegretto, complete | 63 | 8:20 |
 | **Brahms** | Symphony No. 3, Poco allegretto, complete | 60 | 6:05 |
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
+| **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
 | **Grieg** | *Morning Mood*, the opening minute | 51 | 1:00 |
 | **Beethoven** | *Für Elise*, the opening theme arranged for orchestra | 39 | 0:42 |
 | **Purcell** | *The Cold Song* from *King Arthur*, for strings and horn | 51 | 2:08 |
 | **attr. Purcell** | *Ground in C minor*, excerpts for string quartet | 4 | 1:58 |
+
+Every piece has its own address, such as [orchestra.pancarneiro.com/summer](https://orchestra.pancarneiro.com/summer). **Copy link**, beside the title, gives you the one that is open.
 
 <details>
 <summary><strong>Keyboard controls</strong></summary>
@@ -154,6 +157,7 @@ Orchestra stands on the work of musicians, engineers and editors who gave their 
 - **Instruments:** [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) and [VCSL](https://github.com/sgossner/VCSL) by Versilian Studios, [Karoryfer × bigcat cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello), all CC0, and the [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/mis.html).
 - **Scores:** [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) by Mark Gotham and contributors, the [Mutopia Project](https://www.mutopiaproject.org/) and [IMSLP](https://imslp.org).
 - **Audience:** recorded in the Concertgebouw, Amsterdam, by Beeld en Geluid, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The concert recording of the Beethoven finale carries the same licence.
+- **Vivaldi:** engraved by the Mutopia Project from the 1725 print, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recordings of *Summer* carry the same licence.
 
 The performers and full details are in [CREDITS.md](CREDITS.md). Keep them with anything you render.
 

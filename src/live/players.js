@@ -23,7 +23,7 @@ const STRINGS={
   Cellos:{size:[.755,1.03,.115,'#702e10',1,false],open:[36,43,50,57],bow:.59,thick:1.4,low:true,pin:.34},
   'Double bass':{size:[1.12,1.55,.19,'#5a250d',.96,false],open:[28,33,38,43],bow:.54,thick:1.7,low:true,pin:.17,stands:true},
 };
-const SAME={'Violins II':'Violins','Violin I':'Violins','Violin II':'Violins',Viola:'Violas',Cello:'Cellos'};
+const SAME={'Solo violin':'Violins','Violins II':'Violins','Violin I':'Violins','Violin II':'Violins',Viola:'Violas',Cello:'Cellos'};
 const STICKS={Timpani:1,Glockenspiel:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||KEYS[n]||n==='Harp');
 // Where players look. Violins and cellos turn a little towards the audience.
 const LOOK=n=>/^(Viol|Cell)/.test(n)?[0,-1.6]:n==='Double bass'?[0,-.6]:[0,-1.2];
@@ -33,8 +33,8 @@ class Player{
     const r=chance(seed*7919+13);for(let i=0;i<4;i++)r();
     Object.assign(this,{house,name,line,desk,late:(r()-.5)*.03,phase:r()*6.28,big:.9+.22*r(),stretch:0});
     this.string=STRINGS[SAME[name]||name];this.wind=WINDS[name]&&house.winds[name];
-    this.stands=!!(this.string?.stands||STICKS[name]);this.hip=this.stands?HIP.standing:HIP.seated;
-    let h=riser(x,y),[tx,ty]=LOOK(name),turn=Math.atan2(tx-x,y-ty);
+    this.solo=name==='Solo violin';this.stands=!!(this.string?.stands||this.solo||STICKS[name]);this.hip=this.stands?HIP.standing:HIP.seated;
+    let h=riser(x,y),[tx,ty]=this.solo?[x+.9,y-2]:LOOK(name),turn=Math.atan2(tx-x,y-ty);
     if(name==='Timpani'){const far=Math.hypot(x,y),k=(far+.4)/far;x*=k;y*=k;h=RISERS[3][1]}
     if(name==='Harpsichord'){x-=1.2;turn=Math.PI/2}
     this.base=pose(spot(x,y,h),euler(0,turn+(r()-.5)*.10,0));this.place=[x,y,h];this.turn=turn;
@@ -92,7 +92,7 @@ class Player{
     const head=M().multiplyMatrices(torso,pose(NECK,euler(...nod)));
     // Eyes on the music, and now and then on the conductor
     const lead=house.conductor,far=this.string?.low?.98:.80;
-    this.look.pose(t,head,this.near,(n,dice)=>lead&&dice(n)<.30?spot(lead.x,lead.y,1.72):point(this.base,(dice(n+9)-.5)*.30,this.stands?1.25:.88,far));
+    this.look.pose(t,head,this.near,(n,dice)=>lead&&dice(n)<.30?spot(lead.x,lead.y,1.72):this.solo?point(this.base,(dice(n+9)-.3)*1.6,1.35,3):point(this.base,(dice(n+9)-.5)*.30,this.stands?1.25:.88,far));
     if(this.string)this.bowing(t,i,on,up,u,torso);
     else if(this.wind)this.blowing(t,i,on,up,torso,force);
     else if(this.sticks)this.striking(t,torso);
@@ -279,7 +279,7 @@ class House{
       const m=pose(spot(x+Math.sin(turn)*far,y-Math.cos(turn)*far,a.place[2]),euler(0,turn+Math.PI,0));
       this.fix(this.troupe.add('desk'),m);this.fix(this.troupe.add('sheet'),m);
     }
-    for(const p of this.players)if(p.stands&&p.string){const m=M().multiplyMatrices(p.base,pose([-.55,.12,.85],euler(0,Math.PI+.5,0)));this.fix(this.troupe.add('desk'),m);this.fix(this.troupe.add('sheet'),m)}
+    for(const p of this.players)if(p.string?.stands){const m=M().multiplyMatrices(p.base,pose([-.55,.12,.85],euler(0,Math.PI+.5,0)));this.fix(this.troupe.add('desk'),m);this.fix(this.troupe.add('sheet'),m)}
   }
   pose(t,force){for(const p of this.players)p.pose(t);this.conductor?.pose(t,force);this.troupe.sent()}
   dispose(){this.troupe.dispose();for(const m of Object.values(this.stuff))m.dispose()}

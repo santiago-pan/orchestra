@@ -8,14 +8,14 @@ from .score import ROOT, DESKS
 
 SCALES = json.loads((ROOT/'winds.json').read_text())
 WINDS = {'Flute','Oboe','Clarinet','Bassoon','Horn','Piccolo','Trumpet','Trombone','Tuba'}
-SOLOS = {'Violin I','Violin II','Viola','Cello'}
+SOLOS = {'Solo violin','Violin I','Violin II','Viola','Cello'}
 # Attack lead, attack length, release, cutoff at mezzoforte.
 PROFILES = {
     'Clarinet': (.041,.081,.120,7800), 'Flute': (.061,.089,.123,8300),
     'Oboe': (.039,.066,.099,5300), 'Bassoon': (.053,.087,.134,6500),
     'Horn': (.094,.165,.185,5400), 'Piccolo': (.038,.067,.105,10200),
     'Trumpet': (.046,.078,.115,7200), 'Trombone': (.062,.101,.148,6100),
-    'Tuba': (.085,.134,.185,5400), 'Violin I': (.066,.103,.155,7050),
+    'Tuba': (.085,.134,.185,5400), 'Violin I': (.066,.103,.155,7050), 'Solo violin': (.066,.103,.155,7050),
     'Violin II': (.075,.127,.175,7700), 'Viola': (.084,.15,.19,3600),
     'Cello': (.095,.163,.212,3400)
 }
@@ -131,7 +131,7 @@ def trimmed(x,sr,desk,label):
 
 def lowest_pitch(desk):
     return {'Clarinet':50,'Oboe':58,'Flute':59,'Piccolo':74,'Bassoon':34,'Horn':34,
-            'Violin I':55,'Violin II':55,'Viola':48,'Cello':36}.get(desk,30)
+            'Solo violin':55,'Violin I':55,'Violin II':55,'Viola':48,'Cello':36}.get(desk,30)
 
 def slur(a,b):
     if a.pitch==b.pitch or abs(a.pitch-b.pitch)>12:
@@ -250,7 +250,7 @@ def play_line(desk,notes,frames,rate,rng,source):
                 amp=amp*(1+((n.swell/n.velocity)**1.31-1)*np.clip((t+onset)/duration,0,1)**1.3)
             if prev:
                 amp=amp+(.44*((line[i-1].velocity/100)**1.31-amp))*np.exp(-t/.045)
-            trim={'Violin I':-2.5, 'Violin II':-2.2, 'Horn':2., 'Clarinet':1.7, 'Flute':1.5, 'Cello':-1.45, 'Viola':-1.,'Oboe':-.8}.get(desk,0)
+            trim={'Solo violin':-2.5, 'Violin I':-2.5, 'Violin II':-2.2, 'Horn':2., 'Clarinet':1.7, 'Flute':1.5, 'Cello':-1.45, 'Viola':-1.,'Oboe':-.8}.get(desk,0)
             y*=arc*amp*.031*10**((DESKS[desk][2]+trim)/20)
             # Let the air ease before an interval and recover on the next
             # pitch. Small steps keep the breath moving through the change.

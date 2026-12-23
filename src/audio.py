@@ -14,7 +14,7 @@ RATE = 48000
 CATALOG = json.loads((ROOT/'samples.json').read_text())['instruments']
 LOUDER = {'Trumpet':((82,'trumpet loud'),), 'Trombone':((88,'trombone loud'),(58,'trombone medium'))}
 STRUCK = {'Harp','Glockenspiel','Timpani','Piano'}
-BOWED = {'Violin I','Violin II','Viola','Cello','Violins','Violas','Cellos','Double bass'}
+BOWED = {'Solo violin','Violin I','Violin II','Viola','Cello','Violins','Violas','Cellos','Double bass'}
 
 def source(desk, pitch, velocity, piano):
     if desk == 'Piano':

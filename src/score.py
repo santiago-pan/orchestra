@@ -19,25 +19,27 @@ DESKS = {
     'Violins II': (48, -.22, -3.5),
     # Percussion is chosen by name, or by the note on a drum channel. It has no program of its own.
     'Harpsichord': (6, 0, -7), 'Snare drum': (47, -.28, 0), 'Bass drum': (47, .02, 3),
-    'Cymbals': (47, .22, -1), 'Suspended cymbal': (47, -.36, -7), 'Triangle': (47, -.42, -10)
+    'Cymbals': (47, .22, -1), 'Suspended cymbal': (47, -.36, -7), 'Triangle': (47, -.42, -10),
+    # In front of an orchestra, beside the conductor
+    'Solo violin': (40, -.14, -2)
 }
 KIT = {'Snare drum','Bass drum','Cymbals','Suspended cymbal','Triangle'}
 # General MIDI drum notes, as (desk, style)
 DRUMS = {35:('Bass drum',''), 36:('Bass drum',''), 38:('Snare drum',''), 40:('Snare drum',''),
          49:('Cymbals',''), 57:('Cymbals',''), 51:('Suspended cymbal',''), 59:('Suspended cymbal',''),
          80:('Triangle','staccato'), 81:('Triangle','')}
-BANKS = {'Violin I':'violin', 'Violin II':'violin', 'Double bass':'bass', 'Glockenspiel':'bells'}
+BANKS = {'Solo violin':'violin', 'Violin I':'violin', 'Violin II':'violin', 'Double bass':'bass', 'Glockenspiel':'bells'}
 PROGRAMS = {p:name for name,(p,_,_) in reversed(DESKS.items())}
 PROGRAMS.update({1:'Piano', 44:'Violins', 45:'Violins', 49:'Violins', 59:'Trumpet', 61:'Horn'})
 TREMOLO, PIZZICATO = 44, 45
 NAMES = {name.lower():name for name in DESKS}
-NAMES.update({'violin':'Violin I','doublebass':'Double bass','french horn':'Horn',
+NAMES.update({'violin':'Violin I','violin solo':'Solo violin','doublebass':'Double bass','french horn':'Horn',
               'contrabass':'Double bass','grand piano':'Piano','strings':'Violins',
               'snare':'Snare drum','side drum':'Snare drum','gran cassa':'Bass drum','cembalo':'Harpsichord',
               'clash cymbals':'Cymbals','crash cymbals':'Cymbals','piatti':'Cymbals','suspended cymbals':'Suspended cymbal',
               'violins i':'Violins','violins 1':'Violins','violins 2':'Violins II'})
 
-STRINGS = {'Violins','Violins II','Violas','Cellos','Double bass','Violin I','Violin II','Viola','Cello'}
+STRINGS = {'Violins','Violins II','Violas','Cellos','Double bass','Violin I','Violin II','Viola','Cello','Solo violin'}
 WINDS = {'Flute','Oboe','Clarinet','Bassoon','Horn','Piccolo','Trumpet','Trombone','Tuba'}
 SEAT = re.compile(r'^(.*\D)\s*([1-4])$')
 STYLES = re.compile(r'[\s,(]+(?:(pizz(?:icato)?)|(spicc(?:ato)?|stacc(?:ato)?)|(trem(?:olo)?|roll))\.?\)?$')
