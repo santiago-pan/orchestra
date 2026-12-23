@@ -11,23 +11,23 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 
 from src.musicxml import Score, read
-from src.score import DESKS, ROOT, WINDS, Note
+from src.score import DESKS, KIT, ROOT, WINDS, Note
 
 LEVELS = {'ppp':18,'pp':26,'p':38,'mp':50,'mf':62,'f':84,'ff':104,'fff':112}
 SOLOISTS = {'Solo violin'}
 SECTIONS = {'Violins','Violins II','Violas','Cellos','Double bass'}
 # Trims in dB for a full orchestra. First violins and trumpets lead, and the woodwinds sit inside it.
-BALANCE = {'Piccolo':4.5,'Flute':-2.5,'Oboe':1,'Clarinet':-3,'Bassoon':-3.5,'Horn':-2,'Trumpet':5,'Trombone':0,'Timpani':1.5,
+BALANCE = {'Piccolo':4.5,'Flute':-2.5,'Oboe':1,'Clarinet':-3,'Bassoon':-3.5,'Horn':-2,'Trumpet':5,'Trombone':0,'Tuba':0,'Timpani':1.5,'Bass drum':0,'Cymbals':0,
     'Violins':7.5,'Violins II':4,'Violas':-1,'Cellos':.5,'Double bass':1}
 # Seconds added by a fermata, and the breath after it
 HOLD, BREATH = 1.2, .22
 TRILL = .075
 
 SEATS = [(r'Piccolo','Piccolo'),(r'Flute','Flute'),(r'Oboe','Oboe'),(r'Clarinet','Clarinet'),
-    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
+    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Trombone','Trombone'),(r'Bass drum','Bass drum'),(r'Cymbals','Cymbals'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
     (r'Violin solo','Solo violin'),(r'Violins? (1|I)','Violins'),(r'Violins? (2|II)','Violins II'),(r'Violas?','Violas'),(r'(Violonc|C)ello?s?','Cellos'),(r'Contrabass|Double ?bass','Double bass')]
 
-ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani',
+ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani','Bass drum','Cymbals',
     'Harp','Harpsichord','Solo violin','Violins','Violins II','Violas','Cellos','Double bass']
 # Players at a desk with another name
 EXTRA = {'Contrabassoon':('Bassoon',2),'Alto Trombone':('Trombone',0),'Tenor Trombone':('Trombone',1),'Bass Trombone':('Trombone',2)}
@@ -292,7 +292,9 @@ class Piece:
                 plucked = strings and (n.pizzicato and n.bar<bowed or self.pluck[0]<=n.bar<=self.pluck[1])
                 whole = here(q+float(n.length))-here(q)
                 unit = whole/float(n.length)*float(n.tremolo) if n.tremolo else 0
-                fast = n.tremolo is not None and (n.tremolo==0 or unit<(.095 if desk=='Timpani' else .125)) or 'trill' in n.marks and desk=='Timpani'
+                # In a tune of quick repeated notes, every stroke is still a note of its own.
+                tune = n.tremolo and n.length<=2*n.tremolo
+                fast = n.tremolo is not None and (n.tremolo==0 or not tune and unit<(.095 if desk=='Timpani' else .125)) or 'trill' in n.marks and desk=='Timpani'
                 pieces = [(Fraction(0),n.length)] if n.tremolo is None or fast else strokes(n)
                 hit = lambda at: at in accents or 'accent' in n.marks or 'strong-accent' in n.marks
                 if 'trill' in n.marks and desk!='Timpani':
@@ -313,17 +315,19 @@ class Piece:
                         style = 'pizzicato'
                     elif fast and desk in SECTIONS|{'Timpani'}:
                         style = 'tremolo'
-                    elif desk!='Timpani':
+                    elif desk not in KIT|{'Timpani'}:
                         if 'staccatissimo' in n.marks:
                             size = max(.07,size*.45)
                         elif 'staccato' in n.marks:
                             size = max(.07,size*.55)
-                        elif not n.slurred:
+                        elif not n.slurred and not tune:
                             size -= min(.06,.17*size)
                         if size<=.215 and not joined:
                             style = 'spiccato' if strings or bowed_alone else 'staccato'
                         elif slurred and (strings or bowed_alone):
                             style = 'slur'
+                    elif desk in KIT and 'staccato' in n.marks:
+                        style = 'staccato'
                     if self.held and 'fermata' in n.marks and a+size<self.seconds(self.end)-.1:
                         size -= BREATH
                     if strings:
@@ -372,7 +376,8 @@ class Piece:
         special = ('pizzicato','spiccato','staccato','tremolo')
         style_of = lambda n: n.mark if n.mark in special else ''
         channels = [c for c in range(16) if c!=9]
-        for channel,(desk,ns) in zip(channels,parts.items()):
+        for desk,ns in parts.items():
+            channel = 9 if desk in KIT else channels.pop(0)
             for player,style in sorted({(n.player,style_of(n)) for n in ns}):
                 number = f' {player+1}' if desk in WINDS and any(n.player for n in ns) else ''
                 track = mid.add_track(f'{desk}{number} {style}'.strip())

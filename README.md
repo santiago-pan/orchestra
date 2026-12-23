@@ -57,6 +57,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
 | **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
 | **Grieg** | *Morning Mood* from *Peer Gynt*, complete | 65 | 3:52 |
+| **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete | 72 | 2:33 |
 | **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it | 54 | 6:15 |
 | **attr. Purcell** | *Ground in C minor*, complete, for string quartet | 4 | 3:04 |
 

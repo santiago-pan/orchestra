@@ -14,7 +14,7 @@ Mutopia publishes LilyPond files instead. [src/lilypond.py](../src/lilypond.py) 
 
 Other LilyPond files need more care: [scores/winter.py](../scores/winter.py) reads parts with English note names, joins five numbers of *King Arthur* with a breath between them, and hands the singers' lines to instruments.
 
-When there is only a printed score, write it out in the shorthand of [src/shorthand.py](../src/shorthand.py), which refuses a bar that does not add up, a tie that leads nowhere or a slur left open. [Morning Mood](../scores/source/Grieg_Op.46_1.txt) was made this way, and [scores/grieg.py](../scores/grieg.py) times it from a recording.
+When there is only a printed score, write it out in the shorthand of [src/shorthand.py](../src/shorthand.py), which refuses a bar that does not add up, a tie that leads nowhere or a slur left open. [Morning Mood](../scores/source/Grieg_Op.46_1.txt) was made this way, and [scores/grieg.py](../scores/grieg.py) times it from a recording. So was [In the Hall of the Mountain King](../scores/source/Grieg_Op.46_4.txt), in 4/4 and with the whole percussion, timed in [scores/king.py](../scores/king.py).
 
 ## Links to a song
 

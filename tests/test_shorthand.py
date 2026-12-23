@@ -48,6 +48,16 @@ class ShorthandTests(unittest.TestCase):
         self.assertEqual(part.signs,[(1,0,'dynamic','p'),(1,0,'wedge','crescendo'),(1,Fraction(3,2),'wedge','stop'),(1,Fraction(3,2),'wedge','diminuendo'),
             (1,3,'wedge','stop'),(2,0,'dynamic','più f'),(2,0,'words','dim.')])
 
+    def test_other_time_signatures(self):
+        s = written('time 4/4\n= Violin 1 | 0 | f c\n1 !fff b4:8')
+        self.assertEqual((s.bars,s.parts[0].signs),([4],[(1,0,'dynamic','fff')]))
+        with self.assertRaises(ValueError):
+            written('time 4/4\n= Violin 1 | 0 | f c\n1 b4:6')
+
+    def test_plucked_bowed_and_repeated(self):
+        self.assertEqual([n.pizzicato for n in line('1 pizz b4:2 arco a4:2 g4:2').notes],[True,False,False])
+        self.assertEqual([n.tremolo for n in line('1 sixteenths b4:2 ^a4 g4:4\n2 b4:6').notes],[Fraction(1,4),None,Fraction(1,4),None])
+
     def test_mistakes_are_refused(self):
         for bars in ('1 b4:5','1 b4:7','1 h4:6','1 b:6','1 b4:6~','1 b4:6~\n2 a4:6','1 (b4:6\n3 b4:6','1 b4:6)','1 b4:6\n1 b4:6','1 !loud b4:6','1 b4:6x'):
             with self.assertRaises(ValueError,msg=bars):

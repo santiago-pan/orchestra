@@ -13,6 +13,8 @@
   "group": "Tonight's programme", "hall": {"folder": "Summer-Tuned-Hall"}, "room": {"folder": "Summer-Tuned"}},
  {"id": "morning-mood", "title": "Morning Mood", "composer": "Edvard Grieg", "about": "The sunrise from Peer Gynt, complete",
   "group": "Tonight's programme", "hall": {"folder": "Morning-Whole-Hall"}, "room": {"folder": "Morning-Whole"}},
+ {"id": "mountain-king", "title": "In the Hall of the Mountain King", "composer": "Edvard Grieg", "about": "The trolls of Peer Gynt, from tiptoe to stampede, complete",
+  "group": "Tonight's programme", "hall": {"folder": "Mountain-King-Hall"}, "room": {"folder": "Mountain-King"}},
  {"id": "cold-song", "title": "The Cold Song", "composer": "Henry Purcell", "about": "With the winter scene around it in King Arthur",
   "group": "Tonight's programme", "hall": {"folder": "Winter-Hall"}, "room": {"folder": "Winter"}},
  {"id": "ground", "title": "Ground in C minor", "composer": "Attributed to Henry Purcell", "about": "Complete, for string quartet",

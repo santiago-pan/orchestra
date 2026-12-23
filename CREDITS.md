@@ -69,6 +69,11 @@ https://s9.imslp.org/files/imglnks/usimg/7/74/IMSLP02014-Grieg_-_Peer_Gynt_Suite
 Its timing was measured from the Musopen Symphony recording, public domain. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac
 
+Grieg • Peer Gynt Suite No. 1, Op. 46, In the Hall of the Mountain King, written out here from the full score at IMSLP #02017, public domain
+https://s9.imslp.org/files/imglnks/usimg/a/ac/IMSLP02017-Grieg_-_Peer_Gynt_Suite_No.1-4%2C_Op.46-4_%28Full_Score%29.pdf
+Its timing was measured from the Musopen Symphony recording, public domain. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg
+
 Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
 https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
 https://creativecommons.org/licenses/by/3.0/

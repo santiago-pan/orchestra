@@ -24,7 +24,7 @@ const STRINGS={
   'Double bass':{size:[1.12,1.55,.19,'#5a250d',.96,false],open:[28,33,38,43],bow:.54,thick:1.7,low:true,pin:.17,stands:true},
 };
 const SAME={'Solo violin':'Violins','Violins II':'Violins','Violin I':'Violins','Violin II':'Violins',Viola:'Violas',Cello:'Cellos'};
-const STICKS={Timpani:1,Glockenspiel:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||KEYS[n]||n==='Harp');
+const STICKS={Timpani:1,Glockenspiel:1},CRASH={'Bass drum':1,Cymbals:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||CRASH[n]||KEYS[n]||n==='Harp');
 // Where players look. Violins and cellos turn a little towards the audience.
 const LOOK=n=>/^(Viol|Cell)/.test(n)?[0,-1.6]:n==='Double bass'?[0,-.6]:[0,-1.2];
 
@@ -33,7 +33,7 @@ class Player{
     const r=chance(seed*7919+13);for(let i=0;i<4;i++)r();
     Object.assign(this,{house,name,line,desk,late:(r()-.5)*.03,phase:r()*6.28,big:.9+.22*r(),stretch:0});
     this.string=STRINGS[SAME[name]||name];this.wind=WINDS[name]&&house.winds[name];
-    this.solo=name==='Solo violin';this.stands=!!(this.string?.stands||this.solo||STICKS[name]);this.hip=this.stands?HIP.standing:HIP.seated;
+    this.solo=name==='Solo violin';this.stands=!!(this.string?.stands||this.solo||STICKS[name]||CRASH[name]);this.hip=this.stands?HIP.standing:HIP.seated;
     let h=riser(x,y),[tx,ty]=this.solo?[x+.9,y-2]:LOOK(name),turn=Math.atan2(tx-x,y-ty);
     if(name==='Timpani'){const far=Math.hypot(x,y),k=(far+.4)/far;x*=k;y*=k;h=RISERS[3][1]}
     if(name==='Harpsichord'){x-=1.2;turn=Math.PI/2}
@@ -62,6 +62,8 @@ class Player{
     }
     if(name==='Glockenspiel')house.fix(add(house.thing('bars',bars)),at(0,0,.42));
     if(STICKS[name]){this.sticks=new Sticks(this.line,name==='Timpani'?.62:9);this.beaters=[add(house.thing('mallet',mallet)),add('mallet')]}
+    if(name==='Bass drum'){house.fix(add(house.thing('big drum',bigDrum,'lacquer')),at(.50,1.02,.32));this.beater=add(house.thing('beater',beater))}
+    if(name==='Cymbals'){const k=house.thing('plate',plate,'metalwood');this.plates=[add(k),add(k)]}
     if(name==='Harpsichord')house.fix(add(house.thing('harpsichord',harpsichord,'lacquer')),at(0,0,.47));
     if(name==='Harp')house.fix(add(house.thing('harp',harp,'metalwood')),at(-.13,0,.34,-.27));
   }
@@ -99,6 +101,7 @@ class Player{
     if(this.string)this.bowing(t,i,on,up,u,torso);
     else if(this.wind)this.blowing(t,i,on,up,torso,force);
     else if(this.sticks)this.striking(t,torso);
+    else if(CRASH[this.name])this.crashing(t,i,torso);
     else this.plucking(t,i,torso);
     this.face=head;
   }
@@ -157,6 +160,25 @@ class Player{
     });
     this.then=t;
   }
+  // One stroke at a time: a pair of cymbals, or the big drum with a beater
+  crashing(t,i,torso){
+    const {line,base}=this,up=line.up(t),since=i<0?9:t-line.start[i],to=(line.start[i+1]??1e9)-t,away=Math.min(clamp(to/.24)**.8,smooth(since/.34)),put=(k,m)=>this.house.troupe.put(k,m);
+    if(this.plates){
+      const y=mix(1.0,1.31,up)+.03*away*up,z=mix(.24,.37,up),d=mix(.25,.016+.19*away,up);
+      this.arms.forEach((arm,n)=>{
+        const s=arm.side,out=way(base,s,.16*away*s*-1,-.10*away),p=point(base,s*d,y+s*.07*away*up,z);
+        put(this.plates[n],frame(p,way(base,0,0,1),out));
+        this.reach(arm,torso,p.addScaledVector(out,.095),way(base,s*.8,-.9,-.35),out.clone().negate());
+      });
+      return;
+    }
+    const lift=mix(.75,away,up),[left,right]=this.arms;
+    const grip=point(base,mix(-.09,-.25,lift),mix(1.04,1.08,lift),.31),B=frame(grip,way(base,1,.62*lift,.10+.25*lift),V(0,1,0));
+    put(this.beater,B);
+    this.reach(right,torso,point(B,0,.034,0),way(base,-1,-.5,-.35),way(B,.15,-1,0));
+    // The other hand lies on the drum, ready to stop it.
+    this.reach(left,torso,point(base,.262,mix(1.02,1.16,up),.17),way(base,.5,-.7,-.6),way(base,1,0,.1));
+  }
   plucking(t,i,torso){
     const {line,name}=this,up=line.up(t),hit=i>=0?Math.exp(-Math.max(0,t-line.start[i])/.07):0;
     const p=i>=0?[line.low[i],line.high[i]]:[52,64];
@@ -180,6 +202,7 @@ const GRIP={
   Piccolo:[[[.15,-.2,-.97],.040,[.8,-1,.1]],[[.0,.2,.97],.032,[-.8,-1,-.1]]],
   Trumpet:[[[-.9,.1,.2],.040,[.9,-1,0]],[[.55,-.75,.2],.040,[-1,-.75,0]]],
   Trombone:[[[-.9,.1,.2],.040,[.9,-1,0]],[[.8,.1,.3],.030,[-.7,-1,0]]],
+  Tuba:[[[-.85,.1,-.35],.052,[.8,-1,0]],[[.1,-.75,-.6],.036,[-1,-.45,-.1]]],
   Horn:[[[-.45,-.1,-.88],.042,[1,-.8,0]],[[.55,.1,.75],.02,[-1,-.6,-.4]]],
   Bassoon:[[[-.8,-.1,-.5],.045,[1,-.7,0]],[[.75,.1,-.5],.045,[-1,-.6,-.1]]],
 };

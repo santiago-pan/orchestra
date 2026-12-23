@@ -222,7 +222,7 @@ def voices(desk):
 # Every other piece. Seats are added only for the players it has.
 # Soloists sit along the front edge, with a piano in the middle and the conductor behind it.
 CHAIRS_MORE = {'Solo violin':[(-1.25,-.2)], 'Violin I':[(-2.7,-.8)], 'Violin II':[(-1.6,-1)], 'Viola':[(1.6,-1)], 'Cello':[(2.7,-.8)], 'Piano':[(0,-.75)],
-    'Snare drum':[(-3.8,11.2)], 'Suspended cymbal':[(-5,10.9)], 'Triangle':[(-6.1,10.4)], 'Bass drum':[(0,12)], 'Cymbals':[(3.2,11.4)],
+    'Snare drum':[(-3.8,11.2)], 'Suspended cymbal':[(-5,10.9)], 'Triangle':[(-6.1,10.4)], 'Bass drum':[(.3,12)], 'Cymbals':[(3.2,11.4)],
     'Harpsichord':[(0,1.1)], 'Harp':[(-6.9,5.7)], 'Glockenspiel':[(-2.6,11.5)], 'Tuba':[(6.4,9)],
     'Flute':[(-3.9,7.4),(-5,7.1)], 'Oboe':[(2.8,7.5),(3.9,7.3)], 'Piccolo':[(-3.9,6.4),(-5,6.1),(-6,5.4)],
     'Clarinet':[(-2.8,8.8),(-3.9,8.6)], 'Bassoon':[(3.9,8.6)], 'Horn':[(-5.7,9.4),(-6.7,8.7)],

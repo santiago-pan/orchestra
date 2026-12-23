@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import grieg, summer as vivaldi
+from scores import grieg, king, summer as vivaldi
 from scores.engraved import Piece
 from src.score import ROOT
 
@@ -81,9 +81,16 @@ def morning():
             (50,'Horn alone'),(56,'Cellos and oboe'),(64,'Violins, softly'),(68,'Birds'),(77,'Horns'),(79,'Last flute'),(85,'Last chord')],
         credits=grieg.CREDITS)
 
+def mountain():
+    return Piece('In the Hall of the Mountain King','Edvard Grieg  /  Peer Gynt Suite No. 1  ·  Op. 46',king.score(),None,beat=1,clock=king.clock(),
+        balance={'Horn':-5,'Timpani':-1.5,'Violins':9.5,'Violins II':6,'Bass drum':5,'Cymbals':5},range=.92,leads=king.LEADS,
+        chapters=[(1,'Horns'),(2,'Cellos and basses'),(6,'Bassoons'),(26,'Violins, plucked'),(30,'Oboe and clarinet'),(34,'Getting faster'),
+            (50,'Full orchestra'),(58,'Higher'),(66,'The chase'),(74,'Crashes'),(86,'Drum roll')],
+        credits=king.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
-    'morning-mood':('Morning-Whole',morning)}
+    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain)}
 
 def make(piece, out, concert):
     parts,shapes = piece.score()

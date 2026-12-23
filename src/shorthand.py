@@ -6,7 +6,8 @@
 
 A letter is a note of the key, and # b n ## override it for that note only. Without an octave it is the nearest one.
 :2 is a length in eighths, one if left out, and half of that inside [ ]. ( ) is a slur, ~ a tie, > an accent, . short,
-^ a grace note, & a roll and %2 a trill two semitones up. pizz plucks the bar.
+^ a grace note, & a roll and %2 a trill two semitones up. pizz plucks the bar, or as far as arco.
+sixteenths repeats every note of the bar in that rhythm. A line with "time 4/4" sets the time signature, which is 6/8 otherwise.
 !p !f !ff are dynamics, !cresc and !dim are words, and !< !> !. open and close a hairpin.
 "upper" and "lower" after a name are the halves of one string section. Every bar must add up.
 """
@@ -20,11 +21,11 @@ STEPS = dict(zip(LETTERS,(0,2,4,5,7,9,11)))
 SHIFT = {'':0,'n':0,'#':1,'##':2,'b':-1}
 PITCH = r'([a-g])(##|#|n|b(?=\d))?(\d)?'
 HEAD = r'[a-g](?:[#][#]?|n|b(?=\d))?\d?'
-TOKEN = re.compile(rf"""(?P<open>\()|(?P<close>\))|(?P<half>\[)|(?P<whole>\])|!(?P<sign>[<>.]|[a-zù]+)|(?P<pizz>pizz)
+TOKEN = re.compile(rf"""(?P<open>\()|(?P<close>\))|(?P<half>\[)|(?P<whole>\])|!(?P<sign>[<>.]|[a-zù]+)|(?P<bow>pizz|arco)|(?P<repeat>sixteenths)
     |r(?::(?P<rest>\d+))?(?![^\s)])
     |(?P<grace>\^)?(?P<heads>{HEAD}(?:/{HEAD})?)(?:%(?P<trill>\d))?(?P<accent>>)?(?P<roll>&)?
      (?::(?P<length>\d*\.\d+|\d+/\d+|\d+))?(?P<short>\.)?(?P<tie>~)?(?![^\s)\]])""",re.VERBOSE)
-DYNAMICS = {'pp','p','mp','mf','f','ff','fp'}
+DYNAMICS = {'pp','p','mp','mf','f','ff','fff','fp'}
 
 def pitch(text, sharps, near):
     """Printed pitch, and its place on the staff for the next letter without an octave."""
@@ -42,7 +43,7 @@ def pitch(text, sharps, near):
 def bar(text, number, players, shift, sharps, size, state):
     """Written notes for each player, and the signs, of one bar. state carries slurs, ties and hairpins into the next."""
     notes,signs = [[] for _ in range(players)],[]
-    at,unit,plucked,end = Fraction(0),1,False,0
+    at,unit,plucked,repeat,end = Fraction(0),1,False,None,0
     text = text.strip()
     while end<len(text):
         m = TOKEN.match(text,end)
@@ -63,8 +64,10 @@ def bar(text, number, players, shift, sharps, size, state):
                             n.slurred = n.slurred and n.at!=line[-1].at
         elif m['half'] or m['whole']:
             unit = Fraction(1,2) if m['half'] else 1
-        elif m['pizz']:
-            plucked = True
+        elif m['bow']:
+            plucked = m['bow']=='pizz'
+        elif m['repeat']:
+            repeat = Fraction(1,4)
         elif m['sign']:
             sign = m['sign']
             if sign in '<>.':
@@ -95,7 +98,7 @@ def bar(text, number, players, shift, sharps, size, state):
             for i,line in enumerate(notes):
                 # Two on a staff take a note each, or share one. A single string part plays every head.
                 for p in heads if players==1 else [heads[min(i,len(heads)-1)]]:
-                    n = Written(number,at/2,length/2,p,state['slur'],marks,Fraction(0) if m['roll'] else None,bool(m['grace']),plucked,int(m['trill'] or 0))
+                    n = Written(number,at/2,length/2,p,state['slur'],marks,Fraction(0) if m['roll'] else None if m['grace'] else repeat,bool(m['grace']),plucked,int(m['trill'] or 0))
                     line.append(n)
                     if m['tie']:
                         state['ties'].add(id(n))
@@ -110,6 +113,9 @@ def read(path):
     parts,ties,last = {},set(),0
     for row in path.read_text().splitlines():
         if not row.strip() or row.startswith('#'):
+            continue
+        if row.startswith('time '):
+            size = Fraction(row[5:])*8
             continue
         if row.startswith('='):
             name,shift,sharps = (x.strip() for x in row[1:].split('|'))

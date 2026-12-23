@@ -1,0 +1,922 @@
+# Edvard Grieg (1843-1907), Peer Gynt Suite No. 1, Op. 46: IV. In the Hall of the Mountain King (In der Halle des Bergkönigs).
+# 88 bars of 4/4. Written out from the printed full score at IMSLP, #02017. The composer and the edition are in the public domain.
+# Notes are as printed for each player. src/shorthand.py explains the shorthand and turns them into sounding pitch.
+# Where the print repeats "cresc." or "più cresc." along one long crescendo, only the first is written here.
+# A short mark on the bass drum or the cymbals stops them with the hand, where the print has a rest.
+time 4/4
+
+= Piccolo | 12 | f c
+58 !ff r:2 ([c6> a#5] c6.) r:2 ([c6> a#5] c6.)
+59 r:2 ([d6> a#5] d6.) r:2 ([c6> a#5] c6.)
+60 r:2 ([c6> a#5] c6.) r:2 ([c6> a#5] c6.)
+61 r:2 ([d6> a#5] d6.) r:2 ([c6> a#5] c6.)
+62 r:2 ([c6> a#5] c6.) r:2 ([c6> a#5] c6.)
+63 r:2 ([d#6> a#5] d#6.) r:2 ([c6> a#5] c6.)
+64 r:2 ([c6> a#5] c6.) r:2 ([c6> a#5] c6.)
+65 r:2 ([d#6> a#5] d#6.) r:2 ([c6> a#5] c6.)
+74-75 r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+76 r:6 !< f5. b5.
+77 a#5. f5. a#5. c6. b5:2. r:2
+78 !ff r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+79 r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+80 r:6 !< f5. b5.
+81 a#5. f5. a#5. c6. b5:2. r:2
+82 !ff r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+83 r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+84 !p !cresc r:2 ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2.
+85 ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2.
+88 !fff r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+
+= Flute 1 | 0 | f c
+26 !p r:2 f5:2. r:2 f5:2.
+27-29 r:2 f5:2. r:2 f5:2.
+34 !cresc r:2 f5:2. r:2 f5:2.
+35-37 r:2 f5:2. r:2 f5:2.
+42-49 r:2 f5:2. r:2 f5:2.
+
+= Flute 2 | 0 | f c
+37 !cresc r:4 c6>:4
+
+= Flute 1+2 | 0 | f c
+50 !ff r:2 ([f6/d6> e#6/c6] f6/d6.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+51 r:2 ([e#6/c6> d##6/b#5] e#6/c6.) r:2 ([en6/cn6> d#6/bn5] en6/cn6.)
+52 r:2 ([d6/b5> c6/a#5] d6/b5.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+53 r:2 ([a6/f6> g#6/e#6] a6/f6.) r:2 ([a6/f6> g#6/e#6] a6/f6.)
+54 r:2 ([f6/d6> e#6/c6] f6/d6.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+55 r:2 ([e#6/c6> d##6/b#5] e#6/c6.) r:2 ([en6/cn6> d#6/bn5] en6/cn6.)
+56 r:2 ([d6/b5> c6/a#5] d6/b5.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+57 r:2 ([a6/f6> g#6/e#6] a6/f6.) r:2 ([a6/f6> g#6/e#6] a6/f6.)
+58 r:2 ([a#6/f6> f6/c6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+59 r:2 ([a#6/f6> f6/d6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+60 r:2 ([a#6/f6> f6/c6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+61 r:2 ([a#6/f6> f6/d6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+62 r:2 ([a#6/f6> f6/c6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+63 r:2 ([a#6/f6> f6/d#6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+64 r:2 ([a#6/f6> f6/c6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+65 r:2 ([a#6/f6> f6/d#6] a#6/f6.) r:2 ([a#6/f6> f6/c6] a#6/f6.)
+66 r:2 ([f6/d6> e#6/c6] f6/d6.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+67 r:2 ([e#6/c6> d##6/b#5] e#6/c6.) r:2 ([en6/cn6> d#6/bn5] en6/cn6.)
+68 r:2 ([d6/b5> c6/a#5] d6/b5.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+69 r:2 ([a6/f6> g#6/e#6] a6/f6.) r:2 ([a6/f6> g#6/e#6] a6/f6.)
+70 r:2 ([f6/d6> e#6/c6] f6/d6.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+71 r:2 ([e#6/c6> d##6/b#5] e#6/c6.) r:2 ([en6/cn6> d#6/bn5] en6/cn6.)
+72 r:2 ([d6/b5> c6/a#5] d6/b5.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+73 r:2 ([f6/d6> e#6/c6] f6/d6.) r:2 ([f6/d6> e#6/c6] f6/d6.)
+74 r:2 ([fn6/d6> en6/c6] fn6/d6.) r:4
+75 r:2 ([f6/d6> e#6/c6] f6/d6.) r:4
+76 b5. c6. d6. e6. !< f6>. d6. f6. r
+77 a#6. f6. a#6. r b6>:4
+78 !ff r:2 ([fn6/d6> en6/c6] fn6/d6.) r:4
+79 r:2 ([f6/d6> e#6/c6] f6/d6.) r:4
+80 b5. c6. d6. e6. !< f6>. d6. f6. r
+81 a#6. f6. a#6. r b6>:4
+82 !ff r:2 ([fn6/d6> en6/c6] fn6/d6.) r:4
+83 r:2 ([fn6/d6> en6/c6] fn6/d6.) r:4
+84 !p !cresc r:2 ([fn6/d6> en6/c6] fn6/d6.) ([fn6/d6> en6/c6] fn6/d6.) ([fn6/d6> en6/c6] fn6/d6.)
+85 ([fn6/d6> en6/c6] fn6/d6.) ([fn6/d6> en6/c6] fn6/d6.) ([fn6/d6> en6/c6] fn6/d6.) ([fn6/d6> en6/c6] fn6/d6.)
+88 !fff r:2 ([f6/d6> e#6/c6] f6/d6.) r:4
+
+= Oboe 1+2 | 0 | f c
+29 !p r:4 a5/a4>:4
+45 !f r:4 a5/a4>:4
+46 !piùf b4/b3. c5/c4. d5/d4. e5/e4. f5/f4>. d5/d4. f5/f4:2.
+47 e#5/e#4>. c5/c4. e#5/e#4:2. en5/en4>. cn5/cn4. en5/en4:2.
+48 b4/b3. c5/c4. d5/d4. e5/e4. f5/f4. d5/d4. f5/f4. b5/b4.
+49 f5/f4. d5/d4. f5/f4. b5/b4. b4/b3>:4
+50 !ff r:2 ([f5/d5> e#5/c5] f5/d5.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+51 r:2 ([e#5/c5> d##5/b#4] e#5/c5.) r:2 ([en5/cn5> d#5/bn4] en5/cn5.)
+52 r:2 ([d5/b4> c5/a#4] d5/b4.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+53 r:2 ([a5/f5> g#5/e#5] a5/f5.) r:2 ([a5/f5> g#5/e#5] a5/f5.)
+54 r:2 ([f5/d5> e#5/c5] f5/d5.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+55 r:2 ([e#5/c5> d##5/b#4] e#5/c5.) r:2 ([en5/cn5> d#5/bn4] en5/cn5.)
+56 r:2 ([d5/b4> c5/a#4] d5/b4.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+57 r:2 ([a5/f5> g#5/e#5] a5/f5.) r:2 ([a5/f5> g#5/e#5] a5/f5.)
+58 r:2 ([c6/a#5> a#5/f5] c6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+59 r:2 ([d6/a#5> a#5/f5] d6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+60 r:2 ([c6/a#5> a#5/f5] c6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+61 r:2 ([d6/a#5> a#5/f5] d6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+62 r:2 ([c6/a#5> a#5/f5] c6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+63 r:2 ([d#6/a#5> a#5/f5] d#6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+64 r:2 ([c6/a#5> a#5/f5] c6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+65 r:2 ([d#6/a#5> a#5/f5] d#6/a#5.) r:2 ([c6/a#5> a#5/f5] c6/a#5.)
+66 r:2 ([f5/d5> e#5/c5] f5/d5.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+67 r:2 ([e#5/c5> d##5/b#4] e#5/c5.) r:2 ([en5/cn5> d#5/bn4] en5/cn5.)
+68 r:2 ([d5/b4> c5/a#4] d5/b4.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+69 r:2 ([a5/f5> g#5/e#5] a5/f5.) r:2 ([a5/f5> g#5/e#5] a5/f5.)
+70 r:2 ([f5/d5> e#5/c5] f5/d5.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+71 r:2 ([e#5/c5> d##5/b#4] e#5/c5.) r:2 ([en5/cn5> d#5/bn4] en5/cn5.)
+72 r:2 ([d5/b4> c5/a#4] d5/b4.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+73 r:2 ([f5/d5> e#5/c5] f5/d5.) r:2 ([f5/d5> e#5/c5] f5/d5.)
+74 r:2 b5/g#5>:2. r:4
+75 r:2 b5/f5>:2. r:4
+76 b4/b3. c5/c4. d5/d4. e5/e4. !< f5/f4>. d5/d4. f5/f4. b5/b4.
+77 a#5/a#4>. f5/f4. a#5/a#4. c6/c5. b5/b4>:4
+78 !ff r:2 b5/g#5>:2. r:4
+79 r:2 b5/f5>:2. r:4
+80 b4/b3. c5/c4. d5/d4. e5/e4. !< f5/f4>. d5/d4. f5/f4. b5/b4.
+81 a#5/a#4>. f5/f4. a#5/a#4. c6/c5. b5/b4>:4
+82 !ff r:2 b5/g#5>:2. r:4
+83 r:2 b5/g#5>:2. r:4
+84 !p !cresc r:2 b5/g#5>:2. b5/g#5>:2. b5/g#5>:2.
+85 b5/g#5>:2. b5/g#5>:2. b5/g#5>:2. b5/g#5>:2.
+88 !fff r:2 b5/b5>:2. r:4
+
+= Oboe 1 | 0 | f c
+30 b4. c5. d5. e5. f5>. d5. f5:2.
+31 e#5>. c5. e#5:2. en5>. cn5. en5:2.
+32 b4. c5. d5. e5. f5. d5. f5. b5.
+33 a5>. f5. d5. f5. a5>:4
+38 !cresc f5. g#5. a#5. b5. c6>. a#5. c6:2.
+39 d6>. a#5. d6:2. c6>. a#5. c6:2.
+40 f5. g#5. a#5. b5. c6>. a#5. c6:2.
+41 d6>. a#5. d6:2. c6>:4
+
+= Oboe 2 | 0 | f c
+37 !p r:4 c5>:4
+
+= Clarinet 1+2 | -3 | 
+26 !p r:2 a5/f5:2. r:2 a5/f5:2.
+27 r:2 g#5/e5:2. r:2 gn5/eb5:2.
+28 r:2 f5/d5:2. r:2 f5/d5:2.
+29 r:2 f5/c5:2. r:2 f5/c5:2.
+34 !cresc r:2 e5/c#5:2. r:2 e5/c#5:2.
+35 r:2 f5/c#5:2. r:2 e5/c#5:2.
+36 r:2 e5/c#5:2. r:2 e5/c#5:2.
+37 r:2 f5/c#5:2. r:2 e5/c#5:2.
+42 r:2 a5/f5:2. r:2 a5/f5:2.
+43 r:2 g#5/e5:2. r:2 gn5/eb5:2.
+44 r:2 f5/d5:2. r:2 f5/d5:2.
+45 r:2 f5/c5:2. r:2 f5/c5:2.
+46 r:2 a5/f5:2. r:2 a5/f5:2.
+47 r:2 g#5/e5:2. r:2 gn5/eb5:2.
+48-49 r:2 f5/d5:2. r:2 f5/d5:2.
+50 !ff r:2 ([a5/f5> g#5/e5] a5/f5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+51 r:2 ([g#5/e5> f##5/d#5] g#5/e5.) r:2 ([gn5/eb5> f#5/dn5] gn5/eb5.)
+52 r:2 ([f5/d5> e5/c#5] f5/d5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+53 r:2 ([c6/a5> bn5/g#5] c6/a5.) r:2 ([c6/a5> bn5/g#5] c6/a5.)
+54 r:2 ([a5/f5> g#5/e5] a5/f5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+55 r:2 ([g#5/e5> f##5/d#5] g#5/e5.) r:2 ([gn5/eb5> f#5/dn5] gn5/eb5.)
+56 r:2 ([f5/d5> e5/c#5] f5/d5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+57 r:2 ([c6/a5> bn5/g#5] c6/a5.) r:2 ([c6/a5> bn5/g#5] c6/a5.)
+58 r:2 ([a5/e5> e5/c#5] a5/e5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+59 r:2 ([a5/f5> f5/c#5] a5/f5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+60 r:2 ([a5/e5> e5/c#5] a5/e5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+61 r:2 ([a5/f5> f5/c#5] a5/f5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+62 r:2 ([a5/e5> e5/c#5] a5/e5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+63 r:2 ([a5/f#5> f#5/c#5] a5/f#5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+64 r:2 ([a5/e5> e5/c#5] a5/e5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+65 r:2 ([a5/f#5> f#5/c#5] a5/f#5.) r:2 ([a5/e5> e5/c#5] a5/e5.)
+66 r:2 ([a5/f5> g#5/e5] a5/f5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+67 r:2 ([g#5/e5> f##5/d#5] g#5/e5.) r:2 ([gn5/eb5> f#5/dn5] gn5/eb5.)
+68 r:2 ([f5/d5> e5/c#5] f5/d5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+69 r:2 ([c6/a5> bn5/g#5] c6/a5.) r:2 ([c6/a5> bn5/g#5] c6/a5.)
+70 r:2 ([a5/f5> g#5/e5] a5/f5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+71 r:2 ([g#5/e5> f##5/d#5] g#5/e5.) r:2 ([gn5/eb5> f#5/dn5] gn5/eb5.)
+72 r:2 ([f5/d5> e5/c#5] f5/d5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+73 r:2 ([a5/f5> g#5/e5] a5/f5.) r:2 ([a5/f5> g#5/e5] a5/f5.)
+74 r:2 ([ab5/f5> gn5/e5] ab5/f5.) r:4
+75 r:2 ([an5/f5> g#5/e5] an5/f5.) r:4
+76 d5/d4. e5/e4. f5/f4. g5/g4. !< a5/a4>. f5/f4. a5/a4. d6/d5.
+77 c#6/c#5>. a5/a4. c#6/c#5. e6/e5. d6/d5>:4
+78 !ff r:2 ([ab5/f5> gn5/e5] ab5/f5.) r:4
+79 r:2 ([an5/f5> g#5/e5] an5/f5.) r:4
+80 d5/d4. e5/e4. f5/f4. g5/g4. !< a5/a4>. f5/f4. a5/a4. d6/d5.
+81 c#6/c#5>. a5/a4. c#6/c#5. e6/e5. d6/d5>:4
+82 !ff r:2 ([ab5/f5> gn5/e5] ab5/f5.) r:4
+83 r:2 ([ab5/f5> gn5/e5] ab5/f5.) r:4
+84 !p !cresc r:2 ([ab5/f5> gn5/e5] ab5/f5.) ([ab5/f5> gn5/e5] ab5/f5.) ([ab5/f5> gn5/e5] ab5/f5.)
+85 ([ab5/f5> gn5/e5] ab5/f5.) ([ab5/f5> gn5/e5] ab5/f5.) ([ab5/f5> gn5/e5] ab5/f5.) ([ab5/f5> gn5/e5] ab5/f5.)
+88 !fff r:2 ([an5/f5> g#5/e5] an5/f5.) r:4
+
+= Clarinet 1 | -3 | 
+30 !p d4. e4. f4. g4. a4>. f4. a4:2.
+31 g#4>. e4. g#4:2. gn4>. eb4. gn4:2.
+32 d4. e4. f4. g4. a4. f4. a4. d5.
+33 c5>. a4. f4. a4. c5>:4
+38 a4. bn4. c#5. d5. e5>. c#5. e5:2.
+39 f5>. c#5. f5:2. e5>. c#5. e5:2.
+40 a4. bn4. c#5. d5. e5>. c#5. e5:2.
+41 f5>. c#5. f5:2. e5>:4
+
+= Bassoon 1 | 0 | f c
+2 !pp b2:2. f3:2. b2:2. f3:2.
+3-4 b2:2. f3:2. b2:2. f3:2.
+5 d3:2. a3:2. d3:2. a3:2.
+6 b2. c3. d3. e3. f3>. d3. f3:2.
+7 e#3>. c3. e#3:2. en3>. cn3. en3:2.
+8 b2. c3. d3. e3. f3. d3. f3. b3.
+9 a3>. f3. d3. f3. a3>:2. r:2
+10 f3:2. c4:2. f3:2. a#3:2.
+11 d3:2. a#3:2. f3:2. a#3:2.
+12 f3:2. c4:2. f3:2. a#3:2.
+13 d3:2. a#3:2. f3:2. a#3:2.
+14 f3. g#3. a#3. b3. c4>. a#3. c4:2.
+15 d4>. a#3. d4:2. c4>. a#3. c4:2.
+16 f3. g#3. a#3. b3. c4>. a#3. c4:2.
+17 d4>. a#3. d4:2. c4>:2. r:2
+18-20 b2:2. f3:2. b2:2. f3:2.
+21 d3:2. a3:2. d3:2. a3:2.
+22 b2. c3. d3. e3. f3>. d3. f3:2.
+23 e#3>. c3. e#3:2. en3>. cn3. en3:2.
+24 b2. c3. d3. e3. f3. d3. f3. b3.
+25 f3. d3. f3. b3. b2:4
+30 !p f2:2. f3:2. f2:2. f3:2.
+31 f2:2. e#3:2. f2:2. en3:2.
+32 f2:2. d3:2. f2:2. d3:2.
+33 a2:2. d3:2. a2:2. d3:2.
+38 !cresc c3:2. f3:2. c3:2. f3:2.
+39 d3:2. f3:2. c3:2. f3:2.
+40 c3:2. f3:2. c3:2. f3:2.
+41 d3:2. f3:2. c3:2. f3:2.
+42 f2:2. f3:2. f2:2. f3:2.
+43 f2:2. e#3:2. f2:2. en3:2.
+44 f2:2. d3:2. f2:2. d3:2.
+45 a2:2. d3:2. a2:2. d3:2.
+46 f2:2. f3:2. f2:2. f3:2.
+47 f2:2. e#3:2. f2:2. en3:2.
+48 f2:2. d3:2. r:2 d3:2.
+49 r:2 d3:2. r:2 d3:2.
+
+= Bassoon 2 | 0 | f c
+2 !pp b1:2. f2:2. b1:2. f2:2.
+3-4 b1:2. f2:2. b1:2. f2:2.
+5 d2:2. a2:2. d2:2. a2:2.
+6 b1. c2. d2. e2. f2>. d2. f2:2.
+7 e#2>. c2. e#2:2. en2>. cn2. en2:2.
+8 b1. c2. d2. e2. f2. d2. f2. b2.
+9 a2>. f2. d2. f2. a2>:2. r:2
+10 f2:2. c3:2. f2:2. a#2:2.
+11 d2:2. a#2:2. f2:2. a#2:2.
+12 f2:2. c3:2. f2:2. a#2:2.
+13 d2:2. a#2:2. f2:2. a#2:2.
+14 f2. g#2. a#2. b2. c3>. a#2. c3:2.
+15 d3>. a#2. d3:2. c3>. a#2. c3:2.
+16 f2. g#2. a#2. b2. c3>. a#2. c3:2.
+17 d3>. a#2. d3:2. c3>:2. r:2
+18-20 b1:2. f2:2. b1:2. f2:2.
+21 d2:2. a2:2. d2:2. a2:2.
+22 b1. c2. d2. e2. f2>. d2. f2:2.
+23 e#2>. c2. e#2:2. en2>. cn2. en2:2.
+24 b1. c2. d2. e2. f2. d2. f2. b2.
+25 f2. d2. f2. b2. b1:4
+30 !p b1:2. d3:2. b1:2. d3:2.
+31 b1:2. c3:2. b1:2. cn3:2.
+32 b1:2. b2:2. b1:2. b2:2.
+33 d2:2. a2:2. d2:2. a2:2.
+38 !cresc f2:2. c3:2. f2:2. c3:2.
+39 d2:2. d3:2. f2:2. c3:2.
+40 f2:2. c3:2. f2:2. c3:2.
+41 d2:2. d3:2. f2:2. c3:2.
+42 b1:2. d3:2. b1:2. d3:2.
+43 b1:2. c3:2. b1:2. cn3:2.
+44 b1:2. b2:2. b1:2. b2:2.
+45 d2:2. a2:2. d2:2. a2:2.
+46 b1:2. d3:2. b1:2. d3:2.
+47 b1:2. c3:2. b1:2. cn3:2.
+48 b1:2. b2:2. r:2 b2:2.
+49 r:2 b2:2. r:2 b2:2.
+
+= Bassoon 1+2 | 0 | f c
+50 !ff r:2 ([f4/d4> e#4/c4] f4/d4.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+51 r:2 ([e#4/c4> d##4/b#3] e#4/c4.) r:2 ([en4/cn4> d#4/bn3] en4/cn4.)
+52 r:2 ([dn4/b3> c4/a#3] dn4/b3.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+53 r:2 ([a4/f4> g#4/e#4] a4/f4.) r:2 ([a4/f4> g#4/e#4] a4/f4.)
+54 r:2 ([f4/d4> e#4/c4] f4/d4.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+55 r:2 ([e#4/c4> d##4/b#3] e#4/c4.) r:2 ([en4/cn4> d#4/bn3] en4/cn4.)
+56 r:2 ([dn4/b3> c4/a#3] dn4/b3.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+57 r:2 ([a4/f4> g#4/e#4] a4/f4.) r:2 ([a4/f4> g#4/e#4] a4/f4.)
+58 r:2 ([a#4/f4> f4/c4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+59 r:2 ([a#4/f4> f4/d4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+60 r:2 ([a#4/f4> f4/c4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+61 r:2 ([a#4/f4> f4/d4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+62 r:2 ([a#4/f4> f4/c4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+63 r:2 ([a#4/f4> f4/d#4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+64 r:2 ([a#4/f4> f4/c4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+65 r:2 ([a#4/f4> f4/d#4] a#4/f4.) r:2 ([a#4/f4> f4/c4] a#4/f4.)
+66 r:2 ([f4/d4> e#4/c4] f4/d4.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+67 r:2 ([e#4/c4> d##4/b#3] e#4/c4.) r:2 ([en4/cn4> d#4/bn3] en4/cn4.)
+68 r:2 ([dn4/b3> c4/a#3] dn4/b3.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+69 r:2 ([a4/f4> g#4/e#4] a4/f4.) r:2 ([a4/f4> g#4/e#4] a4/f4.)
+70 r:2 ([f4/d4> e#4/c4] f4/d4.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+71 r:2 ([e#4/c4> d##4/b#3] e#4/c4.) r:2 ([en4/cn4> d#4/bn3] en4/cn4.)
+72 r:2 ([dn4/b3> c4/a#3] dn4/b3.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+73 r:2 ([f4/d4> e#4/c4] f4/d4.) r:2 ([f4/d4> e#4/c4] f4/d4.)
+74 r:2 ([fn4/d4> en4/c4] fn4/d4.) r:4
+75 r:2 ([f4/d4> e#4/c4] f4/d4.) r:4
+76 g3>:3 r !< f3>:3 r
+77 f2>:3 r b2>:3 r
+78 !ff r:2 ([fn4/d4> en4/c4] fn4/d4.) r:4
+79 r:2 ([f4/d4> e#4/c4] f4/d4.) r:4
+80 g3>:3 r !< f3>:3 r
+81 f2>:3 r b2>:3 r
+82 !ff r:2 ([fn4/d4> en4/c4] fn4/d4.) r:4
+83 r:2 ([fn4/d4> en4/c4] fn4/d4.) r:4
+84 !p !cresc r:2 ([fn4/d4> en4/c4] fn4/d4.) ([fn4/d4> en4/c4] fn4/d4.) ([fn4/d4> en4/c4] fn4/d4.)
+85 ([fn4/d4> en4/c4] fn4/d4.) ([fn4/d4> en4/c4] fn4/d4.) ([fn4/d4> en4/c4] fn4/d4.) ([fn4/d4> en4/c4] fn4/d4.)
+88 !fff r:2 ([f4/d4> e#4/c4] f4/d4.) r:4
+
+= Horn 1+2 | -8 | 
+1 !pp d5/d4:8
+5 r:4 !fp f4/f3:4
+9 r:4 !fp f4/f3:4
+13 r:4 !fp a4/a3:4
+17 r:4 !fp a4/a3:4
+21 r:4 !fp f4/f3:4
+26 !p r:2 d5/d4:2. r:2 d5/d4:2.
+27-33 r:2 d5/d4:2. r:2 d5/d4:2.
+34 !cresc r:2 d5/d4:2. r:2 d5/d4:2.
+35-49 r:2 d5/d4:2. r:2 d5/d4:2.
+50 !ff g5/g4>:4 g5/g4>:4
+51-52 g5/g4>:4 g5/g4>:4
+53 f5/bb4>:4 f5/bb4>:4
+54-56 g5/g4>:4 g5/g4>:4
+57 f5/bb4>:4 f5/bb4>:4
+58 d5/d5>:4 d5/d5>:4
+59 bb4/bb4>:4 d5/d5>:4
+60 d5/d4 d5/e4 d5/f#4 d5/g4 d5/a4> d5/f#4 d5/a4:2
+61 d5/bb4> d5/f#4 d5/bb4:2 d5/a4>:4
+62 d5/d5>:4 d5/d5>:4
+63 bn4/bn4>:4 d5/d5>:4
+64 d5/d4 d5/e4 d5/f#4 d5/g4 d5/a4> d5/f#4 d5/a4:2
+65 d5/bn4> d5/f#4 d5/bn4:2 d5/a4>:4
+66-68 g5/g4>:4 g5/g4>:4
+69 f5/bb4>:4 f5/bb4>:4
+70 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4> g5/g4 g5/g4:2
+71 g5/g4> g5/g4 g5/g4:2 g5/g4> g5/g4 g5/g4:2
+72 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4
+73 g5/g4 g5/g4 g5/g4 g5/g4 g4/g4>:4
+74 r:2 g5/g4>:2. r:4
+75 r:2 g5/bb4>:2. r:4
+76 !mf r:2 bb4/g4:2. r:2 !< bb4/g4:2.
+77 r:2 a4/f#4:2. r:2 bb4/g4:2.
+78 !ff r:2 g5/g4>:2. r:4
+79 r:2 g5/bb4>:2. r:4
+80 !mf r:2 bb4/g4:2. r:2 !< bb4/g4:2.
+81 r:2 c5/f#4:2. r:2 bb4/g4:2.
+82 !ff r:2 g5/g4>:2. r:4
+83 r:2 g5/g4>:2. r:4
+84 !p !cresc r:2 g5/g4>:2. g5/g4>:2. g5/g4>:2.
+85 g5/g4>:2. g5/g4>:2. g5/g4>:2. g5/g4>:2.
+88 !fff r:2 g5/bb4>:2. r:4
+
+= Horn 3+4 | -8 | 
+26 !p r:2 d5/bb4:2. r:2 d5/bb4:2.
+27 r:2 c#5/a4:2. r:2 cn5/ab4:2.
+28 r:2 bb4/g4:2. r:2 bb4/g4:2.
+29 r:2 bb4/f4:2. r:2 bb4/f4:2.
+30 r:2 d5/bb4:2. r:2 d5/bb4:2.
+31 r:2 c#5/a4:2. r:2 cn5/ab4:2.
+32 r:2 bb4/g4:2. r:2 bb4/g4:2.
+33 r:2 bb4/f4:2. r:2 bb4/f4:2.
+34 !cresc r:2 a4/f#4:2. r:2 a4/f#4:2.
+35 r:2 bb4/f#4:2. r:2 a4/f#4:2.
+36 r:2 a4/f#4:2. r:2 a4/f#4:2.
+37 r:2 bb4/f#4:2. r:2 a4/f#4:2.
+38 r:2 a4/f#4:2. r:2 a4/f#4:2.
+39 r:2 bb4/f#4:2. r:2 a4/f#4:2.
+40 r:2 a4/f#4:2. r:2 a4/f#4:2.
+41 r:2 bb4/f#4:2. r:2 a4/f#4:2.
+42 r:2 d5/bb4:2. r:2 d5/bb4:2.
+43 r:2 c#5/a4:2. r:2 cn5/ab4:2.
+44 r:2 bb4/g4:2. r:2 bb4/g4:2.
+45 r:2 bb4/f4:2. r:2 bb4/f4:2.
+46 r:2 d5/bb4:2. r:2 d5/bb4:2.
+47 r:2 c#5/a4:2. r:2 cn5/ab4:2.
+48-49 r:2 bb4/g4:2. r:2 bb4/g4:2.
+50 !ff g5/g4>:4 g5/g4>:4
+51-52 g5/g4>:4 g5/g4>:4
+53 f5/bb4>:4 f5/bb4>:4
+54-56 g5/g4>:4 g5/g4>:4
+57 f5/bb4>:4 f5/bb4>:4
+58 d5/d5>:4 d5/d5>:4
+59 bb4/bb4>:4 d5/d5>:4
+60 d5/d4 d5/e4 d5/f#4 d5/g4 d5/a4> d5/f#4 d5/a4:2
+61 d5/bb4> d5/f#4 d5/bb4:2 d5/a4>:4
+62 d5/d5>:4 d5/d5>:4
+63 bn4/bn4>:4 d5/d5>:4
+64 d5/d4 d5/e4 d5/f#4 d5/g4 d5/a4> d5/f#4 d5/a4:2
+65 d5/bn4> d5/f#4 d5/bn4:2 d5/a4>:4
+66-68 g5/g4>:4 g5/g4>:4
+69 f5/bb4>:4 f5/bb4>:4
+70 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4> g5/g4 g5/g4:2
+71 g5/g4> g5/g4 g5/g4:2 g5/g4> g5/g4 g5/g4:2
+72 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4 g5/g4
+73 g5/g4 g5/g4 g5/g4 g5/g4 g4/g4>:4
+74 r:2 e5/bb4>:2. r:4
+75 r:2 g5/bb4>:2. r:4
+76 !mf r:2 bb4/g4:2. r:2 !< bb4/g4:2.
+77 r:2 a4/f#4:2. r:2 bb4/g4:2.
+78 !ff r:2 e5/bb4>:2. r:4
+79 r:2 g5/bb4>:2. r:4
+80 !mf r:2 bb4/g4:2. r:2 !< bb4/g4:2.
+81 r:2 c5/f#4:2. r:2 bb4/g4:2.
+82 !ff r:2 e5/bb4>:2. r:4
+83 r:2 e5/bb4>:2. r:4
+84 !p !cresc r:2 e5/bb4>:2. e5/bb4>:2. e5/bb4>:2.
+85 e5/bb4>:2. e5/bb4>:2. e5/bb4>:2. e5/bb4>:2.
+88 !fff r:2 g5/bb4>:2. r:4
+
+= Trumpet 1+2 | 4 | 
+50 !ff r:2 d5/d4:2. r:2 d5/d4:2.
+51-57 r:2 d5/d4:2. r:2 d5/d4:2.
+58-59 r:2 d5/f#4:2. r:2 d5/f#4:2.
+60 d5/d4 d5/e4 d5/f#4 d5/g4 d5/a4> d5/f#4 d5/a4:2
+61 d5/bb4> d5/f#4 d5/bb4:2 d5/a4>:4
+62-63 r:2 d5/f#4:2. r:2 d5/f#4:2.
+64 d5/d4 d5/e4 d5/f#4 d5/g4 d5/a4> d5/f#4 d5/a4:2
+65 d5/bn4> d5/f#4 d5/bn4:2 d5/a4>:4
+66-73 r:2 d5/d4:2. r:2 d5/d4:2.
+74 r:2 c#5/c#4>:2. r:4
+75 r:2 d5/d4>:2. r:4
+76 !mf r:2 g4/eb4:2. r:2 !< g4/d4:2.
+77 r:2 f#4/d4:2. r:2 g4/d4:2.
+78 !ff r:2 c#5/c#4>:2. r:4
+79 r:2 d5/d4>:2. r:4
+80 !mf r:2 g4/eb4:2. r:2 !< g4/d4:2.
+81 r:2 f#4/d4:2. r:2 g4/d4:2.
+82 !ff r:2 c#5/c#4>:2. r:4
+83 r:2 c#5/c#4>:2. r:4
+84 !p !cresc r:2 c#5/c#4>:2. c#5/c#4>:2. c#5/c#4>:2.
+85 c#5/c#4>:2. c#5/c#4>:2. c#5/c#4>:2. c#5/c#4>:2.
+88 !fff r:2 d5/d4>:2. r:4
+
+= Trombone 1+2 | 0 | f c
+50 !ff r:2 f4/d4:2. r:2 f4/d4:2.
+51 r:2 e#4/c4:2. r:2 en4/cn4:2.
+52 r:2 d4/b3:2. r:2 d4/b3:2.
+53 r:2 d4/a3:2. r:2 d4/a3:2.
+54 r:2 f4/d4:2. r:2 f4/d4:2.
+55 r:2 e#4/c4:2. r:2 en4/cn4:2.
+56 r:2 d4/b3:2. r:2 d4/b3:2.
+57 r:2 d4/a3:2. r:2 d4/a3:2.
+58 r:2 f4/c4:2. r:2 f4/c4:2.
+59 r:2 f4/d4:2. r:2 f4/c4:2.
+60 r:2 f4/c4:2. r:2 f4/c4:2.
+61 r:2 f4/d4:2. r:2 f4/c4:2.
+62 r:2 f4/c4:2. r:2 f4/c4:2.
+63 r:2 f4/d#4:2. r:2 f4/c4:2.
+64 r:2 f4/c4:2. r:2 f4/c4:2.
+65 r:2 f4/d#4:2. r:2 f4/c4:2.
+66 r:2 f4/d4:2. r:2 f4/d4:2.
+67 r:2 e#4/c4:2. r:2 en4/cn4:2.
+68 r:2 d4/b3:2. r:2 d4/b3:2.
+69 r:2 d4/a3:2. r:2 d4/a3:2.
+70 r:2 f4/d4:2. r:2 f4/d4:2.
+71 r:2 e#4/c4:2. r:2 en4/cn4:2.
+72-73 r:2 d4/b3:2. r:2 d4/b3:2.
+74 r:2 g#3/e#3>:2. r:4
+75 r:2 b3/f3>:2. r:4
+76 !mf r:2 g3/d3:2. r:2 !< f3/d3:2.
+77 r:2 f3/c3:2. r:2 f3/d3:2.
+78 !ff r:2 g#3/e#3>:2. r:4
+79 r:2 b3/f3>:2. r:4
+80 !mf r:2 g3/d3:2. r:2 !< f3/d3:2.
+81 r:2 f3/c3:2. r:2 f3/d3:2.
+82 !ff r:2 g#3/e#3>:2. r:4
+83 r:2 g#3/e#3>:2. r:4
+84 !p !cresc r:2 g#3/e#3>:2. g#3/e#3>:2. g#3/e#3>:2.
+85 g#3/e#3>:2. g#3/e#3>:2. g#3/e#3>:2. g#3/e#3>:2.
+88 !fff r:2 b3/f3>:2. r:4
+
+= Bass Trombone | 0 | f c
+48 !p !cresc r:2 b3:2. a3:2. g3:2.
+49 f3:2. e3:2. d3:2. c3:2.
+50 !ff b2:2. f3:2. b2:2. f3:2.
+51-52 b2:2. f3:2. b2:2. f3:2.
+53 d3:2. f3:2. d3:2. f3:2.
+54-56 b2:2. f3:2. b2:2. f3:2.
+57 d3:2. f3:2. d3:2. f3:2.
+58 f3:2. a#3:2. f3:2. a#3:2.
+59 d3>:2. a#3:2. f3:2. a#3:2.
+60 f3:2. a#3:2. f3:2. a#3:2.
+61 d3>:2. a#3:2. f3:2. a#3:2.
+62 f3:2. a#3:2. f3:2. a#3:2.
+63 d#3>:2. a#3:2. f3:2. a#3:2.
+64 f3:2. a#3:2. f3:2. a#3:2.
+65 d#3>:2. a#3:2. f3:2. a#3:2.
+66-68 b2:2. f3:2. b2:2. f3:2.
+69 d3:2. f3:2. d3:2. f3:2.
+70-73 b2:2. f3:2. b2:2. f3:2.
+74-75 r:2 d3>:2. r:4
+76 !mf g3>:3 r !< f3>:3 r
+77 f2>:3 r b2>:3 r
+78 !ff r:2 d3>:2. r:4
+79 r:2 d3>:2. r:4
+80 !mf g3>:3 r !< f3>:3 r
+81 f2>:3 r b2>:3 r
+82 !ff r:2 d3>:2. r:4
+83 r:2 d3>:2. r:4
+84 !p !cresc r:2 d3>:2. d3>:2. d3>:2.
+85 d3>:2. d3>:2. d3>:2. d3>:2.
+88 !fff b2>:2. d3:2. r:4
+
+= Tuba | 0 | f c
+48 !p !cresc r:2 b2:2. a2:2. g2:2.
+49 f2:2. e2:2. d2:2. c2:2.
+50 !ff b1:2. r:2 b1:2. r:2
+51-52 b1:2. r:2 b1:2. r:2
+53 d2:2. r:2 d2:2. r:2
+54-56 b1:2. r:2 b1:2. r:2
+57 d2:2. r:2 d2:2. r:2
+58 f2:2. r:2 f2:2. r:2
+59 d2>:2. r:2 f2:2. r:2
+60 f2:2. r:2 f2:2. r:2
+61 d2>:2. r:2 f2:2. r:2
+62 f2:2. r:2 f2:2. r:2
+63 d#2>:2. r:2 f2:2. r:2
+64 f2:2. r:2 f2:2. r:2
+65 d#2>:2. r:2 f2:2. r:2
+66-68 b1:2. r:2 b1:2. r:2
+69 d2:2. r:2 d2:2. r:2
+70-73 b1:2. r:2 b1:2. r:2
+74-75 b1>:2. r:6
+76 !mf g2>:3 r !< f2>:3 r
+77 f1>:3 r b1>:3 r
+78 !ff b1>:2. r:6
+79 b1>:2. r:6
+80 !mf g2>:3 r !< f2>:3 r
+81 f1>:3 r b1>:3 r
+82 !ff b1>:2. r:6
+83-84 b1>:2. r:6
+88 !fff b1>:2. b2:2. r:4
+
+= Timpani | 0 | f
+42 !p b2:2 r:2 b2:2 r:2
+44 b2:2 r:2 b2:2 r:2
+46 b2:2 r:2 b2:2 r:2
+48 !cresc b2:2 b2:2 b2:2 b2:2
+49 b2:2 b2:2 b2:2 b2:2
+50 !ff b2&:8
+51-52 b2&:8
+53 f2&:4 f2:2 r:2
+54 b2 b2 b2 b2 b2 b2 b2:2
+55 b2 b2 b2:2 b2 b2 b2:2
+56 b2 b2 b2 b2 b2 b2 b2 b2
+57 f2 f2 f2 f2 f2:2 r:2
+58-59 f2&:8
+60 f2 f2 f2 f2 f2> f2 f2:2
+61 f2> f2 f2:2 f2>:2 r:2
+62-63 f2&:8
+64 f2 f2 f2 f2 f2> f2 f2:2
+65 f2> f2 f2:2 f2>:2 r:2
+66-68 b2&:8
+69 f2&:4 f2:2 r:2
+70 b2 b2 b2 b2 b2> b2 b2:2
+71 b2> b2 b2:2 b2> b2 b2:2
+72 b2 b2 b2 b2 b2 b2 b2 b2
+73 b2 b2 b2 b2 b2:2 r:2
+74-75 b2>:2 r:6
+78-79 b2>:2 r:6
+82-84 b2>:2 r:6
+86 !p !cresc r:4 b2&:4
+87 b2&:8
+88 !fff b2>:2 r:6
+
+= Bass drum | 0 | 
+2 !pp c2:2 r:6
+4 c2:2 r:6
+6 c2:2 r:6
+8 c2:2 r:6
+10 c2:2 r:6
+12 c2:2 r:6
+14 c2:2 r:6
+16 c2:2 r:6
+18 c2:2 r:6
+20 c2:2 r:6
+22 c2:2 r:6
+24 c2:2 r:6
+26 c2:2 r:6
+28 c2:2 r:6
+30 c2:2 r:6
+32 c2:2 r:6
+34 c2:2 r:6
+36 c2:2 r:6
+38 c2:2 r:6
+40 c2:2 r:6
+42 c2:2 r:6
+44 c2:2 r:6
+46 c2:2 r:6
+48 c2:2 r:6
+50 !ff c2:2 r:2 c2:2 r:2
+51-73 c2:2 r:2 c2:2 r:2
+74-75 c2>:2. r:6
+78-79 c2>:2. r:6
+82-84 c2>:2. r:6
+88 !fff c2>:2 r:6
+
+= Cymbals | 0 | 
+50 !ff r:2 c#3:2. r:2 c#3:2.
+51-73 r:2 c#3:2. r:2 c#3:2.
+74-75 r:2 c#3>:2. r:4
+78-79 r:2 c#3>:2. r:4
+82-83 r:2 c#3>:2. r:4
+84 !p !cresc r:2 c#3:2. c#3:2. c#3:2.
+85 c#3:2. c#3:2. c#3:2. c#3:2.
+88 !fff r:2 c#3>:2. r:4
+
+= Violin 1 | 0 | f c
+26 !p pizz b4 c5 d5 e5 f5> d5 f5:2
+27 pizz e#5> c5 e#5:2 en5> cn5 en5:2
+28 pizz b4 c5 d5 e5 f5 d5 f5 b5
+29 pizz a5> f5 d5 f5 a5:2 r:2
+30 !p pizz r:2 f5/d5:2 r:2 f5/d5:2
+31 pizz r:2 e#5/c5:2 r:2 en5/cn5:2
+32 pizz r:2 d5/b4:2 r:2 d5/b4:2
+33 pizz r:2 d5/a4:2 r:2 d5/a4:2
+34 !cresc pizz f5 g#5 a#5 b5 c6> a#5 c6:2
+35 pizz d6> a#5 d6:2 c6> a#5 c6:2
+36 pizz f5 g#5 a#5 b5 c6> a#5 c6:2
+37 pizz d6> a#5 d6:2 c6:2 r:2
+38 !p pizz r:2 c5/a#4:2 r:2 c5/a#4:2
+39 pizz r:2 d5/a#4:2 r:2 c5/a#4:2
+40 pizz r:2 c5/a#4:2 r:2 c5/a#4:2
+41 pizz r:2 d5/a#4:2 r:2 c5/a#4:2
+42 !f pizz b4 c5 d5 e5 f5> d5 f5:2
+43 pizz e#5> c5 e#5:2 en5> cn5 en5:2
+44 pizz b4 c5 d5 e5 f5 d5 f5 b5
+45 pizz a5> f5 d5 f5 a5>:2 r:2
+46 !mf r:2 (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) r:2 (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5)
+47 r:2 (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) r:2 (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5)
+48 !p r:2 (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5)
+49 !< (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5) (f5>:2/5 g5:2/5 f5:2/5 e#5:2/5 f5:2/5)
+50 !ff sixteenths b5 c6 d6 e6 f6> d6 f6 f6
+51 sixteenths e#6> c6 e#6 e#6 en6> cn6 en6 en6
+52 sixteenths b5 c6 d6 e6 f6 d6 f6 b6
+53 sixteenths a6> f6 d6 f6 a6>:4
+54 sixteenths b5 c6 d6 e6 f6> d6 f6 f6
+55 sixteenths e#6> c6 e#6 e#6 en6> cn6 en6 en6
+56 sixteenths b5 c6 d6 e6 f6 d6 f6 b6
+57 sixteenths a6> f6 d6 f6 a6>:4
+58 sixteenths f6 g#6 a#6 b6 c7> a#6 c7 c7
+59 sixteenths d7> a#6 d7 d7 c7> a#6 c7 c7
+60 sixteenths f6 g#6 a#6 b6 c7> a#6 c7 c7
+61 sixteenths d7> a#6 d7 d7 c7>:4
+62 sixteenths f6 g#6 a#6 b6 c7> a#6 c7 c7
+63 sixteenths d#7> a#6 d#7 d#7 c7> a#6 c7 c7
+64 sixteenths f6 g#6 a#6 b6 c7> a#6 c7 c7
+65 sixteenths d#7> a#6 d#7 d#7 c7>:4
+66 sixteenths b5 c6 d6 e6 f6> d6 f6 f6
+67 sixteenths e#6> c6 e#6 e#6 en6> cn6 en6 en6
+68 sixteenths b5 c6 d6 e6 f6 d6 f6 b6
+69 sixteenths a6> f6 d6 f6 a6>:4
+70 sixteenths b5 c6 d6 e6 f6> d6 f6 f6
+71 sixteenths e#6> c6 e#6 e#6 en6> cn6 en6 en6
+72 sixteenths b5 c6 d6 e6 f6 d6 f6 b6
+73 sixteenths f6 d6 f6 b6 b5>:4
+74-75 r:2 b6>:2. r:4
+78 !ff r:2 b6>:2. r:4
+79 r:2 b6>:2. r:4
+80 sixteenths b5 c6 d6 e6 !< f6> d6 f6 b6
+81 sixteenths a#6> f6 a#6 c7 b6>:4
+82 !ff r:2 b6>:2. r:4
+83 r:2 b6>:2. r:4
+84 !p !cresc r:2 b6>:2. b6>:2. b6>:2.
+85 b6>:2. b6>:2. b6>:2. b6>:2.
+88 !fff r:2 b6>:2. r:4
+
+= Violin 2 | 0 | f c
+26 !p pizz b3 c4 d4 e4 f4> d4 f4:2
+27 pizz e#4> c4 e#4:2 en4> cn4 en4:2
+28 pizz b3 c4 d4 e4 f4 d4 f4 b4
+29 pizz a4> f4 d4 f4 a4:2 r:2
+30 !p pizz r:2 f5/f4:2 r:2 f5/f4:2
+31-33 pizz r:2 f5/f4:2 r:2 f5/f4:2
+34 !cresc pizz f4 g#4 a#4 b4 c5> a#4 c5:2
+35 pizz d5> a#4 d5:2 c5> a#4 c5:2
+36 pizz f4 g#4 a#4 b4 c5> a#4 c5:2
+37 pizz d5> a#4 d5:2 c5:2 r:2
+38 !p pizz r:2 f5/f4:2 r:2 f5/f4:2
+39-41 pizz r:2 f5/f4:2 r:2 f5/f4:2
+42 !f pizz b3 c4 d4 e4 f4> d4 f4:2
+43 pizz e#4> c4 e#4:2 en4> cn4 en4:2
+44 pizz b3 c4 d4 e4 f4 d4 f4 b4
+45 pizz a4> f4 d4 f4 a4>:2 r:2
+46 !mf r:2 (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) r:2 (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5)
+47 r:2 (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) r:2 (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5)
+48 !p r:2 (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5)
+49 !< (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5) (f4>:2/5 g4:2/5 f4:2/5 e#4:2/5 f4:2/5)
+50 !ff sixteenths b4 c5 d5 e5 f5> d5 f5 f5
+51 sixteenths e#5> c5 e#5 e#5 en5> cn5 en5 en5
+52 sixteenths b4 c5 d5 e5 f5 d5 f5 b5
+53 sixteenths a5> f5 d5 f5 a5>:4
+54 sixteenths b4 c5 d5 e5 f5> d5 f5 f5
+55 sixteenths e#5> c5 e#5 e#5 en5> cn5 en5 en5
+56 sixteenths b4 c5 d5 e5 f5 d5 f5 b5
+57 sixteenths a5> f5 d5 f5 a5>:4
+58 sixteenths f5 g#5 a#5 b5 c6> a#5 c6 c6
+59 sixteenths d6> a#5 d6 d6 c6> a#5 c6 c6
+60 sixteenths f5 g#5 a#5 b5 c6> a#5 c6 c6
+61 sixteenths d6> a#5 d6 d6 c6>:4
+62 sixteenths f5 g#5 a#5 b5 c6> a#5 c6 c6
+63 sixteenths d#6> a#5 d#6 d#6 c6> a#5 c6 c6
+64 sixteenths f5 g#5 a#5 b5 c6> a#5 c6 c6
+65 sixteenths d#6> a#5 d#6 d#6 c6>:4
+66 sixteenths b4 c5 d5 e5 f5> d5 f5 f5
+67 sixteenths e#5> c5 e#5 e#5 en5> cn5 en5 en5
+68 sixteenths b4 c5 d5 e5 f5 d5 f5 b5
+69 sixteenths a5> f5 d5 f5 a5>:4
+70 sixteenths b4 c5 d5 e5 f5> d5 f5 f5
+71 sixteenths e#5> c5 e#5 e#5 en5> cn5 en5 en5
+72 sixteenths b4 c5 d5 e5 f5 d5 f5 b5
+73 sixteenths f5 d5 f5 b5 b4>:4
+74-75 r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+78 !ff r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+79 r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+80 sixteenths b4 c5 d5 e5 !< f5> d5 f5 b5
+81 sixteenths a#5> f5 a#5 c6 b5>:4
+82 !ff r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+83 r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+84 !p !cresc r:2 ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2.
+85 ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2. ^g#5 ^a5 ^a#5 b5>:2.
+88 !fff r:2 ^g#5 ^a5 ^a#5 b5>:2. r:4
+
+= Viola | 0 | f c
+26 !p r:2 ([f3> e#3] f3.) r:2 ([f3> e#3] f3.)
+27-28 r:2 ([f3> e#3] f3.) r:2 ([f3> e#3] f3.)
+29 r:2 ([a3> g#3] a3.) r:2 ([a3> g#3] a3.)
+30-32 r:2 (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) r:2 (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5)
+33 r:2 (a3>:2/5 b3:2/5 a3:2/5 g#3:2/5 a3:2/5) r:2 (a3>:2/5 b3:2/5 a3:2/5 g#3:2/5 a3:2/5)
+34 !cresc r:2 ([c3> b#2] c3.) r:2 ([c3> b#2] c3.)
+35 r:2 ([d3> c3] d3.) r:2 ([c3> b#2] c3.)
+36 r:2 ([c3> b#2] c3.) r:2 ([c3> b#2] c3.)
+37 r:2 ([d3> c3] d3.) r:2 ([c3> b#2] c3.)
+38 r:2 (c3>:2/5 d3:2/5 c3:2/5 b#2:2/5 c3:2/5) r:2 (c3>:2/5 d3:2/5 c3:2/5 b#2:2/5 c3:2/5)
+39 r:2 (d3>:2/5 e3:2/5 d3:2/5 c3:2/5 d3:2/5) r:2 (c3>:2/5 d3:2/5 c3:2/5 b#2:2/5 c3:2/5)
+40 r:2 (c3>:2/5 d3:2/5 c3:2/5 b#2:2/5 c3:2/5) r:2 (c3>:2/5 d3:2/5 c3:2/5 b#2:2/5 c3:2/5)
+41 r:2 (d3>:2/5 e3:2/5 d3:2/5 c3:2/5 d3:2/5) r:2 (c3>:2/5 d3:2/5 c3:2/5 b#2:2/5 c3:2/5)
+42 !f r:2 ([f3> e#3] f3.) r:2 ([f3> e#3] f3.)
+43-44 r:2 ([f3> e#3] f3.) r:2 ([f3> e#3] f3.)
+45 r:2 ([a3> g#3] a3.) r:2 ([a3> g#3] a3.)
+46-47 (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) r:2 (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) r:2
+48 (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) !p (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5)
+49 !< (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5) (f3>:2/5 g3:2/5 f3:2/5 e#3:2/5 f3:2/5)
+50 !ff sixteenths b3 c4 d4 e4 f4> d4 f4 f4
+51 sixteenths e#4> c4 e#4 e#4 en4> cn4 en4 en4
+52 sixteenths b3 c4 d4 e4 f4 d4 f4 b4
+53 sixteenths a4> f4 d4 f4 a4>:4
+54 sixteenths b3 c4 d4 e4 f4> d4 f4 f4
+55 sixteenths e#4> c4 e#4 e#4 en4> cn4 en4 en4
+56 sixteenths b3 c4 d4 e4 f4 d4 f4 b4
+57 sixteenths a4> f4 d4 f4 a4>:4
+58 sixteenths f4 g#4 a#4 b4 c5> a#4 c5 c5
+59 sixteenths d5> a#4 d5 d5 c5> a#4 c5 c5
+60 sixteenths f4 g#4 a#4 b4 c5> a#4 c5 c5
+61 sixteenths d5> a#4 d5 d5 c5>:4
+62 sixteenths f4 g#4 a#4 b4 c5> a#4 c5 c5
+63 sixteenths d#5> a#4 d#5 d#5 c5> a#4 c5 c5
+64 sixteenths f4 g#4 a#4 b4 c5> a#4 c5 c5
+65 sixteenths d#5> a#4 d#5 d#5 c5>:4
+66 sixteenths b3 c4 d4 e4 f4> d4 f4 f4
+67 sixteenths e#4> c4 e#4 e#4 en4> cn4 en4 en4
+68 sixteenths b3 c4 d4 e4 f4 d4 f4 b4
+69 sixteenths a4> f4 d4 f4 a4>:4
+70 sixteenths b3 c4 d4 e4 f4> d4 f4 f4
+71 sixteenths e#4> c4 e#4 e#4 en4> cn4 en4 en4
+72 sixteenths b3 c4 d4 e4 f4 d4 f4 b4
+73 sixteenths f4 d4 f4 b4 b3>:4
+74-75 r:2 ^g#4 ^a4 ^a#4 b4>:2. r:4
+78 !ff r:2 ^g#4 ^a4 ^a#4 b4>:2. r:4
+79 r:2 ^g#4 ^a4 ^a#4 b4>:2. r:4
+80 sixteenths b3 c4 d4 e4 !< f4> d4 f4 b4
+81 sixteenths a#4> f4 a#4 c5 b4>:4
+82 !ff r:2 ^g#4 ^a4 ^a#4 b4>:2. r:4
+83 r:2 ^g#4 ^a4 ^a#4 b4>:2. r:4
+84 !p !cresc r:2 ^g#4 ^a4 ^a#4 b4>:2. ^g#4 ^a4 ^a#4 b4>:2. ^g#4 ^a4 ^a#4 b4>:2.
+85 ^g#4 ^a4 ^a#4 b4>:2. ^g#4 ^a4 ^a#4 b4>:2. ^g#4 ^a4 ^a#4 b4>:2. ^g#4 ^a4 ^a#4 b4>:2.
+88 !fff r:2 ^g#4 ^a4 ^a#4 b4>:2. r:4
+
+= Violoncello | 0 | f c
+2 !p pizz b2 c3 d3 e3 f3> d3 f3:2
+3 pizz e#3> c3 e#3:2 en3> cn3 en3:2
+4 pizz b2 c3 d3 e3 f3 d3 f3 b3
+5 pizz a3> f3 d3 f3 a3>:2 r:2
+6 !pp pizz b2:2 f3:2 b2:2 f3:2
+7-8 pizz b2:2 f3:2 b2:2 f3:2
+9 pizz d3:2 a3:2 d3:2 a3:2
+10 !p pizz f3 g#3 a#3 b3 c4> a#3 c4:2
+11 pizz d4> a#3 d4:2 c4> a#3 c4:2
+12 pizz f3 g#3 a#3 b3 c4> a#3 c4:2
+13 pizz d4> a#3 d4:2 c4>:2 r:2
+14 !pp pizz f3:2 c4:2 f3:2 a#3:2
+15 pizz d3:2 a#3:2 f3:2 a#3:2
+16 pizz f3:2 c4:2 f3:2 a#3:2
+17 pizz d3:2 a#3:2 f3:2 a#3:2
+18 !p pizz b2 c3 d3 e3 f3> d3 f3:2
+19 pizz e#3> c3 e#3:2 en3> cn3 en3:2
+20 pizz b2 c3 d3 e3 f3 d3 f3 b3
+21 pizz a3> f3 d3 f3 a3>:2 r:2
+22 !pp pizz b2:2 f3:2 b2:2 f3:2
+23 pizz b2:2 f3:2 b2:2 f3:2
+24 pizz b2:2 b3:2 a3:2 g3:2
+25 pizz f3:2 e3:2 d3:2 c3:2
+26 !p pizz b2:2 b3:2 b2:2 b3:2
+27-28 pizz b2:2 b3:2 b2:2 b3:2
+29 pizz d3:2 d4:2 d3:2 d4:2
+30-32 pizz b2:2 b3:2 b2:2 b3:2
+33 pizz d3:2 d4:2 d3:2 d4:2
+34 !cresc pizz f3:2 f4:2 f3:2 f4:2
+35 pizz d3:2 d4:2 f3:2 f4:2
+36 pizz f3:2 f4:2 f3:2 f4:2
+37 pizz d3:2 d4:2 f3:2 f4:2
+38 pizz f3:2 f4:2 f3:2 f4:2
+39 pizz d3:2 d4:2 f3:2 f4:2
+40 pizz f3:2 f4:2 f3:2 f4:2
+41 pizz d3:2 d4:2 f3:2 f4:2
+42 !f ([f2> e#2] f2.) r:2 ([f2> e#2] f2.) r:2
+43-44 ([f2> e#2] f2.) r:2 ([f2> e#2] f2.) r:2
+45 ([a2> g#2] a2.) r:2 ([a2> g#2] a2.) r:2
+46-47 (f2>:2/5 g2:2/5 f2:2/5 e#2:2/5 f2:2/5) r:2 (f2>:2/5 g2:2/5 f2:2/5 e#2:2/5 f2:2/5) r:2
+48 (f2>:2/5 g2:2/5 f2:2/5 e#2:2/5 f2:2/5) !p b3:2. a3:2. g3:2.
+49 !< f3:2. e3:2. d3:2. c3:2.
+50 !ff b2> a2 g2 f2 b2> a2 g2 f2
+51-52 b2> a2 g2 f2 b2> a2 g2 f2
+53 d3> c3 b2 a2 d3> c3 b2 a2
+54-56 b2> a2 g2 f2 b2> a2 g2 f2
+57 d3> c3 b2 a2 d3> c3 b2 a2
+58 f3> e3 d3 c3 f3> e3 d3 c3
+59 d3> c3 d3 e3 f3> e3 d3 c3
+60 f3> e3 d3 c3 f3> e3 d3 c3
+61 d3> c3 d3 e3 f3> e3 d3 c3
+62 f3> e#3 d#3 c3 f3> e#3 d#3 c3
+63 d#3> c3 d#3 e#3 f3> e#3 d#3 c3
+64 f3> e#3 d#3 c3 f3> e#3 d#3 c3
+65 d#3> c3 d#3 e#3 f3> e#3 d#3 c3
+66-68 b2> a2 g2 f2 b2> a2 g2 f2
+69 d3> c3 b2 a2 d3> c3 b2 a2
+70-73 b2> a2 g2 f2 b2> a2 g2 f2
+74-75 b2>:2 r:6
+78-79 b2>:2 r:6
+80 g3:2 r:2 !< f3:2 r:2
+81 f2:2 r:2 b2:2 r:2
+82 !ff b2>:2 r:6
+83 b2>:2 r:6
+84 !p b2>:2 r:6
+88 !fff b2>:2. b3:2. r:4
+
+= Contrabass | -12 | f c
+2 !p pizz b2 c3 d3 e3 f3> d3 f3:2
+3 pizz e#3> c3 e#3:2 en3> cn3 en3:2
+4 pizz b2 c3 d3 e3 f3 d3 f3 b3
+5 pizz a3> f3 d3 f3 a3>:2 r:2
+6 !pp pizz b2:2 f3:2 b2:2 f3:2
+7-8 pizz b2:2 f3:2 b2:2 f3:2
+9 pizz d3:2 a3:2 d3:2 a3:2
+10 !p pizz f3 g#3 a#3 b3 c4> a#3 c4:2
+11 pizz d4> a#3 d4:2 c4> a#3 c4:2
+12 pizz f3 g#3 a#3 b3 c4> a#3 c4:2
+13 pizz d4> a#3 d4:2 c4>:2 r:2
+14 !pp pizz f3:2 c4:2 f3:2 a#3:2
+15 pizz d3:2 a#3:2 f3:2 a#3:2
+16 pizz f3:2 c4:2 f3:2 a#3:2
+17 pizz d3:2 a#3:2 f3:2 a#3:2
+18 !p pizz b2 c3 d3 e3 f3> d3 f3:2
+19 pizz e#3> c3 e#3:2 en3> cn3 en3:2
+20 pizz b2 c3 d3 e3 f3 d3 f3 b3
+21 pizz a3> f3 d3 f3 a3>:2 r:2
+22 !pp pizz b2:2 f3:2 b2:2 f3:2
+23 pizz b2:2 f3:2 b2:2 f3:2
+24 pizz b2:2 b3:2 a3:2 g3:2
+25 pizz f3:2 e3:2 d3:2 c3:2
+26 !p pizz b2:2 b3:2 b2:2 b3:2
+27-28 pizz b2:2 b3:2 b2:2 b3:2
+29 pizz d3:2 d4:2 d3:2 d4:2
+30-32 pizz b2:2 b3:2 b2:2 b3:2
+33 pizz d3:2 d4:2 d3:2 d4:2
+34 !cresc pizz f3:2 f4:2 f3:2 f4:2
+35 pizz d3:2 d4:2 f3:2 f4:2
+36 pizz f3:2 f4:2 f3:2 f4:2
+37 pizz d3:2 d4:2 f3:2 f4:2
+38 pizz f3:2 f4:2 f3:2 f4:2
+39 pizz d3:2 d4:2 f3:2 f4:2
+40 pizz f3:2 f4:2 f3:2 f4:2
+41 pizz d3:2 d4:2 f3:2 f4:2
+42 !f pizz b2:2 b3:2 b2:2 b3:2
+43-44 pizz b2:2 b3:2 b2:2 b3:2
+45 pizz d3:2 d4:2 d3:2 d4:2
+46-47 pizz b2:2 b3:2 b2:2 b3:2
+48 pizz b2:2 arco !p b3:2. a3:2. g3:2.
+49 !< f3:2. e3:2. d3:2. c3:2.
+50 !ff b2> a2 g2 f2 b2> a2 g2 f2
+51-52 b2> a2 g2 f2 b2> a2 g2 f2
+53 d3> c3 b2 a2 d3> c3 b2 a2
+54-56 b2> a2 g2 f2 b2> a2 g2 f2
+57 d3> c3 b2 a2 d3> c3 b2 a2
+58 f3> e3 d3 c3 f3> e3 d3 c3
+59 d3> c3 d3 e3 f3> e3 d3 c3
+60 f3> e3 d3 c3 f3> e3 d3 c3
+61 d3> c3 d3 e3 f3> e3 d3 c3
+62 f3> e#3 d#3 c3 f3> e#3 d#3 c3
+63 d#3> c3 d#3 e#3 f3> e#3 d#3 c3
+64 f3> e#3 d#3 c3 f3> e#3 d#3 c3
+65 d#3> c3 d#3 e#3 f3> e#3 d#3 c3
+66-68 b2> a2 g2 f2 b2> a2 g2 f2
+69 d3> c3 b2 a2 d3> c3 b2 a2
+70-73 b2> a2 g2 f2 b2> a2 g2 f2
+74-75 b2>:2 r:6
+78-79 b2>:2 r:6
+80 g3:2 r:2 !< f3:2 r:2
+81 f2:2 r:2 b2:2 r:2
+82 !ff b2>:2 r:6
+83 b2>:2 r:6
+84 !p b2>:2 r:6
+88 !fff b2>:2. b3:2. r:4

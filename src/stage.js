@@ -9,7 +9,7 @@ function color(name){
   return '#e6b570';
 }
 const LABELS={'Violins':[-6.6,-.65],'Violins II':[-5.1,6.0],'Violas':[5.2,6.0],'Cellos':[5.2,-.65],'Double bass':[7.2,5.4],'Glockenspiel':[-4.2,11.5],
-  'Suspended cymbal':[-6.2,11.5],'Triangle':[-7.15,10.4],'Bass drum':[0,12.5],
+  'Suspended cymbal':[-6.2,11.5],'Triangle':[-7.15,10.4],'Bass drum':[.3,12.5],
   'Violin I':[-3.75,-.95],'Violin II':[-1.7,-1.62],'Viola':[1.6,-1.62],'Cello':[3.5,-.95]};
 // Names of neighbours that would touch
 const ASIDE={Flute:-1,Clarinet:-1.2,Oboe:1,Bassoon:1.3};
