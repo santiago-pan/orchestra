@@ -70,7 +70,9 @@ def score():
             offset += length
 
     # Two four-bar statements, each answered by a single oboe over divided strings.
-    def theme(name,bar,tonic,level,answer=False):
+    # Each answer turns to a new key, and its last bar falls onto the new keynote.
+    def theme(name,bar,tonic,level,home=None,minor=False):
+        home = home or tonic
         a,b,c,d = tonic+7,tonic+4,tonic+2,tonic
         top = tonic+(8 if tonic%12==8 else 9)
         def phrase(i,notes,accents,steps=None):
@@ -79,9 +81,8 @@ def score():
         phrase(1,[a,tonic+5,b,c,d,c,b,c,b],[4,-4,0,-3,-5,-2,0,-1,1],
                [.82,.18,1,1,1,.5,.5,.5,.32])
         add(name,bar+2,-.18,.18,tonic+5,level-3)
-        phrase(2,[a,b,a,top,tonic+5 if answer and tonic==68 else b,top],[4,0,4,8,2,6])
-        shift = (4 if tonic==64 else 3) if answer else 0
-        phrase(3,[a+shift,b+shift,c+shift,d+shift],[4,0,-5,-9],[1,1,1,1.8])
+        phrase(2,[a,b,a,top,tonic+5 if home-tonic==3 else b,top],[4,0,4,8,2,6])
+        phrase(3,[home+7,home+(3 if minor else 4),home+2,home],[4,0,-5,-9],[1,1,1,1.8])
 
     def chord(name,bar,beat,length,notes,v,voice=1):
         for i,p in enumerate(notes):
@@ -96,7 +97,7 @@ def score():
 
     for bar,shift in [(1,0),(9,4)]:
         theme('Flute',bar,76+shift,65-shift)
-        theme('Oboe',bar+4,64+shift,72-shift)
+        theme('Oboe',bar+4,64+shift,72-shift,home=71 if shift else 68)
         for i,beat,n,v in [(0,0,6,30),(1,0,6,28),(2,0,3,33),(2,3,3,37),(3,0,4.85,29)]:
             high,low = (61,49) if beat else (59,52)
             if beat and shift:
@@ -142,7 +143,7 @@ def score():
 
     # Letter A. Three octaves of bowed melody rise through the held wind choir.
     for name,p,v in [('Violins',76,99),('Violas',64,84),('Cellos',52,80)]:
-        theme(name,21,p,v)
+        theme(name,21,p,v,home=p+2,minor=True)
     for bar,beat,length,v in [(21,0,5.9,57),(22,0,5.9,54),(23,0,3,58),(23,3,3,61),(24,0,3.7,51)]:
         minor = bar==24
         chord('Flute',bar,beat,length,[85 if beat or minor else 83,81 if minor else 80],v-14)

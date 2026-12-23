@@ -17,6 +17,20 @@ class MorningTests(unittest.TestCase):
         self.assertAlmostEqual(self.parts['Oboe'][0].start, 9.91, places=3)
         self.assertAlmostEqual(self.parts['Double bass'][0].start, 50.20, places=3)
 
+    def test_phrases_close_in_the_key_of_the_orchestra(self):
+        # The last bar of each phrase, as heard in the Musopen recording.
+        closes = {('Flute',4):[83,80,78,76], ('Oboe',8):[75,72,70,68], ('Flute',12):[87,84,82,80], ('Oboe',16):[78,75,73,71],
+                  ('Violins',24):[85,81,80,78], ('Violas',24):[73,69,68,66], ('Cellos',24):[61,57,56,54]}
+        for (name,bar),pitches in closes.items():
+            a,b = morning.CLOCK[(bar-1)*6], morning.CLOCK[bar*6]
+            tunes = [[n.pitch for n in line if a-1e-6 <= n.start < b-1e-6] for line in self.lines[name]]
+            self.assertIn(pitches, tunes, (name,bar))
+            # The other parts hold the note it comes to rest on.
+            rest = (morning.CLOCK[(bar-1)*6+3]+morning.CLOCK[(bar-1)*6+4])/2
+            under = {n.pitch%12 for desk,lines in self.lines.items() if desk not in (name,'Timpani')
+                     for line in lines for n in line if n.start <= rest < n.end}
+            self.assertIn(pitches[-1]%12, under, (name,bar))
+
     def test_timing_and_independent_lines(self):
         key = lambda n: (n.pitch, n.start)
         for name, lines in self.lines.items():
