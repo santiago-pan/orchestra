@@ -47,7 +47,7 @@ The render command refuses to overwrite an existing folder. To rebuild a mixer p
 
 **Pianos.** Piano tracks read the [Salamander Grand Piano](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html), which `fetch.py` does not download. By default it is expected in the sibling [piano](https://github.com/santiago-pan/piano) project. Point `--piano` at its `48khz24bit` folder to use it from elsewhere.
 
-**Pieces from other projects.** [Für Elise](../scores/elise.py) and [The Light You Left On](../scores/lantern.py) start from piano performances made for [Voyage](https://github.com/santiago-pan/voyage), which are not included here. [Morning Mood](../scores/morning.py) compares itself with a [Musopen recording](https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_\(Musopen_Symphony\).flac) that has to be saved as `samples/Reference/Morning.flac` first.
+**Pieces from other projects.** [Für Elise](../scores/elise.py) and [The Light You Left On](../scores/lantern.py) start from piano performances made for [Voyage](https://github.com/santiago-pan/voyage), which are not included here. The first version of [Morning Mood](../scores/morning.py), its opening minute, compares itself with a [Musopen recording](https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_\(Musopen_Symphony\).flac) that has to be saved as `samples/Reference/Morning.flac` first.
 
 ## Wind recordings and phrasing
 

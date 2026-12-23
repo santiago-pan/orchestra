@@ -8,6 +8,7 @@ from fractions import Fraction
 import re
 import mido
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 
 from src.musicxml import Score, read
 from src.score import DESKS, ROOT, WINDS, Note
@@ -133,7 +134,7 @@ def library():
 
 class Piece:
     def __init__(self, title, subtitle, source, tempo, beat, chapters, credits, route=None, seats={}, balance={}, holds=None,
-                 leads=(), arco={}, pluck=None, after={}, divided=False, dynamics={}, range=1, ensemble=None, stress=0):
+                 leads=(), arco={}, pluck=None, after={}, divided=False, dynamics={}, range=1, ensemble=None, stress=0, clock=None):
         """source is the score, or one for each movement by number: a file in scores/source, or a Score.
 
         tempo is {bar or (bar, position): quarter notes a minute}, or a function returning (quarter, tempo) points for the whole route.
@@ -147,6 +148,7 @@ class Piece:
         range below 1 brings the soft dynamics nearer to the loud ones, for listening at home.
         ensemble is a smaller orchestra from hall.ENSEMBLES.
         stress leans on the beats, for music in even notes: a share of the loudness on the first note of a bar, and half of it on other beats.
+        clock is for a performance timed from a recording: (quarter, second) points for the whole route, in place of tempo.
         divided keeps the players of a string section on lines of their own, as in a concerto for nine strings.
         """
         self.title, self.subtitle, self.text, self.divided = title,subtitle,credits,divided
@@ -173,8 +175,12 @@ class Piece:
             self.starts.append(self.starts[-1]+sum(self.bars[m][a-1:b])-skip)
         self.end = float(self.starts.pop())
         self.grid = np.linspace(0,self.end,round(self.end*8)+1)
-        pulse = 60/np.interp(self.grid,*zip(*(tempo(self) if callable(tempo) else self.marks(tempo))))
-        self.clock = .7+np.r_[0,np.cumsum((pulse[1:]+pulse[:-1])/2*np.diff(self.grid))]
+        if clock:
+            at = PchipInterpolator(*zip(*clock))(self.grid)
+            self.clock = .7+at-at[0]
+        else:
+            pulse = 60/np.interp(self.grid,*zip(*(tempo(self) if callable(tempo) else self.marks(tempo))))
+            self.clock = .7+np.r_[0,np.cumsum((pulse[1:]+pulse[:-1])/2*np.diff(self.grid))]
         self.rest(holds)
 
     def marks(self, tempo):

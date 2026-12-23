@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import summer as vivaldi
+from scores import grieg, summer as vivaldi
 from scores.engraved import Piece
 from src.score import ROOT
 
@@ -74,8 +74,16 @@ def summer():
             (85,'Unison'),(97,'Over one long note'),(101,'Scales return'),(109,'Leaping bow'),(120,'Last storm')],
         credits=vivaldi.CREDITS)
 
+def morning():
+    return Piece('Morning Mood','Edvard Grieg  /  Peer Gynt Suite No. 1  ·  Op. 46',grieg.score(),None,beat=1.5,clock=grieg.clock(),
+        balance={'Horn':-6,'Clarinet':-4,'Violins':8.5},leads=grieg.LEADS,
+        chapters=[(1,'Flute'),(5,'Oboe'),(9,'Flute returns'),(13,'Oboe returns'),(17,'Dialogue'),(21,'Sunrise'),(30,'Waves'),
+            (50,'Horn alone'),(56,'Cellos and oboe'),(64,'Violins, softly'),(68,'Birds'),(77,'Horns'),(79,'Last flute'),(85,'Last chord')],
+        credits=grieg.CREDITS)
+
 # id: (folder in previews, piece)
-PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer)}
+PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
+    'morning-mood':('Morning-Whole',morning)}
 
 def make(piece, out, concert):
     parts,shapes = piece.score()

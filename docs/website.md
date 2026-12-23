@@ -12,6 +12,8 @@ From an engraved score (MusicXML, .mxl) step 1 is shorter. Put the file in [scor
 
 Mutopia publishes LilyPond files instead. [src/lilypond.py](../src/lilypond.py) reads their plain notation into the same form and checks every bar line, and [scores/summer.py](../scores/summer.py) shows what a piece may add: a double bass, a harpsichord and dynamics that the edition leaves out. A `Solo violin` stands beside the conductor, and `ensemble='strings'` seats a small string orchestra instead of the full sections.
 
+When there is only a printed score, write it out in the shorthand of [src/shorthand.py](../src/shorthand.py), which refuses a bar that does not add up, a tie that leads nowhere or a slur left open. [Morning Mood](../scores/source/Grieg_Op.46_1.txt) was made this way, and [scores/grieg.py](../scores/grieg.py) times it from a recording.
+
 ## Links to a song
 
 Every song has an address made from its id. Online it is `/brahms-3`; from the disk it is `Orchestra.html#brahms-3`. Both forms work in both places. The address follows the song that is chosen, and an unknown one opens the page as usual. [web.py](../web.py) also writes the page once for each song in `dist/pages`, so that a shared link shows its title, and [deploy.sh](../deploy.sh) puts them online without `.html`. An id in [library.json](../library.json) is therefore a public address: do not change it later.

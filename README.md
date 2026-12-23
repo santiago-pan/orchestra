@@ -56,7 +56,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Brahms** | Symphony No. 3, Poco allegretto, complete | 60 | 6:05 |
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
 | **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
-| **Grieg** | *Morning Mood*, the opening minute | 51 | 1:00 |
+| **Grieg** | *Morning Mood* from *Peer Gynt*, complete | 65 | 3:52 |
 | **Beethoven** | *Für Elise*, the opening theme arranged for orchestra | 39 | 0:42 |
 | **Purcell** | *The Cold Song* from *King Arthur*, for strings and horn | 51 | 2:08 |
 | **attr. Purcell** | *Ground in C minor*, excerpts for string quartet | 4 | 1:58 |
