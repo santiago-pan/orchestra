@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import carmen, grieg, king, mahler, summer as vivaldi, swan, tell
+from scores import carmen, fifth, grieg, king, mahler, summer as vivaldi, swan, tell
 from scores.engraved import Piece
 from src.halls import HOUSES, USUAL
 from src.score import ROOT
@@ -119,16 +119,21 @@ def adagietto():
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
     'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop),
-    'adagietto':('Adagietto',adagietto)}
+    'adagietto':('Adagietto',adagietto),'beethoven-5':('Fifth',fifth.in_hall)}
 
 # Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
-HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam',
+HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam','beethoven-5':'amsterdam',
     'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin'}
 
-def make(piece, out, house=USUAL):
+# The first piece in the programme of a hall, where the orchestra tunes and the conductor walks on. library.json has the order.
+OPENS = {'summer','morning-mood','carmen'}
+# After these the hall claps.
+CLOSES = {'beethoven-5'}
+
+def make(piece, out, house=USUAL, opening=False, applause=False):
     parts,shapes = piece.score()
     publish(out,piece.title,piece.subtitle,piece.credits(),parts,piece.duration,piece.midi(parts,shapes),piece.chapters(),
-            piece.balance,shapes,lossless=False,concert=True,beats=piece.beats(),divided=piece.divided,ensemble=piece.ensemble,house=house)
+            piece.balance,shapes,lossless=False,concert=True,beats=piece.beats(),divided=piece.divided,ensemble=piece.ensemble,house=house,opening=opening,applause=applause)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -138,7 +143,8 @@ if __name__=='__main__':
     args = parser.parse_args()
     folder,build = PIECES[args.piece]
     house = args.house or HOMES.get(args.piece,USUAL)
-    out = args.out or ROOT/'previews'/f'{folder}-{house.title()}'
+    evening = dict(opening=args.piece in OPENS,applause=args.piece in CLOSES)
+    out = args.out or ROOT/'previews'/(f'{folder}-{house.title()}'+('-Concert' if any(evening.values()) else ''))
     if out.exists():
         parser.error(f'{out} exists. Choose an unused --out folder to preserve previous renders.')
-    make(build(),out,house)
+    make(build(),out,house,**evening)

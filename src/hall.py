@@ -391,11 +391,12 @@ def voice_job(task):
     keep = store and (lambda mono,side:store.keep(desk,voice,mono,side,chairs,float(db)))
     return render_voice(*rest,keep=keep)*np.float32(10**(db/20))
 
-def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, store=None, ensemble=None):
+def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, store=None, ensemble=None, own=None):
     """A stem for every desk of a piece. parts have been through cast().
 
     recordings are finished stereo takes to use for a desk, as (samples, how much hall they need).
     store is a places.Dry that keeps every player before the room, to hear them from other seats.
+    own is {(desk, voice): notes} when the groups of a section do not play the same, as when they tune.
     """
     chairs = seats(parts,divided,ensemble)
     tasks = []
@@ -409,7 +410,7 @@ def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, s
             else:
                 apart = divided and desk in DIVIDED
                 count = 1 if apart else ENSEMBLES[ensemble][desk][1] if ensemble and desk in GROUPS else None
-                mine = [n for n in notes if not (desk in WINDS or apart) or n.player==voice]
+                mine = own[desk,voice] if own else [n for n in notes if not (desk in WINDS or apart) or n.player==voice]
                 tasks.append((desk,('played',desk,voice,mine,frames,shapes.get(desk),at,piano,count,theirs,store)))
     stems = {}
     with ProcessPoolExecutor(7,initializer=quiet_threads,initargs=(HOUSE,)) as pool:

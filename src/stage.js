@@ -20,6 +20,7 @@ function makeStage(platform,info,desks){
   // A chamber group is seen from closer by.
   const closer=(info.scale??1)<1?2.1:1;
   let view={};
+  const podium=info.conductor===undefined?[0,-.35]:info.conductor,way=podium&&info.enters&&walkOn(info.house,podium);
   for(const [name,voice,x,y] of info.seats){
     const d=desks.find(d=>d.name===name);
     if(d)seats.push({d,voice,x,y,size:name==='Piano'?.4:.23,glow:0,pulse:0,last:-1});
@@ -102,12 +103,12 @@ function makeStage(platform,info,desks){
       g.globalAlpha=d.on?.8:.3;g.fillStyle='#d6cabd';g.fillText(d.name,X(x),Y(y));
     }
     // The conductor walks to the podium, then beats time.
-    const [from,to]=info.enters||[-1,0],beats=info.beats,podium=info.conductor===undefined?[0,-.35]:info.conductor,walk=Math.min(1,Math.max(0,(t-from)/(to-from)));
+    const [from,to]=info.enters||[-1,0],beats=info.beats,walk=Math.min(1,Math.max(0,(t-from)/(to-from)));
     if(podium&&t>=from){
       let i=0,high=beats.length;
       while(i<high){const m=i+high>>1;if(beats[m][0]<=t)i=m+1;else high=m}
       const b=beats[i-1],beat=b&&t-b[0]<1.5?Math.exp(-(t-b[0])/.13)*(b[1]?1:.6):0;
-      const ease=walk*walk*(3-2*walk),x=podium[0]-8.9*(1-ease),y=podium[1];
+      const [x,y]=way&&walk<1?way(walk*walk*(3-2*walk)):podium;
       g.globalAlpha=.95;g.fillStyle='#fac786';g.beginPath();g.arc(X(x),Y(y),s*(.27+.10*beat),0,7);g.fill();
       g.globalAlpha=.25+.6*beat;g.strokeStyle='#fac786';g.lineWidth=1.5;g.beginPath();g.arc(X(x),Y(y),s*(.45+.28*beat),0,7);g.stroke();
     }

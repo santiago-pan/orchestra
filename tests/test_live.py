@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import unittest
 import library
+from scores.repertoire import OPENS
 from src import hall
 from src.halls import HOUSES
 from src.places import PLACES, place
@@ -70,6 +71,13 @@ class LiveTests(unittest.TestCase):
                 self.assertLess(song['reach'],.02)      # Metres between a hand and where it should be
                 self.assertLess(song['fastest'],7)      # Metres a second. Faster would be a jump.
                 self.assertGreater(song['shots'],3)
+                # The first piece in each hall begins with the conductor walking on.
+                self.assertEqual(bool(song['walk']),name in OPENS)
+                if walk := song['walk']:
+                    self.assertEqual((walk['off'],walk['ends']),(0,0))
+                    self.assertGreater(walk['close'],.5)    # Metres from the nearest chair
+                    self.assertLess(walk['step'],1.2*10)    # Even steps along a way of about ten metres
+                    self.assertLess(walk['begins'][0],-9)
 
 if __name__=='__main__':
     unittest.main()

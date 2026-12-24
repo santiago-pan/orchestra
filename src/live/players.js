@@ -222,7 +222,7 @@ const GRIP={
 // The conductor walks on when the song has an entrance, stands on the podium and beats time.
 class Conductor{
   constructor(house,info){
-    this.house=house;this.baton=new Baton(info.beats);this.enters=info.enters;[this.x,this.y]=info.conductor;
+    this.house=house;this.baton=new Baton(info.beats);this.enters=info.enters;[this.x,this.y]=info.conductor;if(this.enters)this.way=walkOn(info.house,info.conductor);
     const add=(k,t)=>house.troupe.add(k,t);
     const skin='#c68f6a';this.chest=add('chestT');this.legs=[add('leg'),add('leg')];this.look=new Face(house,{face:4,skin,hair:4,tone:'#a5a19b',iris:'#4d6a80'},2.2);
     this.arms=[1,-1].map(side=>({side,upper:add('upperA'),lower:add('lowerA'),hand:add(side>0?'openL':'gripR',skin)}));
@@ -234,9 +234,9 @@ class Conductor{
   pose(t,force){
     const put=(k,m)=>this.house.troupe.put(k,m),[from,to]=this.enters||[-2,-1],u=clamp((t-from)/(to-from));
     let [x,y,h]=[this.x,this.y,.21],turn=Math.PI,swing=0;
-    if(u<1){
+    if(u<1&&this.way){
       // From the left, along the front of the stage
-      const e=smooth(u),far=9.6*(1-e);x=this.x-far;y=this.y-.95*smooth(far/1.4);h=.21*smooth(1-far/.75);turn=mix(Math.PI,Math.PI/2,smooth(far/.9));
+      const [a,b,dx,dy,far]=this.way(smooth(u));x=a;y=b;h=.21*smooth(1-far/.75)+this.house.riser(x,y);turn=mix(Math.PI,Math.atan2(dx,-dy),smooth(far/.9));
       swing=Math.sin(far*4.1)*.42*Math.min(1,far)*Math.min(1,u*8);
     }
     if(t<from||this.away)h=-9;

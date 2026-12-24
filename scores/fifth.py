@@ -4,10 +4,12 @@ The notes, dynamics and articulation come from the engraved score in scores/sour
 CC0). engraved.py decides how the players read them. This file has the route, the tempo and the credits.
 """
 import argparse
+from copy import copy
 from pathlib import Path
 
 from scores.common import publish
 from scores.engraved import BALANCE, Piece
+from src.hall import TRIM
 from src.score import ROOT
 
 # Movement, first bar, beats skipped in it, last bar. The finale jumps from the end of its first
@@ -46,6 +48,14 @@ seconds, score, midi, beats, chapters, credits = PIECE.seconds, PIECE.score, PIE
 def place(movement, bar, at=0):
     """Position on the route in quarter notes."""
     return PIECE.place(bar,at,movement)
+
+# Trims in dB for the full orchestra in a hall, beside the smaller version that BALANCE was made for
+MORE = {'Violins':2,'Violins II':2.5,'Violas':2.5,'Cellos':4.5,'Double bass':5,'Horn':-1,'Trombone':-1.5,'Piccolo':-1.5}
+
+def in_hall():
+    piece = copy(PIECE)
+    piece.balance = {desk:db-6+MORE.get(desk,0)-TRIM.get(desk,0) for desk,db in BALANCE.items()}
+    return piece
 
 FINALE, CLOSE = float(place(4,1)), float(place(4,426))
 

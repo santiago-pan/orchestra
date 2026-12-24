@@ -38,9 +38,12 @@ class WebTests(unittest.TestCase):
                 with (ROOT/'dist'/path).open('rb') as f:
                     self.assertIn(b'moov',f.read(64),path)
             # Whoever hears the borrowed audience must be told its licence.
+            if 'Audience' in data['parts']:
+                version = '4.0' if s['id']=='summer' else '3.0'
+                self.assertTrue(data['credits'].startswith('The concert hall recordings of this song, from every seat, include the audience credited below.\n'
+                    f'They are shared under CC BY-SA {version}: https://creativecommons.org/licenses/by-sa/{version}/'),s['id'])
             if s['id']=='beethoven-5':
                 self.assertIn('modelled on the Main Hall of the Concertgebouw',data['credits'])
-                self.assertIn('shared under CC BY-SA 3.0: https://creativecommons.org',data['credits'])
             if s['id']=='summer':
                 self.assertIn('shared under the same licence, CC BY-SA 4.0',data['credits'])
         for hall in json.loads(re.search(r'<script id="places"[^>]*>(.*?)</script>',page,re.S)[1]).values():

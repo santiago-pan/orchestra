@@ -28,8 +28,8 @@ Audience • Beeld en Geluid (Netherlands Institute for Sound and Vision), CC BY
 "Concertgebouw Amsterdam, beginapplaus en geroezemoes" and "Concertgebouw Amsterdam, slotapplaus en geroezemoes"
 https://commons.wikimedia.org/wiki/Category:Audio_files_of_applause
 https://creativecommons.org/licenses/by-sa/3.0/
-Used in the concert version of the Beethoven: excerpts joined, filtered, faded and mixed with the orchestra.
-Anything shared with this audience in it must keep this credit and carry the same licence, CC BY-SA 3.0.
+Used before the first piece in each hall, and after the finale of Beethoven's Fifth: excerpts joined, filtered, faded and mixed with the orchestra.
+Anything shared with this audience in it must keep this credit and carry the same licence, CC BY-SA 3.0, or a later version of it.
 
 University of Iowa Electronic Music Studios • Musical Instrument Samples, Lawrence Fritts
 Solo viola by Manuel Tabora and solo cello by Yoo-Jung Chang, May 11, 2012.

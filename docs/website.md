@@ -20,7 +20,7 @@ An engraved file can have slips of its own. The scene from *Swan Lake* was compa
 
 ## The map and the programme of each hall
 
-The list of songs goes hall by hall, in the order of [halls.py](../src/halls.py), with the usual hall last. At present every song has a real hall, and the usual one is used for new scores that name none. Within a hall it follows library.json. A song belongs to the hall of its folder, and appears on the map in the programme of that hall. Nothing else needs to be said.
+The list of songs goes hall by hall, in the order of [halls.py](../src/halls.py), with the usual hall last. At present every song has a real hall, and the usual one is used for new scores that name none. Within a hall it follows library.json, which has each programme in the order of a concert: something to open with, smaller or quieter pieces in the middle, and a strong end. The first piece opens the evening: name it in `OPENS` in [repertoire.py](../scores/repertoire.py), render it again, and give it `"audio": "Concert.m4a"`. A test checks that the two files agree. A song belongs to the hall of its folder, and appears on the map in the programme of that hall. Nothing else needs to be said.
 
 What the map says about a hall is in halls.py too: `at` is its place in degrees north and east, `built`, `holds`, `size` and `story` fill its card, and the echo is the one its sound is made with. Its picture is `src/pictures/<hall>.jpg`, 720 pixels wide and taken from our own balcony. A hall without `at` has a button of its own beside the map, as long as a song is played there. The map frames all its halls by itself, and grows from Europe to the world when one is added far away. Names move to the other side of their light when two would touch, and a name without any room waits until its hall is chosen.
 
@@ -42,7 +42,7 @@ The page is at **https://orchestra.pancarneiro.com**. After a change, build it w
 ./deploy.sh
 ```
 
-[web.py](../web.py) makes the online version in `dist`: the same page without the mixer pages, which are about 1 GB. Songs play while they load, so it moves the index of each recording to the front of the file; the sound stays exactly the same. It also adds the icon, the link preview and the licence of the concert recordings with the Concertgebouw audience, which must stay with them (CC BY-SA 3.0). [deploy.sh](../deploy.sh) uploads what changed, the page last, and clears the CloudFront cache.
+[web.py](../web.py) makes the online version in `dist`: the same page without the mixer pages, which are about 1 GB. Songs play while they load, so it moves the index of each recording to the front of the file; the sound stays exactly the same. It also adds the icon and the link preview. The credits of a recording with the Concertgebouw audience begin with its licence, which must stay with it (CC BY-SA 3.0, or 4.0 for *Summer*). [deploy.sh](../deploy.sh) uploads what changed, the page last, and clears the CloudFront cache.
 
 The site is set up like Voyage: a private S3 bucket in Frankfurt that only its CloudFront distribution can read, the wildcard certificate in us-east-1, and Route 53 aliases for IPv4 and IPv6. The ignored `.deploy.env` holds `BUCKET`, `REGION` and `DIST_ID`.
 

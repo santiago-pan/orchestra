@@ -11,7 +11,7 @@ import sys
 from src.score import ROOT
 
 SITE = 'https://orchestra.pancarneiro.com/'
-ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Rossini, Brahms, Bach, Grieg, Tchaikovsky, Bizet and Purcell. Choose your seat, or stand among the players.'
+ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Bizet and Purcell. Choose your seat, or stand among the players.'
 OUT = ROOT/'dist'
 def head(path='', title='Orchestra', about=ABOUT):
     """What a browser tab, a search engine and a link preview say about the page, or about one song."""
@@ -24,10 +24,6 @@ def head(path='', title='Orchestra', about=ABOUT):
 <meta property="og:description" content="{about}">
 <meta property="og:image" content="{SITE}share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">'''
-AUDIENCE = '''The concert hall recordings of this song, from every seat, include the audience credited below.
-They are shared under CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
-
-'''
 
 def boxes(data, start=0, end=None):
     at,end = start,len(data) if end is None else end
@@ -78,8 +74,6 @@ def build():
         name = f"library/songs/{entry['id']}.js"
         data = json.loads((ROOT/name).read_text()[len('deliver('):-3])
         del data['mixer']
-        if 'CC BY-SA 3.0' in data['credits'].split('\n')[0]:
-            data['credits'] = AUDIENCE+data['credits']
         text = f"deliver({json.dumps(data,separators=(',',':'),ensure_ascii=False)});\n".encode()
         version = hashlib.sha256(text)
         put(OUT/name,text)

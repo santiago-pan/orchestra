@@ -60,8 +60,8 @@ class PieceTests(unittest.TestCase):
     def test_every_written_note_is_played(self):
         for name in PIECES:
             p,parts,_ = piece(name)
-            for part in p.scores[1].parts:
-                times = [sum(a<=n.bar<=b for _,a,_,b in p.route) for n in part.notes]
+            for m,part in ((m,part) for m,s in p.scores.items() for part in s.parts):
+                times = [sum(k==m and a<=n.bar<=b for k,a,_,b in p.route) for n in part.notes]
                 desk,player = p.seats[part.name]
                 want = {n.pitch for n,k in zip(part.notes,times) if k}
                 self.assertLessEqual(want,{n.pitch for n in parts[desk]},(name,part.name))

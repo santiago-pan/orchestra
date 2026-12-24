@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const root=process.argv[2],files=process.argv[3].split(',');
 console.warn=()=>{};
 const THREE=createRequire(import.meta.url)(join(root,'vendor/three/three.min.js'));
-const plans=readFileSync(join(root,'src/plans.js'),'utf8'),PLANS=new Function(plans+'\nreturn PLANS')();
+const plans=readFileSync(join(root,'src/plans.js'),'utf8'),{PLANS,walkOn}=new Function(plans+'\nreturn{PLANS,walkOn}')();
 const kit=new Function('THREE',"'use strict';\n"+plans+files.map(f=>readFileSync(join(root,'src/live',f+'.js'),'utf8')).join('\n'))(THREE);
 const found={halls:kit.halls,songs:{},shapes:{}};
 // Full versions are made as well, and every number in every shape must be a number.
@@ -29,6 +29,17 @@ function onStage([,,x,y],{floor,organ:[side,front]=[0,0]}){
   let inside=false;floor.forEach(([a,b],i)=>{const [c,d]=floor.at(i-1);if(b>y!==d>y&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside});
   return inside&&!(Math.abs(x)<side&&y>front);
 }
+// The way to the podium: on the platform, clear of everyone's chair, without a jump, and there at the end
+function walks({enters,house,seats,conductor=[0,-.35]}){
+  if(!enters)return null;
+  const way=walkOn(house,conductor),plan=PLANS[house||'hall']();let off=0,close=9,step=0,old=null;
+  for(let i=0;i<=400;i++){
+    const p=way(i/400);if(!onStage([,,p[0],p[1]],plan))off++;
+    for(const [,,x,y] of seats)close=Math.min(close,Math.hypot(x-p[0],y-p[1]));
+    if(old)step=Math.max(step,Math.hypot(p[0]-old[0],p[1]-old[1]));old=p;
+  }
+  return{off,close,step:step*400,ends:Math.hypot(old[0]-conductor[0],old[1]-conductor[1]),begins:way(0)};
+}
 for(const file of readdirSync(join(root,'library/songs')).sort()){
   const data=JSON.parse(readFileSync(join(root,'library/songs',file),'utf8').slice(8,-3));
   const desks=Object.entries(data.parts).map(([name,p])=>({...p,name,value:0}));
@@ -50,6 +61,6 @@ for(const file of readdirSync(join(root,'library/songs')).sort()){
   }
   // A string bow must stay on the hair, and be at the string when a note begins.
   for(const p of house.players)for(const [a,b] of p.line.bow)if(a<.069||a>.931||b<.069||b>.931)early++;
-  found.songs[data.id]={off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
+  found.songs[data.id]={walk:walks(data.stage),off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
 }
 console.log(JSON.stringify(found));

@@ -129,15 +129,8 @@ def some(job):
         out = out+y*np.asarray(10**(info['db']/20)*(np.load(gain) if isinstance(gain,(str,Path)) else gain),dtype='f')
     return name,out
 
-def publish(out, dry, mix, gain, curves, title, credits, small=False, desks=None, fade=None, crowd=None):
-    """Write out/seats: the mix from every place, as loud beside the best seat as KEEP allows.
-
-    mix is the best seat as mastered, and gain what mastering did to its level. curves is what the score did
-    to each desk after the hall: a number, or a column with one for every sample. crowd is the sound of an audience.
-    """
-    from render import ffmpeg
-    import soundfile as sf
-    (out/'seats').mkdir()
+def everywhere(dry, curves, small=False, desks=None):
+    """{place: everyone mixed as heard there}, before mastering."""
     voices = [v for v in dry.voices() if desks is None or v[1]['desk'] in desks]
     files = {}
     for desk in {v[1]['desk'] for v in voices}:
@@ -150,6 +143,22 @@ def publish(out, dry, mix, gain, curves, title, credits, small=False, desks=None
     with ProcessPoolExecutor(8,initializer=hall.quiet_threads,initargs=(hall.HOUSE,)) as pool:
         for name,x in pool.map(some,jobs):
             mixes[name] = mixes[name]+x
+    dry.remove()
+    return mixes
+
+def publish(out, dry, mix, gain, curves, title, credits, small=False, desks=None, fade=None, crowd=None, start=0, tuning=None):
+    """Write out/seats: the mix from every place, as loud beside the best seat as KEEP allows.
+
+    mix is the best seat as mastered, and gain what mastering did to its level. curves is what the score did
+    to each desk after the hall: a number, or a column with one for every sample. crowd is the sound of an audience,
+    as long as the whole evening, in which the music begins at the sample start. tuning is what comes before it:
+    another Dry, and its level beside the music.
+    """
+    from render import ffmpeg
+    import soundfile as sf
+    (out/'seats').mkdir()
+    mixes = everywhere(dry,curves,small,desks)
+    before = everywhere(tuning[0],curves,small) if tuning else None
     report = {}
     for name in PLACES:
         x = mixes.pop(name)
@@ -157,19 +166,24 @@ def publish(out, dry, mix, gain, curves, title, credits, small=False, desks=None
             x[-len(fade):] *= fade
         x *= np.float32(gain)
         louder = 20*np.log10(hall.heard(x)/hall.heard(mix))
-        x *= np.float32(10**(-(1-KEEP)*louder/20))
+        even = 10**(-(1-KEEP)*louder/20)
+        x *= np.float32(even)
         peak = float(np.abs(x).max())
         if not np.isfinite(x).all() or not peak:
             raise ValueError(f'Check the sound of {name}')
         # The same headroom as the best seat, which has about 2 dB
-        x *= np.float32(min(1,.79/peak))
+        lower = min(1,.79/peak)
+        x *= np.float32(lower)
         if crowd is not None:
-            x += crowd*np.float32(gain*PLACES[name].crowd)
+            music,x = x,crowd*np.float32(gain*PLACES[name].crowd)
+            x[start:start+len(music)] += music
+            if tuning:
+                early = before.pop(name)
+                x[:len(early)] += early*np.float32(gain*tuning[1]*even*lower)
         path = out/'seats'/(name+'.wav')
         sf.write(path,x,RATE,subtype='PCM_24')
         ffmpeg('-i',path,'-metadata','title='+title+' · '+PLACES[name].name,'-metadata','comment='+credits,'-c:a','aac','-b:a','288k',path.with_suffix('.m4a'))
         path.unlink()
         report[name] = [round(float(louder),1),round(20*np.log10(peak),1)]
     print('  '.join(f'{PLACES[n].name} {a:+.1f} dB' for n,(a,_) in report.items()),flush=True)
-    dry.remove()
     return report

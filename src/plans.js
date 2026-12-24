@@ -172,3 +172,22 @@ const PLANS={
       walls,gilt:[front],dots:[],people:scharounPlaces()};
   },
 };
+// How the conductor comes to the podium: from the left side of the platform, along its front edge.
+// Gives a function of 0 to 1 that returns the place, the direction, and how far there is to go.
+function walkOn(house,[px,py]){
+  const {floor}=PLANS[house||'hall'](),left=Math.max(px-9.6,Math.min(...floor.map(p=>p[0]))+.35),ease=u=>{u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)};
+  const front=x=>Math.min(...floor.map(([a,b],i)=>{const [c,d]=floor.at(i-1);return a!==c&&Math.min(a,c)<=x&&x<=Math.max(a,c)?b+(d-b)*(x-a)/(c-a):99}).concat(9));
+  // Where the edge steps back, so does the walk, a little earlier and without a corner.
+  const near=x=>Math.max(...[-.5,-.25,0,.25,.5].map(d=>front(Math.max(left,x+d)))),edge=x=>{let sum=0;for(let i=-5;i<=5;i++)sum+=near(x+i*.1);return sum/11};
+  const line=[],n=120;let long=0;
+  for(let i=0;i<=n;i++){
+    const x=left+(px-left)*i/n,y=py+(Math.max(py-.95,edge(x)+.32)-py)*ease((px-x)/1.4),last=line.at(-1);
+    if(last)long+=Math.hypot(x-last[0],y-last[1]);
+    line.push([x,y,long]);
+  }
+  return u=>{
+    const at=Math.min(1,Math.max(0,u))*long;let i=1;while(i<n&&line[i][2]<at)i++;
+    const [a,b]=[line[i-1],line[i]],k=(at-a[2])/(b[2]-a[2]);
+    return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,b[0]-a[0],b[1]-a[1],long-at];
+  };
+}

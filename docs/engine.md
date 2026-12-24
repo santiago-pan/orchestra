@@ -83,7 +83,7 @@ The long notes of the oboe come from recordings played with vibrato. They were m
 
 * **Sections.** 14 first violins, 12 second violins, 10 violas, 8 cellos and 6 double basses. The recordings are of small string groups, so the violins are four independent groups, the other sections three, and the basses six single players. Each has its own timing, tuning, colour and recordings. Every wind and brass player has a chair. The dots of one string group light up together.
 * **Hall.** The first reflections are calculated for each seat in a hall 28 m wide and 17 m high. The late reverberation lasts about two seconds. It uses the Apple Prince Hall response if it is installed and a generated one otherwise. Players at the back sound further away. To move the listener, change `listener` and `reach` in [halls.py](../src/halls.py).
-* **Audience.** Murmur and applause recorded in the Concertgebouw, before and after the music only. It has its own stem and fader. **Its licence is CC BY-SA 3.0**: anything shared with it needs the credit and the same licence. `Orchestra.wav`, `Orchestra.m4a` and the other stems do not contain it. `Concert.wav`, `Concert.m4a` and `Listen.html` do.
+* **Audience.** [evening.py](../src/evening.py) opens a concert: the hall murmurs, the oboe or the solo violin gives the A, everyone tunes, and the conductor walks on to applause. It can also end one with applause. `OPENS` and `CLOSES` in [repertoire.py](../scores/repertoire.py) name the pieces. The music is the same, sample for sample, as without it, and the opening is as loud before every piece. Murmur and applause were recorded in the Concertgebouw, and are heard before and after the music only. It has its own stem and fader. **Its licence is CC BY-SA 3.0**: anything shared with it needs the credit and the same licence. `Orchestra.wav`, `Orchestra.m4a` and the other stems do not contain it. `Concert.wav`, `Concert.m4a` and `Listen.html` do.
 
 **Real halls.** [halls.py](../src/halls.py) describes each hall: its walls, how long its echo lasts in every octave, how deep the stage is, and any seat that is somewhere else. [repertoire.py](../scores/repertoire.py) gives a piece its home there, and `--house` tries it in another. The first is the Golden Hall of the Musikverein in Vienna, where Brahms's Third Symphony was first played in 1883:
 
@@ -129,7 +129,7 @@ To add a hall, describe it in halls.py, put its measures and its stage in [plans
 * Overlapping notes in one wind or brass part are shared among up to four players.
 * `TRIM` keeps each instrument close to its level in the small room, wherever it sits.
 * The piano in The Light You Left On was only saved with a hall of its own, so it gets less of this one.
-* Only the Beethoven has tuning up and an audience.
+* Only the first piece in each hall has tuning up and an audience, and only the finale of Beethoven's Fifth has applause at the end.
 
 ## String sections
 
