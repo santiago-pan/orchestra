@@ -1,15 +1,16 @@
-"""Build Orchestra.html: one page with every song in library.json.
+"""Build Orchestra.html: one page with every song in library.json, and a map of the halls they are played in.
 
 Each song names a render in previews/ made with --hall. Run this again after adding one.
 A song that has not been rendered yet is left out.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
 import numpy as np
 import soundfile as sf
-from src.halls import HOUSES
+from src.halls import HOUSES, USUAL
 from src.places import PLACES
 from src.score import ROOT
 
@@ -58,6 +59,18 @@ def performance(entry, folder, name):
         parts={desk:dict(notes=part['notes'],crowd=part.get('crowd',False),levels=levels(folder/'stems'/(desk+'.flac'),info['duration']))
                for desk,part in info['parts'].items() if desk in playing})
 
+def place(name):
+    """What the map says about a hall."""
+    house,source = HOUSES[name],ROOT/'src/pictures'/(name+'.jpg')
+    (OUT/'halls').mkdir(exist_ok=True)
+    shutil.copy2(source,OUT/'halls'/source.name)
+    # Its address changes with the picture, so that no browser keeps an old one.
+    out = dict(id=name,name=house.title.split(',')[0],city=house.city,story=house.story,size=house.size,built=house.built,holds=house.holds,
+        picture=f'library/halls/{source.name}?v={hashlib.sha256(source.read_bytes()).hexdigest()[:10]}')
+    if house.at:
+        out |= dict(at=house.at,echo=f'{np.mean(house.decay[2:4]):.1f} seconds with an audience')
+    return out
+
 def copied(source, name):
     copy = OUT/'audio'/name
     if not copy.exists() or copy.stat().st_mtime<source.stat().st_mtime:
@@ -85,15 +98,17 @@ def build(entries, only=None):
         else:
             data = song(entry)
             path.write_text(script('deliver',data))
-        listing.append({k:entry[k] for k in ('id','title','composer','about','group')}|dict(duration=data['duration']))
-        # The halls it plays in, when they are real ones: the city and the whole name of each
-        if data['stage'].get('house'):
-            listing[-1]['halls'] = [[HOUSES[d['stage']['house']].city,HOUSES[d['stage']['house']].title] for d in (data,*data.get('also',[]))]
+        listing.append({k:entry[k] for k in ('id','title','composer','about')}|dict(duration=data['duration'],
+            halls=[d['stage'].get('house',USUAL) for d in (data,*data.get('also',[]))]))
         print(entry['title'],flush=True)
     if not listing:
         raise SystemExit('No song has been rendered yet. Start with: python -m scores.repertoire fate')
+    # The programme goes hall by hall, in the order of halls.py, with the usual hall last.
+    halls = [h for h in [*(h for h in HOUSES if h!=USUAL),USUAL] if any(h in s['halls'] for s in listing)]
+    listing.sort(key=lambda s:halls.index(s['halls'][0]))
     page = (ROOT/'src/library.html').read_text()
-    page = page.replace('/*STAGE*/',(ROOT/'src/plans.js').read_text()+(ROOT/'src/stage.js').read_text())
+    page = page.replace('/*STAGE*/',''.join((ROOT/'src'/n).read_text() for n in ('plans.js','stage.js','land.js','map.js')))
+    page = page.replace('/*PLACES*/',json.dumps({h:place(h) for h in halls},ensure_ascii=False).replace('<','\\u003c'))
     page = page.replace('/*LIVE*/','\n'.join((ROOT/'src/live'/(n+'.js')).read_text() for n in LIVE))
     page = page.replace('/*SONGS*/',json.dumps(listing,ensure_ascii=False).replace('<','\\u003c'))
     (ROOT/'Orchestra.html').write_text(page)

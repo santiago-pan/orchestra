@@ -46,6 +46,12 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | ![An oboist, with bassoons and brass behind](docs/images/near-oboe.jpg) | ![The first violins with their bows in the air](docs/images/near-violins.jpg) | ![The conductor in front of the audience](docs/images/near-conductor.jpg) |
 |:---:|:---:|:---:|
 
+## A map of the halls
+
+Open the **Map** to see the halls as lights on a world of dots. Each one has its own programme: choose a city to see the hall, a few facts about it and what is played there, then take a seat. The music plays on while you look around.
+
+[![A dotted map of Europe with lights at Amsterdam and Vienna, and a card that shows the Golden Hall and its programme](docs/images/map.jpg)](https://orchestra.pancarneiro.com/)
+
 ## Vienna or Amsterdam
 
 Brahms plays at home. His Third Symphony was first heard in the Golden Hall of the **Musikverein in Vienna** in 1883, and here it is played in a model of that hall.
@@ -56,7 +62,7 @@ Choose **Amsterdam** while it plays, and the same bar goes on in the Main Hall o
 
 [![The orchestra below a tall oak organ, between two red stairs and an audience on both sides, seen from the balcony](docs/images/amsterdam.jpg)](https://orchestra.pancarneiro.com/beethoven-5)
 
-The finale of Beethoven's Fifth plays there too. The audience you hear before and after it was recorded in the real Concertgebouw.
+Beethoven's Fifth opens in Vienna, where it was first heard in 1808, and so does the Allegretto of his Seventh. The finale of the Fifth plays in Amsterdam. The audience you hear before and after it was recorded in the real Concertgebouw. Grieg's two pieces from *Peer Gynt* are there as well: he heard the orchestra of that house in 1897, and invited it to Norway the year after.
 
 Both halls have the real length, width and height, and an echo that lasts as long as the one measured there with an audience, from the bass to the top. They are modelled on the halls and not recorded in them, and neither house has a part in it. [How they were made](docs/engine.md#the-concert-hall).
 
@@ -64,14 +70,14 @@ Both halls have the real length, width and height, and an echo that lasts as lon
 
 | | Piece | On stage | Hall |
 | --- | --- | ---: | ---: |
-| **Beethoven** | Symphony No. 5, first movement, complete with its repeat | 63 | 6:37 |
+| **Beethoven** | Symphony No. 5, first movement, complete with its repeat, in [Vienna](#vienna-or-amsterdam) | 63 | 6:37 |
 | **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert in [Amsterdam](#vienna-or-amsterdam) | 68 | 4:57 |
-| **Beethoven** | Symphony No. 7, Allegretto, complete | 63 | 8:20 |
+| **Beethoven** | Symphony No. 7, Allegretto, complete, in [Vienna](#vienna-or-amsterdam) | 63 | 8:20 |
 | **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna or Amsterdam](#vienna-or-amsterdam) | 60 | 6:05 |
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
 | **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
-| **Grieg** | *Morning Mood* from *Peer Gynt*, complete | 65 | 3:52 |
-| **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete | 72 | 2:33 |
+| **Grieg** | *Morning Mood* from *Peer Gynt*, complete, in [Amsterdam](#vienna-or-amsterdam) | 65 | 3:52 |
+| **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete, in [Amsterdam](#vienna-or-amsterdam) | 72 | 2:33 |
 | **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete | 70 | 2:47 |
 | **Bizet** | *Carmen*, Prelude, complete | 72 | 3:37 |
 | **Rossini** | *William Tell*, the finale of the overture, complete | 71 | 3:28 |
@@ -88,6 +94,8 @@ Every piece has its own address, such as [orchestra.pancarneiro.com/summer](http
 | <kbd>Space</kbd> | Play or pause |
 | <kbd>←</kbd> / <kbd>→</kbd> | Move five seconds back or forward |
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Previous or next song |
+| <kbd>M</kbd> | Open or close the map |
+| <kbd>H</kbd> | Play on in the next hall, for a piece that has more than one |
 | <kbd>L</kbd> | Switch between Live and Stage, the plan from above |
 | <kbd>F</kbd> | Full screen |
 

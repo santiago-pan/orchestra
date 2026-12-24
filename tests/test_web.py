@@ -43,6 +43,8 @@ class WebTests(unittest.TestCase):
                 self.assertIn('shared under CC BY-SA 3.0: https://creativecommons.org',data['credits'])
             if s['id']=='summer':
                 self.assertIn('shared under the same licence, CC BY-SA 4.0',data['credits'])
+        for hall in json.loads(re.search(r'<script id="places"[^>]*>(.*?)</script>',page,re.S)[1]).values():
+            self.assertEqual((ROOT/'dist'/hall['picture'].split('?')[0]).read_bytes()[:2],b'\xff\xd8')
         # Every song has a page of its own, with its name in the preview of a shared link.
         self.assertEqual({p.stem for p in (ROOT/'dist/pages').glob('*.html')},{s['id'] for s in songs})
         for s in songs:

@@ -67,9 +67,10 @@ class HallsTests(unittest.TestCase):
 
     def test_a_stage_that_is_too_shallow_says_so(self):
         hall.enter('vienna')
-        with self.assertRaisesRegex(ValueError,'Vienna.*Timpani'):
-            hall.stage({'Violins':[Note(0,1,70,60)],'Timpani':[Note(0,1,45,60)]},[])
-        self.assertEqual(hall.stage({'Violins':[Note(0,1,70,60)]},[])['house'],'vienna')
+        with self.assertRaisesRegex(ValueError,'Vienna.*Bass drum'):
+            hall.stage({'Violins':[Note(0,1,70,60)],'Bass drum':[Note(0,1,36,60)]},[])
+        # The timpani come forward and fit.
+        self.assertEqual(hall.stage({'Violins':[Note(0,1,70,60)],'Timpani':[Note(0,1,45,60)]},[])['house'],'vienna')
         hall.enter()
         self.assertNotIn('house',hall.stage({'Violins':[Note(0,1,70,60)]},[]))
 

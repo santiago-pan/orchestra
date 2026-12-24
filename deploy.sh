@@ -18,6 +18,7 @@ week='public,max-age=604800'
 # The page goes last, once everything it asks for is there.
 aws s3 sync dist/library/audio "$dest/library/audio" --exclude '.*' --content-type audio/mp4 --cache-control "$week" --only-show-errors
 aws s3 sync dist/library/songs "$dest/library/songs" --exclude '.*' --content-type 'text/javascript; charset=utf-8' --cache-control "$week" --only-show-errors
+aws s3 sync dist/library/halls "$dest/library/halls" --exclude '.*' --content-type image/jpeg --cache-control "$week" --only-show-errors
 aws s3 cp dist/vendor/three/three.min.js "$dest/vendor/three/three.min.js" --content-type 'text/javascript; charset=utf-8' --cache-control "$week" --only-show-errors
 aws s3 cp dist/vendor/three/LICENSE "$dest/vendor/three/LICENSE" --content-type 'text/plain; charset=utf-8' --only-show-errors
 aws s3 cp dist/credits.txt "$dest/credits.txt" --content-type 'text/plain; charset=utf-8' --cache-control no-cache --only-show-errors

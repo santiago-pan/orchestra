@@ -24,20 +24,30 @@ class House:
     # What the conductor asks of a section here, in dB beside the usual hall
     balance: dict = field(default_factory=dict)
     credit: str = ''
+    # For the map: north and east in degrees, who built it and when, how many it seats, its real size, and a line or two about it
+    at: tuple = None
+    built: str = ''
+    holds: str = ''
+    size: str = ''
+    story: str = ''
 
 # A shoebox hall like the famous old ones: 28 m wide, 17 m high, with the back wall behind the timpani.
 # Move the listener back, or lower reach, for a more distant orchestra. The first take used (0,-8,4.2) and 13.5.
 USUAL = 'hall'
 HOUSES = {
-    USUAL:House('Concert hall','',dict(left=-14,right=14,floor=0,ceiling=17,back=14.5,far=-29),17),
+    USUAL:House('Concert hall','',dict(left=-14,right=14,floor=0,ceiling=17,back=14.5,far=-29),17,size='43.5 × 28 × 18 m',
+        story='The hall of this orchestra. It is like the famous old ones, and stands nowhere but here.'),
     # The Golden Hall of the Musikverein: 48.9 m long, 19.1 m wide and 17.75 m high, by the house's own figures.
     # Its stage plan has 9.18 m from the organ to the edge of the stage and 3.15 m of extension in front, 1.01 m above the stalls.
     # The players sit against the organ, 11.08 m behind the conductor. The wall is 2.35 m further back on either side of it.
     # reach gives a clarity (C80 at 500 and 1000 Hz) near -1 dB over the orchestra, as expected of this echo with an audience.
     'vienna':House('Musikverein, Vienna','Vienna',dict(left=-9.55,right=9.55,floor=0,ceiling=16.75,back=11.08,far=-35.5),17,
-        decay=(2.25,2.18,2.04,1.96,1.80,1.62),depth=10.4,
+        decay=(2.25,2.18,2.04,1.96,1.80,1.62),depth=10.4,seating='organ',
         # The basses stand close to the wall, which makes them 3.7 dB stronger than in the usual hall. Leave them one of these.
-        balance={'Double bass':-2.6},
+        # The timpani have the organ right behind them.
+        balance={'Double bass':-2.6,'Timpani':-1.6},
+        at=(48.2006,16.3722),built='Theophil Hansen, 1870',holds='1,744 seats, and room for 300 to stand',size='48.9 × 19.1 × 17.75 m',
+        story='The Golden Hall, home of the New Year’s Concert. Everything on this programme was first heard in Vienna.',
         seats={'balcony':(0,-25.9,7.0)},
         credit="""Hall: modelled on the Golden Hall of the Musikverein in Vienna (Theophil Hansen, 1870), from published figures. It is not a recording made there,
 and the Musikverein has no part in it. Size and stage: https://www.musikverein.at
@@ -47,8 +57,11 @@ Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of Amer
     # It holds a quarter more air than the Musikverein for the same echo, so reach is further by the square root of that.
     'amsterdam':House('Concertgebouw, Amsterdam','Amsterdam',dict(left=-13.87,right=13.87,floor=0,ceiling=15.5,back=14.5,far=-29.5),19,
         decay=(2.20,2.15,2.05,1.95,1.80,1.55),depth=9,seating='fan',
-        # As in Vienna, the lowest notes are stronger than in the usual hall: 4 dB for the basses and 2.7 dB for the timpani.
-        balance={'Double bass':-2.6,'Timpani':-1.6},
+        # As in Vienna, the lowest notes are stronger than in the usual hall: 4 dB for the basses, 3.5 dB for the bass drum
+        # beside the wall and 2.7 dB for the timpani.
+        balance={'Double bass':-2.6,'Timpani':-1.6,'Tuba':-.9,'Bass drum':-2.4},
+        at=(52.3563,4.8790),built='Adolf Leonard van Gendt, 1888',holds='nearly 2,000 seats, some of them behind the orchestra',size='44 × 27.75 × 17 m',
+        story='Edvard Grieg heard the orchestra of this house in 1897, and invited it to Norway the year after.',
         seats={'inside':(0,5.45,1.35),'balcony':(0,-26.9,4.6)},
         credit="""Hall: modelled on the Main Hall of the Concertgebouw in Amsterdam (Adolf Leonard van Gendt, 1888), from published figures. The orchestra was not recorded there,
 and the Concertgebouw has no part in it. Size: https://www.concertgebouw.nl/en/hall-rental/halls

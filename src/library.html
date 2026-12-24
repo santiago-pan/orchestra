@@ -16,6 +16,8 @@ input{cursor:pointer;accent-color:var(--gold);margin:0}
 svg{display:block}
 header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:13px 28px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:3.3px;text-transform:uppercase;font-weight:550;margin-right:auto}
+#world{display:flex;align-items:center;gap:7px;padding:9px 13px;color:#d0c4ba;border:1px solid var(--line);border-radius:9px}
+#world[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
 #look,#halls{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0d0d0d70}
 #look button{padding:8px 18px;color:var(--muted)}
 #look button[aria-pressed=true],#halls button[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
@@ -26,6 +28,8 @@ nav{grid-area:2/1;display:flex;flex-direction:column;border-right:1px solid var(
 nav>*{flex:none}
 nav h2{font:550 11px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:22px 12px 8px}
 nav h2:first-of-type{margin-top:4px}
+.house{display:flex;align-items:center;gap:7px;text-align:left;margin:14px 6px 2px;padding:6px;font-size:12.5px;color:var(--gold)}
+h2+.house{margin-top:2px}
 .song{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:8px}
 .song b{font:normal 18px/1.25 Georgia,serif;letter-spacing:-.01em}
 .song span{color:var(--muted);font-size:12.5px;grid-column:1}
@@ -61,6 +65,43 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #volume{width:90px;height:3px}
 #message{color:#f0b7a4;margin:8px 0 0;min-height:0}
 #message:empty{display:none}
+/* The map, with a card for the chosen hall */
+:root[data-view=map] :is(.title,#stage,#chapters){display:none}
+#atlas{position:relative;flex:1 0 380px;min-height:0;margin:-22px -32px 14px;overflow:hidden}
+#atlas[hidden]{display:none}
+#map{position:absolute;inset:0;overflow:hidden}
+.pin{position:absolute;left:-17px;top:-21px;height:42px;display:grid;grid-template:auto auto/14px auto;column-gap:9px;align-content:center;text-align:left;padding:0 10px;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 3px #000}
+.pin i{grid-row:1/3;align-self:center;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid #24190e;box-shadow:0 0 0 1.5px var(--gold)}
+.pin b{font:normal 18px/1.15 Georgia,serif}
+.pin span{font-size:11.5px;line-height:1.2;color:#cbbeb1}
+.pin[aria-pressed=true]{background:#1a1613c9}
+.pin[aria-pressed=true] b,.pin.here b{color:var(--gold)}
+#elsewhere{position:absolute;left:32px;bottom:14px;display:flex;align-items:center;gap:9px;padding:8px 13px;color:#d0c4ba;background:#1a1613c9;border:1px solid var(--line);border-radius:9px;font-size:13px}
+#elsewhere[aria-pressed=true]{color:var(--gold)}
+#house{position:absolute;right:28px;top:24px;width:358px;max-height:calc(100% - 38px);overflow-y:auto;background:#1d1916f0;border:1px solid #ffffff24;border-radius:12px}
+#house img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:11px 11px 0 0;background:#2a221c}
+#house>div{padding:15px 18px 17px}
+#house h2{font:normal 26px/1.12 Georgia,serif;letter-spacing:-.02em;margin:5px 0 7px}
+#house p{margin:0 0 11px;color:#d0c4ba;font-size:13.5px}
+#house dl{display:grid;grid-template-columns:auto 1fr;gap:3px 13px;margin:0 0 13px;font-size:12.5px}
+#house dt{color:var(--muted)}
+#house dd{margin:0}
+#house ol{list-style:none;margin:13px -8px 0;padding:0}
+#house li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;padding:7px 8px}
+#house li b{font:normal 16px/1.25 Georgia,serif}
+#house li span{grid-column:1;font-size:12px;color:var(--muted)}
+#house li time{grid-row:1;grid-column:2;font:11.5px/20px ui-monospace,Menlo,monospace;color:var(--muted)}
+#house li button[aria-current=true] b{color:var(--gold)}
+#enter{width:100%;padding:11px;border-radius:8px;background:var(--gold);color:#24190e;font-weight:550}
+#enter:hover{background:#ffdaa7;color:#24190e}
+#house small{display:block;margin-top:10px;font-size:11.5px;color:var(--muted)}
+/* The header of a phone stays on one line. */
+@media(max-width:480px){
+  header{gap:7px}
+  header .brand{letter-spacing:.12em;gap:9px;font-size:12px}
+  #world svg{display:none}
+  #look button{padding-left:9px;padding-right:9px}
+}
 dialog{background:#211e1b;color:var(--paper);border:1px solid #ffffff2b;padding:24px;width:min(560px,92vw);border-radius:10px}
 dialog::backdrop{background:#0009}
 dialog div{display:flex;justify-content:space-between;align-items:center}
@@ -104,6 +145,11 @@ main:fullscreen{background:#0d0907}
   .title{flex-direction:column;gap:4px}
   .links{margin-left:-6px}
   #halls{margin:6px 0 4px 6px}
+  #world{padding:7px 11px}
+  #atlas{flex:none;margin:-18px -16px 14px;overflow:visible}
+  #map{position:relative;inset:auto;height:min(88vw,52vh)}
+  #house{position:static;width:auto;max-height:none;margin:12px 16px 0}
+  #elsewhere{position:static;margin:12px 16px 0}
   #stage{flex:none;height:min(82vw,60vh)}
   :root[data-view=live] #stage{height:min(105vw,62vh);margin:6px -16px 10px}
   #views{left:8px;right:8px;align-items:center}
@@ -119,11 +165,13 @@ main:fullscreen{background:#0d0907}
 </style></head>
 <body>
 <header><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" stroke="#fac786" stroke-width="2.4" stroke-linecap="round"><path d="M2 14v4m5-9v14m5-18v22m5-25v28m5-23v18m5-15v12m5-8v4"/></svg>Orchestra</div>
+<button id="world" aria-pressed="false" title="The concert halls on a map"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" fill-rule="evenodd" d="M12 1.5C7.6 1.5 4 5 4 9.4C4 15 12 22.5 12 22.5S20 15 20 9.4C20 5 16.4 1.5 12 1.5ZM12 12.6A3.3 3.3 0 1 1 12 6A3.3 3.3 0 0 1 12 12.6Z"/></svg>Map</button>
 <div id="look" role="group" aria-label="How to see the orchestra"><button data-look="live" title="In three dimensions, in the concert hall">Live</button><button data-look="stage" title="Dots, seen from above">Stage</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
 <div class="links"><div id="halls" role="group" aria-label="The hall it is played in" hidden></div><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
 <div id="stage"><canvas role="img" aria-label="The orchestra on stage seen from above. A dot lights up while its player plays."></canvas><canvas id="live" tabindex="0" role="img" aria-label="The orchestra playing in a concert hall, seen from the audience. Drag to look around and scroll to zoom." hidden></canvas><div id="wait" role="status" hidden>Opening the hall…</div><div id="views" role="group" aria-label="Where to watch from" hidden></div><span id="who" hidden></span></div>
+<section id="atlas" aria-label="Map of the concert halls" hidden><div id="map"><canvas role="img" aria-label="A map with a light at every concert hall"></canvas></div><button id="elsewhere" hidden></button><article id="house" aria-live="polite"></article></section>
 <div id="chapters"></div>
 <div class="transport">
 <button id="previous" aria-label="Previous song"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 4H6V20H3ZM20 4L7 12L20 20Z"/></svg></button>
@@ -137,17 +185,18 @@ main:fullscreen{background:#0d0907}
 <nav aria-label="Songs"><button id="credits">Credits</button></nav>
 <dialog aria-label="Credits"><div><span class="small">Credits</span><button id="close">Close ×</button></div><p id="credit"></p></dialog>
 <script id="songs" type="application/json">/*SONGS*/</script>
+<script id="places" type="application/json">/*PLACES*/</script>
 <script>/*STAGE*/</script>
 <script>function liveKit(THREE){'use strict';
 /*LIVE*/}</script>
 <script>
 'use strict';
-const $=s=>document.querySelector(s),songs=JSON.parse($('#songs').textContent);
+const $=s=>document.querySelector(s),songs=JSON.parse($('#songs').textContent),places=JSON.parse($('#places').textContent);
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const keep=(k,v)=>{try{localStorage.setItem('orchestra.'+k,v)}catch{}},kept=k=>{try{return localStorage.getItem('orchestra.'+k)}catch{return null}};
 // One player for each seat to listen from, in each hall of a song that has several. The first is the best seat of its first hall.
 const spot=(hall,seat)=>hall+' '+seat,sound={},loaded={},waiting={};
-for(let n=0;n<Math.max(1,...songs.map(s=>s.halls?.length||1));n++)for(const k of ['seat','front','podium','inside','balcony'])sound[spot(n,k)]=new Audio();
+for(let n=0;n<Math.max(1,...songs.map(s=>s.halls.length));n++)for(const k of ['seat','front','podium','inside','balcony'])sound[spot(n,k)]=new Audio();
 let volume=Number(kept('volume')??1);
 // Every song has an address: /brahms-3 online, and Orchestra.html#brahms-3 from the disk. Both are understood everywhere.
 const online=!!$('link[rel=canonical]'),address=id=>online?'/'+id:'#'+id;
@@ -261,10 +310,11 @@ function jump(t){active().currentTime=Math.max(0,Math.min(song.duration-.02,t))}
 
 function describe(){
   for(const [i,s] of songs.entries()){s.time.textContent=time(s.duration);s.button.setAttribute('aria-current',String(i===index))}
-  const halls=songs[index].halls||[];
+  const halls=songs[index].halls.map(id=>places[id]);
+  $('#composer').textContent=songs[index].composer+(halls[hall].city?'  ·  '+halls[hall].city:'');
   $('#halls').hidden=halls.length<2;
-  $('#halls').replaceChildren(...halls.map(([city,name],i)=>{
-    const b=document.createElement('button');b.textContent=city;b.title='Hear it in a hall modelled on the '+name;b.setAttribute('aria-pressed',String(i===hall));b.onclick=()=>travel(i);return b;
+  $('#halls').replaceChildren(...halls.map(({city,name},i)=>{
+    const b=document.createElement('button');b.textContent=city;b.title='Hear it in a hall modelled on the '+name+', '+city;b.setAttribute('aria-pressed',String(i===hall));b.onclick=()=>travel(i);return b;
   }));
   if(!song)return;
   see();
@@ -275,7 +325,43 @@ function describe(){
 }
 // The orchestra in its hall, or the plan of that stage with a dot for every player
 let look=kept('look')==='stage'?'stage':'live',live=null,opening3d=null;
-const isLive=()=>look==='live';
+const isLive=()=>look==='live'&&!atlas;
+// The map of the halls. While it is open the music plays on, as heard from your seat.
+let atlas=false,map=null,shown='';
+const card=(tag,text,...inside)=>{const e=document.createElement(tag);if(text)e.textContent=text;e.append(...inside);return e};
+function chart(on,place){
+  atlas=on;$('#atlas').hidden=!on;$('#world').setAttribute('aria-pressed',String(on));
+  if(on){
+    map||=makeMap($('#map'),Object.values(places),visit);
+    visit(place||songs[index].halls[hall]);
+    if(matchMedia('(max-width:860px)').matches)scrollTo({top:0,behavior:'smooth'});
+  }
+  see();
+}
+// The card of one hall: what it looks like, a few facts, and what is played there
+function visit(id){
+  shown=id;
+  const p=places[id],inside=card('div'),facts=card('dl'),list=card('ol'),programme=songs.map((s,i)=>i).filter(i=>songs[i].halls.includes(id));
+  for(const [name,value] of [['Built by',p.built],['Holds',p.holds],['Size',p.size],['Echo',p.echo]])if(value)facts.append(card('dt',name),card('dd',value));
+  for(const i of programme){
+    const s=songs[i],b=card('button','',card('b',s.title),card('time',time(s.duration)),card('span',s.composer));
+    b.setAttribute('aria-current',String(i===index&&s.halls[hall]===id));b.onclick=()=>enter(i,id);list.append(card('li','',b));
+  }
+  const go=card('button','Take a seat');go.id='enter';go.onclick=()=>enter(programme.includes(index)?index:programme[0],id);
+  const where=card('div',p.city||'Nowhere on the map');where.className='small';
+  inside.append(where,card('h2',p.name),card('p',p.story),facts,go,list);
+  if(p.at)inside.append(card('small','A model of the hall, made from published figures and photographs. The orchestra was not recorded there.'));
+  const picture=card('img');picture.alt='';picture.src=p.picture;
+  $('#house').replaceChildren(picture,inside);$('#house').scrollTop=0;
+  $('#elsewhere').setAttribute('aria-pressed',String(!p.at));
+}
+// Go in. If its music is already playing, it plays on from the same bar.
+function enter(i,id){
+  const to=songs[i].halls.indexOf(id);
+  chart(false);
+  if(i!==index||!song)return choose(i,true,to);
+  travel(to);if(!playing)start();
+}
 function kit(){
   return opening3d||=new Promise((done,fail)=>{
     const s=document.createElement('script');s.src='vendor/three/three.min.js';s.onload=()=>done();s.onerror=()=>{opening3d=null;s.remove();fail(new Error('Could not open vendor/three/three.min.js'))};document.head.append(s);
@@ -283,8 +369,8 @@ function kit(){
 }
 async function see(){
   const on=isLive(),dots=$('#stage canvas'),mine=here();
-  document.documentElement.dataset.view=on?'live':'stage';
-  for(const b of document.querySelectorAll('#look button'))b.setAttribute('aria-pressed',String((b.dataset.look==='live')===on));
+  document.documentElement.dataset.view=atlas?'map':on?'live':'stage';
+  for(const b of document.querySelectorAll('#look button'))b.setAttribute('aria-pressed',String(!atlas&&(b.dataset.look==='live')===on));
   dots.hidden=on;$('#live').hidden=$('#views').hidden=!on;$('#who').hidden=true;
   if(!on||!mine||live?.of===mine){$('#wait').hidden=true;return}
   $('#wait').hidden=false;
@@ -309,27 +395,27 @@ async function see(){
   }
 }
 function full(){document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen?.()}
-function watch(to){look=to;keep('look',to);hear(.4);see()}
+function watch(to){look=to;keep('look',to);hear(.4);atlas?chart(false):see()}
 // For the lock screen and the keys on a keyboard or headphones
 const keys=navigator.mediaSession;
 function tell(s){if(keys&&window.MediaMetadata)keys.metadata=new MediaMetadata({title:s.title,artist:s.composer,album:'Orchestra'})}
 if(keys)for(const [name,act] of [['play',()=>{if(song&&!playing)start()}],['pause',()=>stop()],['previoustrack',()=>choose(index-1,playing)],['nexttrack',()=>choose(index+1,playing)]])
   try{keys.setActionHandler(name,act)}catch{}
-async function choose(i,go){
+async function choose(i,go,city=0){
   const mine=++turn;
   stop();index=(i+songs.length)%songs.length;song=null;
   // Safari only keeps the screen on when asked during a tap, so ask before the song has loaded.
   if(go)awake(true);
-  // Every song begins in the best seat of its first hall. A change of seat still on its way belongs to the song before.
-  changing++;seat='seat';hall=0;live?.view(seat);
+  // Every song begins in the best seat, and in its first hall unless another was asked for. A change of seat still on its way belongs to the song before.
+  changing++;seat='seat';hall=city;live?.view(seat);
   const s=songs[index];
   keep('song',s.id);
   // The bare address stays as it is until a song is chosen.
   if(linked()!==index&&(mine>1||linked()>=0))try{history.replaceState(null,'',address(s.id)+(online?location.search:''))}catch{}
   $('#message').textContent='';$('#play').disabled=true;$('#chapters').replaceChildren();
-  tell(s);$('h1').textContent=s.title;$('#composer').textContent=s.composer;$('#about').textContent=s.about;
+  tell(s);$('h1').textContent=s.title;$('#about').textContent=s.about;
   document.title=s.title+' · Orchestra';
-  describe();
+  describe();if(atlas)visit(shown);
   // In a narrow window the list is below the stage. Go up to the stage once something is chosen there.
   if(matchMedia('(max-width:860px)').matches){if(go)scrollTo({top:0,behavior:'smooth'})}else s.button.scrollIntoView({block:'nearest'});
   try{
@@ -405,12 +491,17 @@ for(const [name,a] of Object.entries(sound)){
   a.addEventListener('pause',()=>{if(name===ear&&playing&&!held&&a.paused&&!a.ended&&a.currentTime>0&&a.song===song)stop()});
 }
 
+// The programme, hall by hall
 let group='';
+$('#credits').before(card('h2','Tonight’s programme'));
 for(const [i,s] of songs.entries()){
-  if(s.group!==group){const h=document.createElement('h2');h.textContent=group=s.group;$('#credits').before(h)}
+  if(s.halls[0]!==group){
+    const p=places[group=s.halls[0]],id=group,h=document.createElement('button');h.className='house';h.title='Show this hall on the map';h.append(document.querySelector('#world svg').cloneNode(true),p.city?p.name+', '+p.city:p.name);
+    h.onclick=()=>chart(true,id);$('#credits').before(h);
+  }
   const b=s.button=document.createElement('button');b.className='song';
-  const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=[s.composer,...(s.halls?[s.halls.map(h=>h[0]).join(', ')]:[])].join('  ·  ');s.time=document.createElement('time');
-  b.append(title,s.time,by);b.onclick=()=>choose(i,true);$('#credits').before(b);
+  const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=[s.composer,...s.halls.slice(1).map(h=>'also in '+places[h].city)].join('  ·  ');s.time=document.createElement('time');
+  b.append(title,s.time,by);b.onclick=()=>{if(atlas)chart(false);choose(i,true)};$('#credits').before(b);
 }
 const toggle=()=>{if(song&&!$('#play').disabled)playing?stop():start()};
 $('#play').onclick=toggle;$('#previous').onclick=()=>choose(index-1,playing);$('#next').onclick=()=>choose(index+1,playing);
@@ -430,7 +521,8 @@ document.onkeydown=e=>{
   if($('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
   if(e.target.type==='range')return;
-  if(e.code==='KeyL')watch(isLive()?'stage':'live');if(e.code==='KeyF'&&isLive())full();if(e.code==='KeyH'&&song)travel((hall+1)%song.halls.length);
+  if(e.code==='KeyM')chart(!atlas);if(e.code==='Escape'&&atlas)chart(false);
+  if(e.code==='KeyL')watch(look==='live'&&!atlas?'stage':'live');if(e.code==='KeyF'&&isLive())full();if(e.code==='KeyH'&&song)travel((hall+1)%song.halls.length);
   if(song&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();jump(active().currentTime+(e.code==='ArrowRight'?5:-5))}
   if(e.code==='ArrowDown'||e.code==='ArrowUp'){e.preventDefault();choose(index+(e.code==='ArrowDown'?1:-1),playing)}
 };
@@ -441,6 +533,8 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerleave=()=>{$('#who').hidden=true};
 for(const b of document.querySelectorAll('#look button'))b.onclick=()=>watch(b.dataset.look);
+$('#world').onclick=()=>chart(!atlas);
+for(const [id,p] of Object.entries(places))if(!p.at){const b=$('#elsewhere');b.hidden=false;b.textContent='Our own '+p.name.toLowerCase();b.onclick=()=>visit(id)}
 {
   // Drag to look around, scroll or pinch to zoom, and click a player to go there.
   const c=$('#live'),fingers=new Map();let moved=0,apart=0;
@@ -477,7 +571,12 @@ function paint(){
         if(b.dataset.seat){b.setAttribute('aria-pressed',String(mine));b.classList.toggle('away',mine&&live.mode!==seat)}
         if(b.dataset.view)b.setAttribute('aria-pressed',String(b.dataset.view===live.mode));
       }
-    }else if(!isLive())stage.draw(t);
+    }else if(!atlas&&look==='stage')stage.draw(t);
+  }
+  if(atlas&&map){
+    // Leave room for the card beside the map.
+    const side=matchMedia('(min-width:861px)').matches;
+    map.draw({left:side?30:20,right:side?410:70,top:30,bottom:30},shown,songs[index].halls[hall],playing&&desks.length?desks.reduce((a,d)=>a+d.value,0)/desks.length/60:0);
   }
   requestAnimationFrame(paint);
 }

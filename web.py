@@ -91,6 +91,9 @@ def build():
             put(OUT/path,sound)
             heard.add(OUT/path)
         entry['v'] = version.hexdigest()[:10]
+    for hall in json.loads(re.search(r'<script id="places"[^>]*>(.*?)</script>',page,re.S)[1]).values():
+        path = hall['picture'].split('?')[0]
+        put(OUT/path,(ROOT/path).read_bytes())
     page = page.replace(listed[0],listed[1]+json.dumps(songs,ensure_ascii=False).replace('<','\\u003c')+listed[3])
     page,mixers = re.subn(r'<a id="mixer".*?</a>','',page)
     if mixers!=1 or page.count('<!--WEB-->')!=1:

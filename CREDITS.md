@@ -104,3 +104,7 @@ For other MIDI files, the renderer samples the local Salamander library directly
 three.js 0.159.0 • Copyright 2010-2023 Three.js Authors, MIT licence
 https://threejs.org
 Draws the live view. Stored in vendor/three with its licence.
+
+Map of the world • Natural Earth, public domain
+https://www.naturalearthdata.com
+Changed: turned into a grid of dots, src/land.js, by src/land.py.
