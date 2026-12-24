@@ -5,7 +5,7 @@
 ## Add a song
 
 1. Render it in the hall: `.venv/bin/python render.py song.mid --player --hall --out previews/Song-Hall`. A score in [scores](../scores) works the same way. A piece at home in a real hall is named in `HOMES` in [repertoire.py](../scores/repertoire.py), and the page then shows that hall, its stage and its city.
-2. Add an entry to [library.json](../library.json) with an id, title, composer, a short line about it, a group, and the folder. `audio` names another recording in it, such as one with an audience.
+2. Add an entry to [library.json](../library.json) with an id, title, composer, a short line about it, a group, and the folder. `audio` names another recording in it, such as one with an audience. `also` lists folders with the same performance in other halls.
 3. Run `.venv/bin/python library.py`, or `.venv/bin/python library.py the-id` for that song alone.
 
 From an engraved score (MusicXML, .mxl) step 1 is shorter. Put the file in [scores/source](../scores/source) and add a piece to [scores/repertoire.py](../scores/repertoire.py): the file, the tempo at a few bars, the conductor's beat, chapters and credits. Then `.venv/bin/python -m scores.repertoire the-id` renders it. Repeats, first and second endings, fermatas, dynamics, bowing, trills and transposing instruments are read from the score. A piece can also say who leads and where, how long each fermata lasts, and correct a mistake in the transcription. [scores/engraved.py](../scores/engraved.py) explains every choice.

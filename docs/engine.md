@@ -95,6 +95,17 @@ The long notes of the oboe come from recordings played with vibrato. They were m
 
 The late reverberation is the recorded one described below, reshaped octave by octave until it lasts as long as the real one. It is modelled on the hall and not recorded in it: balconies, statues and seats do not send back echoes of their own. The double basses stand close to the wall, which makes them stronger, so they are asked to play a little softer here. The [3D hall](../src/live/vienna.js) follows [the stage plan of the house](https://musikverein.at/wp-content/uploads/2025/09/Buehnenplan_Stage-Plan_Grosser-Saal.pdf) and photographs, with the steps, the boxes and the caryatids where they are. The sculptures and paintings are free impressions of the originals. The Musikverein has no part in this.
 
+The second is the Main Hall of the Concertgebouw in Amsterdam:
+
+| | The real hall | The model |
+|---|---|---|
+| Length, width, height | [44](https://en.wikipedia.org/wiki/Concertgebouw,_Amsterdam) × [27.75](https://www.concertgebouw.nl/en/hall-rental/halls) × 17 m | the same |
+| Echo at 125, 250, 500, 1000, 2000 and 4000 Hz, with an audience | [2.20, 2.15, 2.05, 1.95, 1.80, 1.55 s](https://doi.org/10.1121/1.2221392) | within 5%, which the same test checks |
+
+Three things are estimates, because no published figure was found: the stage is 1.5 m high, judged from photographs, and its 10.8 m from the edge to the organ and the 4.9 m behind the front of the organ are measured on [the architect's floor plan](https://commons.wikimedia.org/wiki/File:A.L._van_Gendt_Concertgebouw_1.jpg). That stage is wide and shallow, so `SEATINGS` in [hall.py](../src/hall.py) brings the rows closer together and spreads the horns, trombones, basses and percussion around the strings. Basses and timpani play a little softer here, as in Vienna. The [3D hall](../src/live/amsterdam.js) follows photographs. The names of the composers on the walls are the ones [Wikipedia lists](https://en.wikipedia.org/wiki/Concertgebouw,_Amsterdam), but which name is where is partly a guess. The Concertgebouw has no part in this.
+
+**One performance in several halls.** Render the piece once for each, and name the other folders under `also` in [library.json](../library.json). The page then offers the cities, and fades from one recording to the other at the same moment of the music. The builder refuses a render with other notes or another length. The concert version of the Beethoven takes `--house` as well.
+
 To add a hall, describe it in halls.py, put its measures and its stage in [plans.js](../src/plans.js), draw it in [src/live](../src/live), and name it in [view.js](../src/live/view.js). The 3D hall and the stage seen from above both use plans.js, so they always agree. A test compares the walls you hear with the walls you see. The stage in Vienna has no room behind the brass, so a piece with timpani needs another seating plan first.
 
 **Any piece can use it.** Add `--hall` to a score, such as `.venv/bin/python -m scores.ground --hall --out previews/GroundHallNew`, or to a MIDI file:

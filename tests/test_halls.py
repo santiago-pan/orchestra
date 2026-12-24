@@ -52,6 +52,19 @@ class HallsTests(unittest.TestCase):
             for x,y,z in ears+players:
                 self.assertTrue(w['left']+1<x<w['right']-1 and w['far']+1<y<w['back'] and z<w['ceiling'],(name,x,y,z))
 
+    def test_nobody_shares_a_chair(self):
+        for name,house in HOUSES.items():
+            hall.enter(name)
+            chairs = [(s.x,s.y) for s in hall.seating() if s.y<=(house.depth or 99)]
+            for i,a in enumerate(chairs):
+                for b in chairs[:i]:
+                    self.assertGreater(np.hypot(a[0]-b[0],a[1]-b[1]),.6,(name,a,b))
+
+    def test_a_large_orchestra_fits_in_amsterdam(self):
+        hall.enter('amsterdam')
+        parts = {d:[Note(0,1,60,60)] for d in ('Violins','Violins II','Violas','Cellos','Double bass','Timpani','Harp','Tuba','Bass drum','Cymbals')}
+        self.assertEqual(hall.stage(parts,[])['house'],'amsterdam')
+
     def test_a_stage_that_is_too_shallow_says_so(self):
         hall.enter('vienna')
         with self.assertRaisesRegex(ValueError,'Vienna.*Timpani'):

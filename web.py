@@ -77,13 +77,15 @@ def build():
     for entry in songs:
         name = f"library/songs/{entry['id']}.js"
         data = json.loads((ROOT/name).read_text()[len('deliver('):-3])
-        del data['mixer']
-        if 'CC BY-SA 3.0' in data['credits'].split('\n')[0]:
-            data['credits'] = AUDIENCE+data['credits']
+        halls = [data,*data.get('also',[])]
+        for hall in halls:
+            del hall['mixer']
+            if 'CC BY-SA 3.0' in hall['credits'].split('\n')[0]:
+                hall['credits'] = AUDIENCE+hall['credits']
         text = f"deliver({json.dumps(data,separators=(',',':'),ensure_ascii=False)});\n".encode()
         version = hashlib.sha256(text)
         put(OUT/name,text)
-        for path in data['seats'].values():
+        for path in [p for hall in halls for p in hall['seats'].values()]:
             sound = index_first((ROOT/path).read_bytes())
             version.update(sound)
             put(OUT/path,sound)

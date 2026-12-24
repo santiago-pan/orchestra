@@ -30,6 +30,16 @@ CHAIRS = {'Flute':[(-.6,7.7),(-1.7,7.6)], 'Piccolo':[(-2.8,7.5)], 'Oboe':[(.6,7.
     'Horn':[(-3.4,10.1),(-4.6,9.8)], 'Trumpet':[(.6,10.4),(1.7,10.3)],
     'Trombone':[(3,10.1),(4.1,9.9),(5.2,9.6)], 'Timpani':[(-1.1,11.6)]}
 
+# Other ways to seat the full orchestra. On a wide and shallow stage the rows are closer together,
+# and the brass, basses and percussion spread to the sides, on steps that go around the strings.
+SEATINGS = {'fan':dict(rows=(2.35,3.45,4.55,5.65),basses=[(6.58,1.52),(7.7,1.78),(6.17,2.75),(7.2,3.2),(5.53,3.87),(6.47,4.53)],
+    chairs={'Flute':[(-.6,6.65),(-1.7,6.45),(-3.8,5.5),(-4.7,4.8)], 'Piccolo':[(-2.8,6.05),(-5.4,3.95),(-6,3)], 'Oboe':[(.6,6.65),(1.7,6.45),(2.8,6.05),(3.8,5.5)],
+        'Clarinet':[(-.6,7.75),(-1.7,7.55),(-2.75,7.2),(-3.7,6.75)], 'Bassoon':[(.6,7.75),(1.7,7.55),(2.75,7.2),(3.7,6.75)],
+        'Horn':[(-2.95,8.4),(-4,7.95),(-4.95,7.4),(-5.8,6.75)], 'Trumpet':[(.9,8.8),(2,8.65),(-3.8,8.9),(-4.9,8.4)],
+        'Trombone':[(3.1,8.35),(4.15,7.9),(5.1,7.3)], 'Tuba':[(6,6.6)], 'Timpani':[(-.9,8.5)],
+        'Snare drum':[(-6.8,5.9)], 'Cymbals':[(-7.5,4.9)], 'Suspended cymbal':[(-8.1,3.8)], 'Bass drum':[(-8.5,2.4)], 'Triangle':[(-7,3.6)],
+        'Glockenspiel':[(-6.4,4.6)], 'Harp':[(-6.8,1.9)]})}
+
 @dataclass(frozen=True)
 class Seat:
     desk: str
@@ -40,10 +50,11 @@ class Seat:
 
 @lru_cache
 def seating():
+    plan = SEATINGS.get(HOUSES[HOUSE].seating,{})
     out = []
     for desk,(rows,(low,high)) in ARC.items():
         places = []
-        for radius,count in zip(ROWS,rows):
+        for radius,count in zip(plan.get('rows',ROWS),rows):
             margin = (high-low)/count/2
             for angle in np.linspace(high-margin,low+margin,count):
                 a = np.radians(angle)
@@ -51,9 +62,13 @@ def seating():
         # Neighbours belong to the same group: front desks first, then back.
         for i,(x,y) in enumerate(places):
             out.append(Seat(desk,i*GROUPS[desk]//len(places),round(float(x),2),round(float(y),2)))
-    out += [Seat('Double bass',i,x,y) for i,(x,y) in enumerate(BASSES)]
-    out += [Seat(desk,i,x,y) for desk,chairs in CHAIRS.items() for i,(x,y) in enumerate(chairs)]
+    out += [Seat('Double bass',i,x,y) for i,(x,y) in enumerate(plan.get('basses',BASSES))]
+    out += [Seat(desk,i,x,y) for desk,usual in CHAIRS.items() for i,(x,y) in enumerate(chairs(desk)[:len(usual)])]
     return tuple(out)
+
+def chairs(desk):
+    """Every chair there is for a wind or brass player, or for percussion, a harp or a soloist."""
+    return SEATINGS.get(HOUSES[HOUSE].seating,{}).get('chairs',{}).get(desk) or CHAIRS.get(desk,[])+CHAIRS_MORE.get(desk,[])
 
 def position(desk, voice):
     """The middle of a group, or the chair of a single player."""
@@ -73,6 +88,7 @@ def enter(house=USUAL):
     LISTENER,WALLS,REACH = h.listener,h.walls,h.reach
     tail.cache_clear()
     response.cache_clear()
+    seating.cache_clear()
 
 OCTAVES = (125,250,500,1000,2000,4000)
 
@@ -348,9 +364,8 @@ def seats(parts, divided=False, ensemble=None):
         elif desk in GROUPS:
             out += [s for s in seating() if s.desk==desk]
         else:
-            chairs = CHAIRS.get(desk,[])+CHAIRS_MORE.get(desk,[])
             for player in sorted({n.player for n in notes}) if desk in WINDS else [0]:
-                out.append(Seat(desk,player,*chairs[player]))
+                out.append(Seat(desk,player,*chairs(desk)[player]))
     return out
 
 def who(desk, note, divided=False):

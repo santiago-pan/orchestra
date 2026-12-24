@@ -4,6 +4,7 @@ import re
 import subprocess
 import unittest
 import library
+from src.halls import HOUSES
 from src.places import PLACES
 from src.score import ROOT
 
@@ -35,6 +36,24 @@ class LibraryTests(unittest.TestCase):
             self.assertEqual(set(data['seats']),{'seat',*PLACES},e['id'])
             for path in data['seats'].values():
                 self.assertAlmostEqual(length(path),length(data['seats']['seat']),delta=.001)
+            # And in every other hall, so that you can travel there in the middle of a bar
+            self.assertEqual(len(data.get('also',[])),len(e.get('also',[])))
+            for other in data.get('also',[]):
+                self.assertTrue((ROOT/other['mixer']).exists())
+                self.assertNotEqual(other['stage']['house'],data['stage'].get('house'))
+                self.assertEqual(sorted(s[:2] for s in other['stage']['seats']),sorted(s[:2] for s in data['stage']['seats']))
+                self.assertEqual(other['stage']['beats'],data['stage']['beats'])
+                self.assertEqual(set(other['seats']),set(data['seats']))
+                self.assertFalse(set(other['seats'].values())&set(data['seats'].values()))
+                for path in other['seats'].values():
+                    self.assertAlmostEqual(length(path),length(data['seats']['seat']),delta=.001)
+        # The list of songs names the city of every real hall, and the credits say what the hall is.
+        for s in listed:
+            data = json.loads((ROOT/'library/songs'/(s['id']+'.js')).read_text()[len('deliver('):-3])
+            halls = [d for d in (data,*data.get('also',[])) if d['stage'].get('house')]
+            self.assertEqual(s.get('halls',[]),[[HOUSES[d['stage']['house']].city,HOUSES[d['stage']['house']].title] for d in halls])
+            for d in halls:
+                self.assertIn(HOUSES[d['stage']['house']].credit,d['credits'])
 
 if __name__=='__main__':
     unittest.main()

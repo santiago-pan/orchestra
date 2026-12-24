@@ -16,9 +16,12 @@ input{cursor:pointer;accent-color:var(--gold);margin:0}
 svg{display:block}
 header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:13px 28px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:3.3px;text-transform:uppercase;font-weight:550;margin-right:auto}
-#look{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0d0d0d70}
+#look,#halls{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0d0d0d70}
 #look button{padding:8px 18px;color:var(--muted)}
-#look button[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
+#look button[aria-pressed=true],#halls button[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
+#halls{background:#0d0a08b8}
+#halls[hidden]{display:none}
+#halls button{padding:6px 13px;color:#d0c4ba;text-shadow:none}
 nav{grid-area:2/1;display:flex;flex-direction:column;border-right:1px solid var(--line);overflow-y:auto;padding:20px 14px 16px}
 nav>*{flex:none}
 nav h2{font:550 11px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:22px 12px 8px}
@@ -39,7 +42,7 @@ main{grid-area:2/2;display:flex;flex-direction:column;min-width:0;min-height:0;o
 .small{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:550}
 h1{font:normal clamp(28px,3vw,46px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:6px 0 5px}
 #about{color:var(--muted);margin:0}
-.links{display:flex;gap:4px;white-space:nowrap;font-size:13px;color:var(--muted)}
+.links{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:var(--muted)}
 .links a{color:inherit;text-decoration:none;padding:6px;border-radius:5px}
 .links a:hover{color:#fff;background:#ffffff10}
 #stage{position:relative;flex:1 0 240px;min-height:0;margin:6px 0 10px}
@@ -84,11 +87,13 @@ main:fullscreen{background:#0d0907}
   :root[data-view=live] #stage{position:static;pointer-events:none}
   :root[data-view=live] #live{pointer-events:auto}
   :root[data-view=live] #views{pointer-events:auto;right:32px;top:62px;bottom:auto;z-index:1}
-  /* The published page has no mixer to leave room for. */
-  :root[data-view=live] main:not(:has(#mixer)) #views{top:24px}
+  /* The published page has no mixer to leave room for, and most songs have one hall. */
+  :root[data-view=live] main:not(:has(#mixer,#halls:not([hidden]))) #views{top:24px}
   :root[data-view=live] main:after{content:'';position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#0d090700,#0d0907d9 62%);pointer-events:none}
   :root[data-view=live] main:before{content:'';position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(#0d0907a8,#0d090700);pointer-events:none;z-index:1}
 }
+/* A long line stays clear of the choice of seats. */
+@media(min-width:1321px){:root[data-view=live] #about{max-width:calc(100vw - 840px)}}
 @media(min-width:861px) and (max-width:1320px){:root[data-view=live] main #views,:root[data-view=live] main:not(:has(#mixer)) #views{left:26px;right:auto;top:118px;align-items:flex-start}}
 @media(max-width:860px){
   html,body{height:auto}
@@ -98,6 +103,7 @@ main:fullscreen{background:#0d0907}
   main{padding:18px 16px 22px}
   .title{flex-direction:column;gap:4px}
   .links{margin-left:-6px}
+  #halls{margin:6px 0 4px 6px}
   #stage{flex:none;height:min(82vw,60vh)}
   :root[data-view=live] #stage{height:min(105vw,62vh);margin:6px -16px 10px}
   #views{left:8px;right:8px;align-items:center}
@@ -116,7 +122,7 @@ main:fullscreen{background:#0d0907}
 <div id="look" role="group" aria-label="How to see the orchestra"><button data-look="live" title="In three dimensions, in the concert hall">Live</button><button data-look="stage" title="Dots, seen from above">Stage</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
-<div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
+<div class="links"><div id="halls" role="group" aria-label="The hall it is played in" hidden></div><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
 <div id="stage"><canvas role="img" aria-label="The orchestra on stage seen from above. A dot lights up while its player plays."></canvas><canvas id="live" tabindex="0" role="img" aria-label="The orchestra playing in a concert hall, seen from the audience. Drag to look around and scroll to zoom." hidden></canvas><div id="wait" role="status" hidden>Opening the hall…</div><div id="views" role="group" aria-label="Where to watch from" hidden></div><span id="who" hidden></span></div>
 <div id="chapters"></div>
 <div class="transport">
@@ -139,8 +145,9 @@ main:fullscreen{background:#0d0907}
 const $=s=>document.querySelector(s),songs=JSON.parse($('#songs').textContent);
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const keep=(k,v)=>{try{localStorage.setItem('orchestra.'+k,v)}catch{}},kept=k=>{try{return localStorage.getItem('orchestra.'+k)}catch{return null}};
-// One player for each seat to listen from. The first is the best one.
-const sound=Object.fromEntries(['seat','front','podium','inside','balcony'].map(k=>[k,new Audio()])),loaded={},waiting={};
+// One player for each seat to listen from, in each hall of a song that has several. The first is the best seat of its first hall.
+const spot=(hall,seat)=>hall+' '+seat,sound={},loaded={},waiting={};
+for(let n=0;n<Math.max(1,...songs.map(s=>s.halls?.length||1));n++)for(const k of ['seat','front','podium','inside','balcony'])sound[spot(n,k)]=new Audio();
 let volume=Number(kept('volume')??1);
 // Every song has an address: /brahms-3 online, and Orchestra.html#brahms-3 from the disk. Both are understood everywhere.
 const online=!!$('link[rel=canonical]'),address=id=>online?'/'+id:'#'+id;
@@ -199,7 +206,7 @@ async function open(where){
   if(a.song===mine)return a.opening;
   a.song=mine;a.pause();
   return a.opening=(async()=>{
-    const url=await source(latest(mine.id,mine.seats[where]));
+    const [n,k]=where.split(' '),url=await source(latest(mine.id,mine.halls[n].seats[k]));
     if(a.song!==mine)return;
     if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);
     a.src=url;a.preload='auto';a.load();await ready(a);
@@ -210,9 +217,10 @@ function drop(a){
   if(!flows||!a.src)return;
   a.pause();a.song=null;a.removeAttribute('src');a.load();
 }
-// seat is where you sit in the live view, and ear is the recording that sounds now. The stage seen from above has the best seat.
-let seat='seat',ear='seat',changing=0,lead=.085;
-const wanted=()=>look==='live'&&song?.seats[seat]?seat:'seat',active=()=>sound[ear];
+// seat is where you sit in the live view, hall is which of the song's halls you are in, and ear is the recording that sounds now.
+// The stage seen from above has the best seat.
+let seat='seat',hall=0,ear=spot(0,'seat'),changing=0,lead=.085;
+const here=()=>song?.halls[hall],wanted=()=>spot(hall,look==='live'&&here()?.seats[seat]?seat:'seat'),active=()=>sound[ear];
 
 function fade(a,to,seconds,then){
   clearInterval(a.fading);
@@ -253,9 +261,14 @@ function jump(t){active().currentTime=Math.max(0,Math.min(song.duration-.02,t))}
 
 function describe(){
   for(const [i,s] of songs.entries()){s.time.textContent=time(s.duration);s.button.setAttribute('aria-current',String(i===index))}
+  const halls=songs[index].halls||[];
+  $('#halls').hidden=halls.length<2;
+  $('#halls').replaceChildren(...halls.map(([city,name],i)=>{
+    const b=document.createElement('button');b.textContent=city;b.title='Hear it in a hall modelled on the '+name;b.setAttribute('aria-pressed',String(i===hall));b.onclick=()=>travel(i);return b;
+  }));
   if(!song)return;
   see();
-  $('#duration').textContent=time(song.duration);$('#seek').max=song.duration;if($('#mixer'))$('#mixer').href=song.mixer;
+  $('#duration').textContent=time(song.duration);$('#seek').max=song.duration;if($('#mixer'))$('#mixer').href=here().mixer;
   $('#chapters').replaceChildren(...song.chapters.map(([at,name])=>{
     const b=document.createElement('button');b.textContent=b.title=name;b.at=at;b.onclick=()=>jump(at);return b;
   }));
@@ -269,7 +282,7 @@ function kit(){
   });
 }
 async function see(){
-  const on=isLive(),dots=$('#stage canvas'),mine=song;
+  const on=isLive(),dots=$('#stage canvas'),mine=here();
   document.documentElement.dataset.view=on?'live':'stage';
   for(const b of document.querySelectorAll('#look button'))b.setAttribute('aria-pressed',String((b.dataset.look==='live')===on));
   dots.hidden=on;$('#live').hidden=$('#views').hidden=!on;$('#who').hidden=true;
@@ -279,7 +292,7 @@ async function see(){
     if(!window.THREE)await kit();
     // Let the message appear before the hall is built.
     await new Promise(r=>setTimeout(r,30));
-    if(song!==mine||!isLive()||live?.of===mine)return;
+    if(here()!==mine||!isLive()||live?.of===mine)return;
     live||=liveKit(THREE).makeLive($('#live'));
     if(!$('#views').children.length){
       const row=label=>{const d=document.createElement('div');d.setAttribute('role','group');d.setAttribute('aria-label',label);$('#views').append(d);return d};
@@ -307,8 +320,8 @@ async function choose(i,go){
   stop();index=(i+songs.length)%songs.length;song=null;
   // Safari only keeps the screen on when asked during a tap, so ask before the song has loaded.
   if(go)awake(true);
-  // Every song begins in the best seat. A change of seat still on its way belongs to the song before.
-  changing++;seat='seat';live?.view(seat);
+  // Every song begins in the best seat of its first hall. A change of seat still on its way belongs to the song before.
+  changing++;seat='seat';hall=0;live?.view(seat);
   const s=songs[index];
   keep('song',s.id);
   // The bare address stays as it is until a song is chosen.
@@ -322,10 +335,10 @@ async function choose(i,go){
   try{
     const data=await fetchSong(s.id);
     if(mine!==turn)return;
-    song=data;
+    // The first hall is the song itself, and also has the others.
+    data.halls||=[data,...data.also||[]];song=data;
     desks=Object.entries(data.parts).map(([name,p])=>({...p,name,tone:color(name),on:true,value:0}));
-    stage=makeStage($('#stage canvas'),data.stage,desks);
-    $('#credit').textContent=data.credits;
+    settle();
     describe();
     ear=wanted();
     for(const a of Object.values(sound))if(a!==active())drop(a);
@@ -335,6 +348,13 @@ async function choose(i,go){
     if(go)await start();
     if(index<songs.length-1)fetchSong(songs[index+1].id).catch(()=>{});
   }catch(e){if(mine===turn)failed(e)}
+}
+// Put the orchestra on the stage of this hall.
+function settle(){stage=makeStage($('#stage canvas'),here().stage,desks);$('#credit').textContent=here().credits}
+// The same moment of the same performance, in another city
+function travel(to){
+  if(!song||to===hall||!song.halls[to])return;
+  hall=to;settle();describe();$('#halls').children[to].focus({preventScroll:true});hear(.6);
 }
 // Go to a seat of the hall. The view moves at once, and the sound follows as soon as it is ready.
 function sit(name){seat=name;live.view(name);hear(.6)}
@@ -389,7 +409,7 @@ let group='';
 for(const [i,s] of songs.entries()){
   if(s.group!==group){const h=document.createElement('h2');h.textContent=group=s.group;$('#credits').before(h)}
   const b=s.button=document.createElement('button');b.className='song';
-  const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=s.composer+(s.city?'  ·  '+s.city:'');s.time=document.createElement('time');
+  const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=[s.composer,...(s.halls?[s.halls.map(h=>h[0]).join(', ')]:[])].join('  ·  ');s.time=document.createElement('time');
   b.append(title,s.time,by);b.onclick=()=>choose(i,true);$('#credits').before(b);
 }
 const toggle=()=>{if(song&&!$('#play').disabled)playing?stop():start()};
@@ -410,7 +430,7 @@ document.onkeydown=e=>{
   if($('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
   if(e.target.type==='range')return;
-  if(e.code==='KeyL')watch(isLive()?'stage':'live');if(e.code==='KeyF'&&isLive())full();
+  if(e.code==='KeyL')watch(isLive()?'stage':'live');if(e.code==='KeyF'&&isLive())full();if(e.code==='KeyH'&&song)travel((hall+1)%song.halls.length);
   if(song&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();jump(active().currentTime+(e.code==='ArrowRight'?5:-5))}
   if(e.code==='ArrowDown'||e.code==='ArrowUp'){e.preventDefault();choose(index+(e.code==='ArrowDown'?1:-1),playing)}
 };
@@ -450,7 +470,7 @@ function paint(){
     const marks=[...$('#chapters').children];
     marks.forEach((b,i)=>b.classList.toggle('on',b.at<=t&&t<(marks[i+1]?.at??Infinity)));
     for(const d of desks)d.value=playing?d.levels[Math.floor(t*10)]||0:0;
-    if(isLive()&&live?.of===song){
+    if(isLive()&&live?.of===here()){
       live.draw(t,playing);
       for(const b of document.querySelectorAll('#views button')){
         const mine=b.dataset.seat===seat;

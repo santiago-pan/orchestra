@@ -18,6 +18,7 @@ from render import ffmpeg, master
 from scores import fifth
 from src import hall, places
 from src.audio import RATE
+from src.halls import HOUSES
 from src.score import ROOT, Note
 
 # The evening in seconds: the hall murmurs, the oboe gives the A, the conductor walks on, and the music starts.
@@ -117,13 +118,16 @@ def job(task):
     *task,store = task
     desk,voice = task[:2]
     chairs = [(s.x,s.y) for s in hall.seating() if (s.desk,s.voice)==(desk,voice)]
-    return hall.render_voice(*task,keep=lambda mono,side:store.keep(desk,voice,mono,side,chairs,0.))
+    # BALANCE was made in the usual hall. In another, make up for the new chair and do what is asked there.
+    db = 0. if hall.HOUSE==hall.USUAL else float(hall.trim(desk,hall.position(desk,voice))-hall.TRIM[desk])
+    return hall.render_voice(*task,keep=lambda mono,side:store.keep(desk,voice,mono,side,chairs,db))*np.float32(10**(db/20))
 
 def curves(shapes):
     """The section dynamics moved to their place in the evening, with a plain level for the tuning."""
     return {d:[(0,1.),(WALK,1.),(WALK+.1,p[0][1])]+[(t+MUSIC,v) for t,v in p] for d,p in shapes.items()}
 
-def make(out, compare=None, takes=('Further back','Closer')):
+def make(out, compare=None, takes=('Further back','Closer'), house=hall.USUAL):
+    hall.enter(house)
     score,shapes = fifth.score()
     shapes = curves(shapes)
     early = tuning()
@@ -149,11 +153,14 @@ def make(out, compare=None, takes=('Further back','Closer')):
         'Tempo, balance, seating, hall and performance by Claude. The orchestra tunes before the music; that is not part of the score.')
     crowd = (ROOT/'CREDITS.md').read_text()
     crowd = crowd[crowd.index('Audience •'):crowd.index('University of Iowa Electronic')]
+    if house!=hall.USUAL:
+        music,rest = text.split('\n\n',1)
+        text = '\n\n'.join([music,hall.HOUSES[house].credit,rest])
     (out/'Credits.txt').write_text(crowd+'\n'+text)
     (out/'Credits-Orchestra.txt').write_text(text)
     fifth.midi(score,fifth.score()[1]).save(out/'Orchestra.mid')
     stems = {}
-    with ProcessPoolExecutor(7) as pool:
+    with ProcessPoolExecutor(7,initializer=hall.quiet_threads,initargs=(house,)) as pool:
         for i,x in zip(order,pool.map(job,[tasks[i] for i in order])):
             stems[where[i]] = stems[where[i]]+x if where[i] in stems else x
     info = dict(title=fifth.TITLE,subtitle='Ludwig van Beethoven  /  In concert',sharps=True,duration=frames/RATE,parts={},
@@ -172,7 +179,8 @@ def make(out, compare=None, takes=('Further back','Closer')):
     sf.write(out/'stems/Audience.flac',crowd,RATE,subtype='PCM_24')
     info['parts']['Audience'] = dict(start=0,end=DURATION,crowd=True,notes=[[a,b,60,v,-1] for a,b,v in CROWD])
     info['stage'] = dict(seats=[[s.desk,s.voice,s.x,s.y] for s in hall.seating()],
-        beats=[[round(t+MUSIC,3),strong] for t,strong in fifth.beats()],enters=[WALK+.8,WALK+7])
+        beats=[[round(t+MUSIC,3),strong] for t,strong in fifth.beats()],enters=[WALK+.8,WALK+7],
+        **({} if house==hall.USUAL else dict(house=house)))
     # Loudness follows the music. The version without the audience starts just before it.
     span = slice(round((MUSIC-.5)*RATE),round((END+3.6)*RATE))
     fade = np.cos(np.linspace(0,np.pi/2,RATE))[:,None]**2
@@ -191,13 +199,15 @@ def make(out, compare=None, takes=('Further back','Closer')):
         info['takes'] = list(takes)
     (out/'performance.json').write_text(json.dumps(info))
     pack(out,compare)
+    hall.enter()
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out',type=Path,default=ROOT/'previews/Fifth-Concert')
+    parser.add_argument('--house',choices=HOUSES,default=hall.USUAL,help='The hall to play in')
     parser.add_argument('--compare',type=Path,help='An earlier concert to switch to in the player')
     parser.add_argument('--takes',nargs=2,metavar=('A','B'),default=['Further back','Closer'],help='What to call the earlier concert and this one')
     args = parser.parse_args()
     if args.out.exists():
         parser.error('Choose an unused --out folder to preserve previous renders.')
-    make(args.out,args.compare,args.takes)
+    make(args.out,args.compare,args.takes,args.house)

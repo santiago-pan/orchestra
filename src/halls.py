@@ -17,6 +17,8 @@ class House:
     decay: tuple = None
     # How far back a player can sit. None is no limit.
     depth: float = None
+    # Where the players sit, by the names of SEATINGS in hall.py. None is the usual seating.
+    seating: str = None
     # Seats that are somewhere else than in the usual hall: where the ears are. They face the same way.
     seats: dict = field(default_factory=dict)
     # What the conductor asks of a section here, in dB beside the usual hall
@@ -39,5 +41,16 @@ HOUSES = {
         seats={'balcony':(0,-25.9,7.0)},
         credit="""Hall: modelled on the Golden Hall of the Musikverein in Vienna (Theophil Hansen, 1870), from published figures. It is not a recording made there,
 and the Musikverein has no part in it. Size and stage: https://www.musikverein.at
+Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of America 120, 1399 (2006), table I. https://doi.org/10.1121/1.2221392"""),
+    # The Main Hall of the Concertgebouw: 44 m long, 27.75 m wide and 17 m high. The architect's floor plan, measured, has about 10.8 m
+    # from the edge of the stage to the organ, and the organ standing 4.9 m in front of the back wall. The stage is 1.5 m above the stalls.
+    # It holds a quarter more air than the Musikverein for the same echo, so reach is further by the square root of that.
+    'amsterdam':House('Concertgebouw, Amsterdam','Amsterdam',dict(left=-13.87,right=13.87,floor=0,ceiling=15.5,back=14.5,far=-29.5),19,
+        decay=(2.20,2.15,2.05,1.95,1.80,1.55),depth=9,seating='fan',
+        # As in Vienna, the lowest notes are stronger than in the usual hall: 4 dB for the basses and 2.7 dB for the timpani.
+        balance={'Double bass':-2.6,'Timpani':-1.6},
+        seats={'inside':(0,5.45,1.35),'balcony':(0,-26.9,4.6)},
+        credit="""Hall: modelled on the Main Hall of the Concertgebouw in Amsterdam (Adolf Leonard van Gendt, 1888), from published figures. The orchestra was not recorded there,
+and the Concertgebouw has no part in it. Size: https://www.concertgebouw.nl/en/hall-rental/halls
 Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of America 120, 1399 (2006), table I. https://doi.org/10.1121/1.2221392"""),
 }

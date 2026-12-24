@@ -46,22 +46,28 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | ![An oboist, with bassoons and brass behind](docs/images/near-oboe.jpg) | ![The first violins with their bows in the air](docs/images/near-violins.jpg) | ![The conductor in front of the audience](docs/images/near-conductor.jpg) |
 |:---:|:---:|:---:|
 
-## A night in Vienna
+## Vienna or Amsterdam
 
 Brahms plays at home. His Third Symphony was first heard in the Golden Hall of the **Musikverein in Vienna** in 1883, and here it is played in a model of that hall.
 
 [![The orchestra in a golden hall with caryatids along both sides, seen from the balcony](docs/images/vienna.jpg)](https://orchestra.pancarneiro.com/brahms-3)
 
-It has the real length, width and height, and its echo lasts as long as the one measured there with an audience, from the bass to the top. The caryatids, boxes, steps and organ stand where the plan of the house has them. It is modelled on the hall and not recorded in it, and the Musikverein has no part in it. [How it was made](docs/engine.md#the-concert-hall).
+Choose **Amsterdam** while it plays, and the same bar goes on in the Main Hall of the **Concertgebouw**: another room around you, another stage, another echo.
+
+[![The orchestra below a tall oak organ, between two red stairs and an audience on both sides, seen from the balcony](docs/images/amsterdam.jpg)](https://orchestra.pancarneiro.com/beethoven-5)
+
+The finale of Beethoven's Fifth plays there too. The audience you hear before and after it was recorded in the real Concertgebouw.
+
+Both halls have the real length, width and height, and an echo that lasts as long as the one measured there with an audience, from the bass to the top. They are modelled on the halls and not recorded in them, and neither house has a part in it. [How they were made](docs/engine.md#the-concert-hall).
 
 ## The programme
 
 | | Piece | On stage | Hall |
 | --- | --- | ---: | ---: |
 | **Beethoven** | Symphony No. 5, first movement, complete with its repeat | 63 | 6:37 |
-| **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert | 68 | 4:57 |
+| **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert in [Amsterdam](#vienna-or-amsterdam) | 68 | 4:57 |
 | **Beethoven** | Symphony No. 7, Allegretto, complete | 63 | 8:20 |
-| **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna](#a-night-in-vienna) | 60 | 6:05 |
+| **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna or Amsterdam](#vienna-or-amsterdam) | 60 | 6:05 |
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
 | **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
 | **Grieg** | *Morning Mood* from *Peer Gynt*, complete | 65 | 3:52 |
@@ -111,7 +117,7 @@ flowchart LR
 
 1. **Reading.** Engraved scores are read with their slurs, dots, dynamics, repeats, trills and fermatas. A short file for each piece adds what a conductor would: tempo, balance and who leads.
 2. **Playing.** The engine draws on about 1,800 recordings of single notes and strokes, plus 571 notes found inside recorded wind scales. Long string notes move between a quiet and a loud recording, so a section grows brighter as it grows louder. Repeated notes alternate between takes where there are several, so they don't sound like copies.
-3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high, or in Vienna's.
+3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high, or in the ones of Vienna and Amsterdam.
 4. **Showing.** The hall, instruments, faces, hair and concert dress are all shaped in code with [three.js](https://threejs.org), without a single downloaded model. The bows, fingers and breaths all come from the notes.
 
 The sound is rendered ahead of time in Python with NumPy and SciPy. The page itself is plain HTML and JavaScript with no build tools, and also opens straight from the disk.

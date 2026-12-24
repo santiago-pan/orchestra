@@ -10,10 +10,13 @@ const SEATS={
 };
 // The balcony of the Golden Hall is further back and higher.
 const GOLDEN_SEATS={...SEATS,balcony:{name:'Balcony',at:[0,-25.9,7],look:[0,4,2.2],fov:36,close:[0,-25.9,7],closeLook:[0,.6,1.6],closeFov:29}};
+// In Amsterdam the balcony is lower, and the winds begin a step closer to the strings.
+const GEBOUW_SEATS={...SEATS,inside:{...SEATS.inside,at:[0,5.45,1.35],close:[0,5.45,1.35]},balcony:{name:'Balcony',at:[0,-26.9,4.6],look:[0,4,2.0],fov:36,close:[0,-26.9,4.6],closeLook:[0,.6,1.4],closeFov:29}};
 // The halls that can be seen, by the names of src/halls.py. A song without one plays in the usual hall.
 const HALLS={
   hall:{make:makeHall,seats:SEATS,riser,walls:HALL},
   vienna:{make:makeGolden,seats:GOLDEN_SEATS,riser:goldenRiser,walls:{left:-GOLDEN.wide,right:GOLDEN.wide,ceiling:GOLDEN.ceiling,back:GOLDEN.face,far:GOLDEN.far}},
+  amsterdam:{make:makeGebouw,seats:GEBOUW_SEATS,riser:gebouwRiser,walls:{left:-GEBOUW.wide,right:GEBOUW.wide,ceiling:GEBOUW.ceiling,back:GEBOUW.back,far:GEBOUW.far}},
 },hallOf=info=>HALLS[info?.house||'hall'];
 // These move only the camera.
 const VIEWS={follow:'Follow the music',above:'From above'};
