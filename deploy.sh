@@ -22,6 +22,8 @@ aws s3 sync dist/library/halls "$dest/library/halls" --exclude '.*' --content-ty
 aws s3 cp dist/vendor/three/three.min.js "$dest/vendor/three/three.min.js" --content-type 'text/javascript; charset=utf-8' --cache-control "$week" --only-show-errors
 aws s3 cp dist/vendor/three/LICENSE "$dest/vendor/three/LICENSE" --content-type 'text/plain; charset=utf-8' --only-show-errors
 aws s3 cp dist/credits.txt "$dest/credits.txt" --content-type 'text/plain; charset=utf-8' --cache-control no-cache --only-show-errors
+aws s3 cp dist/sitemap.xml "$dest/sitemap.xml" --content-type 'application/xml; charset=utf-8' --cache-control no-cache --only-show-errors
+aws s3 cp dist/robots.txt "$dest/robots.txt" --content-type 'text/plain; charset=utf-8' --cache-control no-cache --only-show-errors
 aws s3 cp dist/icon.svg "$dest/icon.svg" --content-type image/svg+xml --cache-control "$week" --only-show-errors
 aws s3 cp dist/icon-180.png "$dest/icon-180.png" --content-type image/png --cache-control "$week" --only-show-errors
 aws s3 cp dist/share.jpg "$dest/share.jpg" --content-type image/jpeg --cache-control 'public,max-age=86400' --only-show-errors

@@ -4,6 +4,7 @@ import json
 import re
 import struct
 import unittest
+from xml.etree import ElementTree
 import web
 from src.score import ROOT
 
@@ -57,6 +58,11 @@ class WebTests(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="{web.SITE}{s["id"]}">',alone)
             self.assertIn(f'<meta property="og:title" content="{escape(s["title"])}, {escape(s["composer"])}">',alone)
             self.assertEqual(alone[alone.index('<style>'):],page[page.index('<style>'):])
+        # A search engine is told of the page and of every song.
+        tree = ElementTree.parse(ROOT/'dist/sitemap.xml')
+        listed = [loc.text for loc in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(listed,[web.SITE]+[web.SITE+s['id'] for s in songs])
+        self.assertIn(f'Sitemap: {web.SITE}sitemap.xml',(ROOT/'dist/robots.txt').read_text().splitlines())
         for name in re.findall(r'(?:href|content)="(?:https://orchestra\.pancarneiro\.com/)?([\w-]+\.(?:svg|png|jpg))"',page):
             self.assertTrue((ROOT/'dist'/name).exists(),name)
 

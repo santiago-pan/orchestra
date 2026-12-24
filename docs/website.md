@@ -42,7 +42,7 @@ The page is at **https://orchestra.pancarneiro.com**. After a change, build it w
 ./deploy.sh
 ```
 
-[web.py](../web.py) makes the online version in `dist`: the same page without the mixer pages, which are about 1 GB. Songs play while they load, so it moves the index of each recording to the front of the file; the sound stays exactly the same. It also adds the icon and the link preview. The credits of a recording with the Concertgebouw audience begin with its licence, which must stay with it (CC BY-SA 3.0, or 4.0 for *Summer*). [deploy.sh](../deploy.sh) uploads what changed, the page last, and clears the CloudFront cache.
+[web.py](../web.py) makes the online version in `dist`: the same page without the mixer pages, which are about 1 GB. Songs play while they load, so it moves the index of each recording to the front of the file; the sound stays exactly the same. It also adds the icon, the link preview, and for search engines a `robots.txt` and a `sitemap.xml` with the page and every song, so a new song is listed by itself. Google Search Console knows the site by a TXT record on `orchestra` in Route 53, which must stay. The credits of a recording with the Concertgebouw audience begin with its licence, which must stay with it (CC BY-SA 3.0, or 4.0 for *Summer*). [deploy.sh](../deploy.sh) uploads what changed, the page last, and clears the CloudFront cache.
 
 The site is set up like Voyage: a private S3 bucket in Frankfurt that only its CloudFront distribution can read, the wildcard certificate in us-east-1, and Route 53 aliases for IPv4 and IPv6. The ignored `.deploy.env` holds `BUCKET`, `REGION` and `DIST_ID`.
 

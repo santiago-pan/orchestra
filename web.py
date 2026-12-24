@@ -102,6 +102,10 @@ def build():
         name = f"{s['title']}, {s['composer']}"
         alone = page.replace('<!--WEB-->',head(s['id'],name,f"{s['about']}. Played by a virtual orchestra in a 3D concert hall. Choose your seat."))
         put(OUT/'pages'/(s['id']+'.html'),alone.replace('<title>Orchestra</title>',f'<title>{escape(name)}</title>').encode())
+    # What a search engine reads: every address of the site
+    pages = ''.join(f'  <url><loc>{SITE}{path}</loc></url>\n' for path in ['',*(s['id'] for s in songs)])
+    put(OUT/'sitemap.xml',f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{pages}</urlset>\n'.encode())
+    put(OUT/'robots.txt',f'User-agent: *\nDisallow:\n\nSitemap: {SITE}sitemap.xml\n'.encode())
     put(OUT/'credits.txt',(ROOT/'CREDITS.md').read_bytes())
     for source in [*(ROOT/'src/web').glob('*.*'),*(ROOT/'vendor/three').glob('*')]:
         if not source.name.startswith('.'):
