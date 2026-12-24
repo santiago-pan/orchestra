@@ -103,6 +103,14 @@ Breitkopf & Härtel in 1899, IMSLP #33461, public domain. That file lists the ch
 Its timing was measured from a recording by the United States Marine Band, 2000, public domain. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg
 
+Mozart • Symphony No. 40 in G minor, K. 550, first movement, typeset by Gaylon Babcock, 2025, IMSLP #955212, CC BY 4.0
+https://imslp.org/wiki/Symphony_No.40_in_G_minor,_K.550_(Mozart,_Wolfgang_Amadeus)
+https://creativecommons.org/licenses/by/4.0/
+Changed: converted to scores/source/Mozart_K550_1.txt, and corrected and completed from the full score printed by
+Breitkopf & Härtel in 1880, IMSLP #492601, public domain. That file lists the changes. It, and every recording made from it here, keep this credit.
+Its timing was measured from a recording by the Fulda Symphonic Orchestra under Simon Schindler, 2001. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Symphony_40_g-moll_-_1._Molto_allegro.ogg
+
 Johann Strauss II • An der schönen blauen Donau (The Blue Danube), Op. 314, written out here from the printed full score at IMSLP #13693, public domain
 https://imslp.org/wiki/The_Blue_Danube,_Op.314_(Strauss_Jr.,_Johann)
 Its timing was measured from two public domain recordings, by the Vienna Philharmonic under Josef Klein, 1925, and by the United States Marine Band.
