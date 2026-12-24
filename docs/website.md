@@ -38,5 +38,5 @@ The page is at **https://orchestra.pancarneiro.com**. After a change, build it w
 
 The site is set up like Voyage: a private S3 bucket in Frankfurt that only its CloudFront distribution can read, the wildcard certificate in us-east-1, and Route 53 aliases for IPv4 and IPv6. The ignored `.deploy.env` holds `BUCKET`, `REGION` and `DIST_ID`.
 
-Safari plays only what a tap has started, so the first tap frees all the players of the page at once. On iPhone and iPad a page cannot set the volume, so a change of seat there is a direct switch instead of a crossfade.
+A phone or tablet keeps its screen on while music plays, and may sleep again once it stops. Safari plays only what a tap has started, so the first tap frees all the players of the page at once. On iPhone and iPad a page cannot set the volume, so a change of seat there is a direct switch instead of a crossfade.
 

@@ -229,7 +229,20 @@ function fade(a,to,seconds,then){
     if(p===1){clearInterval(a.fading);then?.()}
   },15);
 }
+// A phone or tablet keeps its screen on while music plays. The browser lets go of it whenever the page is hidden.
+let lamp=null,lit=false,asking=false;
+async function awake(on){
+  lit=on;
+  if(!on){const old=lamp;lamp=null;old?.release().catch(()=>{});return}
+  if(asking||lamp&&!lamp.released||document.hidden||!navigator.wakeLock||!matchMedia('(pointer:coarse)').matches)return;
+  asking=true;
+  // It may say no, for example when the battery is low. The music plays on.
+  try{const now=await navigator.wakeLock.request('screen');if(lit)lamp=now;else now.release()}catch{}
+  asking=false;
+}
+document.addEventListener('visibilitychange',()=>{if(lit)awake(true)});
 function show(){
+  awake(playing);
   $('#play').setAttribute('aria-label',playing?'Pause':'Play');
   $('#play path').setAttribute('d',playing?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 3L22 12L6 21Z');
 }
@@ -301,6 +314,8 @@ if(keys)for(const [name,act] of [['play',()=>{if(song&&!playing)start()}],['paus
 async function choose(i,go){
   const mine=++turn;
   stop();index=(i+songs.length)%songs.length;song=null;
+  // Safari only keeps the screen on when asked during a tap, so ask before the song has loaded.
+  if(go)awake(true);
   // Every song begins in the best seat. A change of seat still on its way belongs to the song before.
   changing++;seat='seat';live?.view(seat);
   const s=songs[index];
