@@ -19,7 +19,7 @@
 
 [![The orchestra seen from the conductor's podium during the finale of Beethoven's Fifth, with the list of songs beside it](docs/images/hero.jpg)](https://orchestra.pancarneiro.com/)
 
-**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Brahms, Bach, Grieg, Tchaikovsky and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
+**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Brahms, Bach, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
 
 <p align="center">
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
@@ -59,6 +59,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Grieg** | *Morning Mood* from *Peer Gynt*, complete | 65 | 3:52 |
 | **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete | 72 | 2:33 |
 | **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete | 70 | 2:47 |
+| **Bizet** | *Carmen*, Prelude, complete | 72 | 3:37 |
 | **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it | 54 | 6:15 |
 | **attr. Purcell** | *Ground in C minor*, complete, for string quartet | 4 | 3:04 |
 

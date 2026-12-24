@@ -17,17 +17,17 @@ LEVELS = {'ppp':18,'pp':26,'p':38,'mp':50,'mf':62,'f':84,'ff':104,'fff':112}
 SOLOISTS = {'Solo violin'}
 SECTIONS = {'Violins','Violins II','Violas','Cellos','Double bass'}
 # Trims in dB for a full orchestra. First violins and trumpets lead, and the woodwinds sit inside it.
-BALANCE = {'Piccolo':4.5,'Flute':-2.5,'Oboe':1,'Clarinet':-3,'Bassoon':-3.5,'Horn':-2,'Trumpet':5,'Trombone':0,'Tuba':0,'Timpani':1.5,'Bass drum':0,'Cymbals':0,
+BALANCE = {'Piccolo':4.5,'Flute':-2.5,'Oboe':1,'Clarinet':-3,'Bassoon':-3.5,'Horn':-2,'Trumpet':5,'Trombone':0,'Tuba':0,'Timpani':1.5,'Triangle':0,'Bass drum':0,'Cymbals':0,
     'Violins':7.5,'Violins II':4,'Violas':-1,'Cellos':.5,'Double bass':1}
 # Seconds added by a fermata, and the breath after it
 HOLD, BREATH = 1.2, .22
 TRILL = .075
 
 SEATS = [(r'Piccolo','Piccolo'),(r'Flute','Flute'),(r'Oboe','Oboe'),(r'Clarinet','Clarinet'),
-    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Trombone','Trombone'),(r'Bass drum','Bass drum'),(r'Cymbals','Cymbals'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
+    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Trombone','Trombone'),(r'Triangle','Triangle'),(r'Bass drum','Bass drum'),(r'Cymbals','Cymbals'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
     (r'Violin solo','Solo violin'),(r'Violins? (1|I)','Violins'),(r'Violins? (2|II)','Violins II'),(r'Violas?','Violas'),(r'(Violonc|C)ello?s?','Cellos'),(r'Contrabass|Double ?bass','Double bass')]
 
-ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani','Bass drum','Cymbals',
+ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani','Triangle','Bass drum','Cymbals',
     'Harp','Harpsichord','Solo violin','Violins','Violins II','Violas','Cellos','Double bass']
 # Players at a desk with another name
 EXTRA = {'Contrabassoon':('Bassoon',2),'Alto Trombone':('Trombone',0),'Tenor Trombone':('Trombone',1),'Bass Trombone':('Trombone',2)}
@@ -134,7 +134,7 @@ def library():
 
 class Piece:
     def __init__(self, title, subtitle, source, tempo, beat, chapters, credits, route=None, seats={}, balance={}, holds=None,
-                 leads=(), arco={}, pluck=None, after={}, divided=False, dynamics={}, range=1, ensemble=None, stress=0, clock=None):
+                 leads=(), arco={}, pluck=None, after={}, divided=False, dynamics={}, range=1, ensemble=None, stress=0, clock=None, trill='above'):
         """source is the score, or one for each movement by number: a file in scores/source, or a Score.
 
         tempo is {bar or (bar, position): quarter notes a minute}, or a function returning (quarter, tempo) points for the whole route.
@@ -149,10 +149,12 @@ class Piece:
         ensemble is a smaller orchestra from hall.ENSEMBLES.
         stress leans on the beats, for music in even notes: a share of the loudness on the first note of a bar, and half of it on other beats.
         clock is for a performance timed from a recording: (quarter, second) points for the whole route, in place of tempo.
+        trill is where a trill begins: on the note 'above', or on the 'written' one as after about 1830.
+        The second kind also follows a crescendo in the winds from stroke to stroke.
         divided keeps the players of a string section on lines of their own, as in a concerto for nine strings.
         """
         self.title, self.subtitle, self.text, self.divided = title,subtitle,credits,divided
-        self.ensemble, self.stress = ensemble,stress
+        self.ensemble, self.stress, self.trill = ensemble,stress,trill
         self.sources = source if isinstance(source,dict) else {1:source}
         self.scores = {m:s if isinstance(s,Score) else read(ROOT/'scores/source'/s) for m,s in self.sources.items()}
         for (name,bar),value in dynamics.items():
@@ -298,12 +300,14 @@ class Piece:
                 pieces = [(Fraction(0),n.length)] if n.tremolo is None or fast else strokes(n)
                 hit = lambda at: at in accents or 'accent' in n.marks or 'strong-accent' in n.marks
                 if 'trill' in n.marks and desk!='Timpani':
-                    # Begin on the upper note and settle on the written one.
-                    count = max(2,2*round(whole/TRILL/2))
+                    # Settle on the written note, before any grace note that closes the trill.
+                    whole -= .072*sum(o.grace for o in beats.get(q+float(n.length),()))
+                    first = int(self.trill=='written')
+                    count = max(2,2*round((whole/TRILL-first)/2))+first
                     for i in range(count):
                         a,b = here(q)+whole*i/count,here(q)+whole*(i+1)/count
-                        v = 100*beside(q) if strings else level(q)
-                        notes.append(Note(a,b,n.pitch+(0 if i%2 else n.above),round(v),'slur' if i and (strings or bowed_alone) else '',player))
+                        v = 100*beside(q) if strings else min(118,level(q+first*float(n.length)*i/count))
+                        notes.append(Note(a,b,n.pitch+(n.above if (i+first)%2==0 else 0),round(v),'slur' if i and (strings or bowed_alone) else '',player))
                     continue
                 for i,(offset,length) in enumerate(pieces):
                     at = q+float(offset)
@@ -321,11 +325,13 @@ class Piece:
                         elif 'staccato' in n.marks:
                             size = max(.07,size*.55)
                         elif not n.slurred and not tune:
-                            size -= min(.06,.17*size)
+                            size -= min(.06,.17*size,max(0,size-.052))
                         if size<=.215 and not joined:
                             style = 'spiccato' if strings or bowed_alone else 'staccato'
                         elif slurred and (strings or bowed_alone):
                             style = 'slur'
+                    elif desk in KIT and fast:
+                        style = 'tremolo'
                     elif desk in KIT and 'staccato' in n.marks:
                         style = 'staccato'
                     if self.held and 'fermata' in n.marks and a+size<self.seconds(self.end)-.1:
@@ -406,7 +412,8 @@ class Piece:
         """When the conductor's beat falls, and whether it starts a bar."""
         out = []
         for (m,a,skip,b),begin in zip(self.route,self.starts):
-            full = Counter(self.bars[m]).most_common(1)[0][0]
+            # A piece that changes its time signature has a step in the route for each.
+            full = Counter(self.bars[m][a-1:b]).most_common(1)[0][0]
             step = Fraction(self.beat[m]).limit_denominator(16)
             q, phase = begin, Fraction(0)
             for bar in range(a,b+1):

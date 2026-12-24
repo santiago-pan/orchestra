@@ -3,11 +3,13 @@
     = Clarinet 1+2 | -3 | f      who plays, semitones from the printed note to the sound, letters sharpened by the key
     9 !p d#5/b4:6                bar 9, softly: D sharp for the first player and B for the second, for six eighths
     21-22 !f e5>:3 r:3           two equal bars: an accented note, then a rest
+    36-50 = 2-16                 the same as earlier bars
 
 A letter is a note of the key, and # b n ## override it for that note only. Without an octave it is the nearest one.
 :2 is a length in eighths, one if left out, and half of that inside [ ]. ( ) is a slur, ~ a tie, > an accent, . short,
-^ a grace note, & a roll and %2 a trill two semitones up. pizz plucks the bar, or as far as arco.
-sixteenths repeats every note of the bar in that rhythm. A line with "time 4/4" sets the time signature, which is 6/8 otherwise.
+^ a grace note, & a roll and %2 a trill two semitones up. c5*3 is an eighth in three equal strokes. pizz plucks the bar, or as far as arco.
+sixteenths repeats every note of the bar in that rhythm. A line with "time 4/4" sets the time signature, which is 6/8 otherwise, and "time 3/4 from 121" changes it on the way.
+"repeat 1-16" plays those bars twice.
 !p !f !ff are dynamics, !cresc and !dim are words, and !< !> !. open and close a hairpin.
 "upper" and "lower" after a name are the halves of one string section. Every bar must add up.
 """
@@ -22,9 +24,9 @@ SHIFT = {'':0,'n':0,'#':1,'##':2,'b':-1}
 PITCH = r'([a-g])(##|#|n|b(?=\d))?(\d)?'
 HEAD = r'[a-g](?:[#][#]?|n|b(?=\d))?\d?'
 TOKEN = re.compile(rf"""(?P<open>\()|(?P<close>\))|(?P<half>\[)|(?P<whole>\])|!(?P<sign>[<>.]|[a-zù]+)|(?P<bow>pizz|arco)|(?P<repeat>sixteenths)
-    |r(?::(?P<rest>\d+))?(?![^\s)])
+    |r(?::(?P<rest>\d*\.\d+|\d+))?(?![^\s)])
     |(?P<grace>\^)?(?P<heads>{HEAD}(?:/{HEAD})?)(?:%(?P<trill>\d))?(?P<accent>>)?(?P<roll>&)?
-     (?::(?P<length>\d*\.\d+|\d+/\d+|\d+))?(?P<short>\.)?(?P<tie>~)?(?![^\s)\]])""",re.VERBOSE)
+     (?::(?P<length>\d*\.\d+|\d+/\d+|\d+))?(?:\*(?P<strokes>[2-9]))?(?P<short>\.)?(?P<tie>~)?(?![^\s)\]])""",re.VERBOSE)
 DYNAMICS = {'pp','p','mp','mf','f','ff','fff','fp'}
 
 def pitch(text, sharps, near):
@@ -98,7 +100,8 @@ def bar(text, number, players, shift, sharps, size, state):
             for i,line in enumerate(notes):
                 # Two on a staff take a note each, or share one. A single string part plays every head.
                 for p in heads if players==1 else [heads[min(i,len(heads)-1)]]:
-                    n = Written(number,at/2,length/2,p,state['slur'],marks,Fraction(0) if m['roll'] else None if m['grace'] else repeat,bool(m['grace']),plucked,int(m['trill'] or 0))
+                    again = Fraction(0) if m['roll'] else None if m['grace'] else length/2/int(m['strokes']) if m['strokes'] else repeat
+                    n = Written(number,at/2,length/2,p,state['slur'],marks,again,bool(m['grace']),plucked,int(m['trill'] or 0))
                     line.append(n)
                     if m['tie']:
                         state['ties'].add(id(n))
@@ -109,13 +112,20 @@ def bar(text, number, players, shift, sharps, size, state):
 
 def read(path):
     """A Score from a file in shorthand."""
-    size = Fraction(6)
+    sizes,opens,closes = {1:Fraction(6)},set(),{}
     parts,ties,last = {},set(),0
+    size = lambda number: sizes[max(b for b in sizes if b<=number)]
     for row in path.read_text().splitlines():
         if not row.strip() or row.startswith('#'):
             continue
         if row.startswith('time '):
-            size = Fraction(row[5:])*8
+            time,_,start = row[5:].partition(' from ')
+            sizes[int(start or 1)] = Fraction(time)*8
+            continue
+        if row.startswith('repeat '):
+            a,b = (int(x) for x in row[7:].split('-'))
+            opens.add(a)
+            closes[b] = 2
             continue
         if row.startswith('='):
             name,shift,sharps = (x.strip() for x in row[1:].split('|'))
@@ -125,7 +135,7 @@ def read(path):
             where = [f'{m[1]} {m[2]}',f'{m[1]} {m[3]}'] if m else [base]
             half = half and half[1]
             state = dict(slur=False,pin=False,near=None,ties=ties)
-            before = 0
+            before,texts = 0,{}
             continue
         numbers,text = row.split(' ',1)
         a,b = (int(x) for x in (numbers.split('-') if '-' in numbers else (numbers,numbers)))
@@ -133,27 +143,35 @@ def read(path):
             raise ValueError(f'{where}: bar {a} is out of order')
         if a!=before+1 and state['slur']:
             raise ValueError(f'{where}: a slur stops at bar {before}')
+        copy = re.fullmatch(r'= (\d+)(?:-(\d+))?',text)
+        if copy and int(copy[2] or copy[1])-int(copy[1])!=b-a:
+            raise ValueError(f'{where}: bars {numbers} and {text[2:]} are not as many')
         for number in range(a,b+1):
-            played,signs = bar(text,number,len(where),int(shift),sharps.split(),size,state)
-            for name,line in zip(where,played):
+            if copy and int(copy[1])+number-a not in texts:
+                raise ValueError(f'{where}: bar {number} repeats a bar that is not written')
+            line = texts[number] = texts[int(copy[1])+number-a] if copy else text
+            played,signs = bar(line,number,len(where),int(shift),sharps.split(),size(number),state)
+            for name,notes in zip(where,played):
                 part,seen = parts.setdefault(name,(Part(name),{}))
                 if (half in seen.get(number,()) or None in seen.get(number,()) or half is None and number in seen):
                     raise ValueError(f'{name} has bar {number} twice')
                 if number not in seen:
                     part.signs += signs
                 seen.setdefault(number,[]).append(half)
-                part.notes += line
+                part.notes += notes
         before,last = b,max(last,b)
     out = []
+    bars = [size(b)/2 for b in range(1,last+1)]
+    starts = [sum(bars[:b]) for b in range(last)]
     for part,_ in parts.values():
-        part.notes = join(part,size/2,ties)
+        part.notes = join(part,starts,ties)
         part.signs.sort(key=lambda s:s[:2])
         out.append(part)
-    return Score(out,[size/2]*last)
+    return Score(out,bars,opens,closes)
 
-def join(part, size, ties):
+def join(part, starts, ties):
     """Tied notes as one. Every tie must lead to the same pitch."""
-    where = lambda n: size*(n.bar-1)+n.at
+    where = lambda n: starts[n.bar-1]+n.at
     notes = sorted(part.notes,key=lambda n:(where(n),not n.grace))
     out,open_ = [],{}
     for n in notes:

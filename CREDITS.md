@@ -82,6 +82,11 @@ Its timing was measured from two public domain recordings, the second by John Ba
 https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Swan_Lake_Op.20_-_Act_II_Pt.1.ogg
 https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.10._Sc%C3%A8ne.ogg
 
+Bizet • Carmen, No. 1, Prelude, written out here from the first printed full score, Choudens, Paris, about 1877, IMSLP #517383, public domain
+https://imslp.org/wiki/Carmen_(Bizet,_Georges)
+The timing of the fast part was measured from the Musopen recording, CC0 1.0. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg
+
 Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
 https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
 https://creativecommons.org/licenses/by/3.0/

@@ -11,7 +11,7 @@ import sys
 from src.score import ROOT
 
 SITE = 'https://orchestra.pancarneiro.com/'
-ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Brahms, Bach, Grieg, Tchaikovsky and Purcell. Choose your seat, or stand among the players.'
+ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Brahms, Bach, Grieg, Tchaikovsky, Bizet and Purcell. Choose your seat, or stand among the players.'
 OUT = ROOT/'dist'
 def head(path='', title='Orchestra', about=ABOUT):
     """What a browser tab, a search engine and a link preview say about the page, or about one song."""

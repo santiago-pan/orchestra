@@ -17,6 +17,8 @@
   "group": "Tonight's programme", "hall": {"folder": "Mountain-King-Hall"}, "room": {"folder": "Mountain-King"}},
  {"id": "swan-lake", "title": "Swan Lake: Scene", "composer": "Pyotr Ilyich Tchaikovsky", "about": "The swans on the moonlit lake, complete, from oboe and harp to full orchestra",
   "group": "Tonight's programme", "hall": {"folder": "Swan-Lake-Hall"}, "room": {"folder": "Swan-Lake"}},
+ {"id": "carmen", "title": "Carmen: Prelude", "composer": "Georges Bizet", "about": "The bullring, the Toreador song and the theme of fate, complete",
+  "group": "Tonight's programme", "hall": {"folder": "Carmen-Hall"}, "room": {"folder": "Carmen"}},
  {"id": "cold-song", "title": "The Cold Song", "composer": "Henry Purcell", "about": "With the winter scene around it in King Arthur",
   "group": "Tonight's programme", "hall": {"folder": "Winter-Hall"}, "room": {"folder": "Winter"}},
  {"id": "ground", "title": "Ground in C minor", "composer": "Attributed to Henry Purcell", "about": "Complete, for string quartet",

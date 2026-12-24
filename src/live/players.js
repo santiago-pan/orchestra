@@ -24,7 +24,7 @@ const STRINGS={
   'Double bass':{size:[1.12,1.55,.19,'#5a250d',.96,false],open:[28,33,38,43],bow:.54,thick:1.7,low:true,pin:.17,stands:true},
 };
 const SAME={'Solo violin':'Violins','Violins II':'Violins','Violin I':'Violins','Violin II':'Violins',Viola:'Violas',Cello:'Cellos'};
-const STICKS={Timpani:1,Glockenspiel:1},CRASH={'Bass drum':1,Cymbals:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||CRASH[n]||KEYS[n]||n==='Harp');
+const STICKS={Timpani:1,Glockenspiel:1},CRASH={'Bass drum':1,Cymbals:1,Triangle:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||CRASH[n]||KEYS[n]||n==='Harp');
 // Where players look. Violins and cellos turn a little towards the audience.
 const LOOK=n=>/^(Viol|Cell)/.test(n)?[0,-1.6]:n==='Double bass'?[0,-.6]:[0,-1.2];
 
@@ -64,6 +64,7 @@ class Player{
     if(STICKS[name]){this.sticks=new Sticks(this.line,name==='Timpani'?.62:9);this.beaters=[add(house.thing('mallet',mallet)),add('mallet')]}
     if(name==='Bass drum'){house.fix(add(house.thing('big drum',bigDrum,'lacquer')),at(.50,1.02,.32));this.beater=add(house.thing('beater',beater))}
     if(name==='Cymbals'){const k=house.thing('plate',plate,'metalwood');this.plates=[add(k),add(k)]}
+    if(name==='Triangle'){this.hung=add(house.thing('triangle',triangle,'metalwood'));this.beater=add(house.thing('striker',striker,'metalwood'))}
     if(name==='Harpsichord')house.fix(add(house.thing('harpsichord',harpsichord,'lacquer')),at(0,0,.47));
     if(name==='Harp')house.fix(add(house.thing('harp',harp,'metalwood')),at(-.13,0,.34,-.27));
   }
@@ -138,7 +139,7 @@ class Player{
     const w=WINDS[this.name].made,[pos,turn]=w.rest,line=this.line,lift=Math.sin(t*.9+this.phase)*.02+.035*force*(on?1:0);
     const play=M().multiplyMatrices(torso,pose(MOUTH,euler(-lift+.03,0,Math.sin(t*.6+this.phase)*.012)));
     const lap=M().multiplyMatrices(torso,pose([MOUTH[0]+pos[0],MOUTH[1]+pos[1],MOUTH[2]+pos[2]],euler(...turn)));
-    const I=between(lap,play,up),pull=this.name==='Trombone'?line.slide(t,(_,p)=>[0,.065,.13,.195,.26,.32,.37][((10-p%12)+12)%12%7],i,.11):0;
+    const I=between(lap,play,up),pull=this.name==='Trombone'?up*line.slide(t,(_,p)=>[0,.065,.13,.195,.26,.32,.37][((10-p%12)+12)%12%7],i,.11):0;
     for(const [k,part] of this.pieces)this.house.troupe.put(k,part==='slide'&&pull?M().multiplyMatrices(I,M().makeTranslation(0,-.02*pull,pull)):I);
     const tap=i>=0?Math.exp(-Math.max(0,t-line.start[i])/.05)*.006*(line.high[i]%3-1):0;
     this.arms.forEach((arm,n)=>{
@@ -160,7 +161,7 @@ class Player{
     });
     this.then=t;
   }
-  // One stroke at a time: a pair of cymbals, or the big drum with a beater
+  // One stroke at a time: a pair of cymbals, a triangle, or the big drum with a beater
   crashing(t,i,torso){
     const {line,base}=this,up=line.up(t),since=i<0?9:t-line.start[i],to=(line.start[i+1]??1e9)-t,away=Math.min(clamp(to/.24)**.8,smooth(since/.34)),put=(k,m)=>this.house.troupe.put(k,m);
     if(this.plates){
@@ -172,7 +173,18 @@ class Player{
       });
       return;
     }
-    const lift=mix(.75,away,up),[left,right]=this.arms;
+    const [left,right]=this.arms;
+    if(this.hung){
+      // The left hand holds it before the face. It swings a little after a stroke, and in a roll the beater runs to and fro.
+      const hold=point(base,mix(.13,.07,up),mix(1.24,1.47,up),mix(.30,.36,up)),swing=.10*Math.exp(-since*1.6)*Math.sin(since*9)*up;
+      const T1=frame(hold,way(base,.15,0,1),way(base,Math.sin(swing),Math.cos(swing),0));put(this.hung,T1);
+      const rolling=i>=0&&t<line.end[i]&&line.end[i]-line.start[i]>.7,back=rolling?.25+.25*Math.sin(since*40):away;
+      const touch=point(T1,-.01,TRIANGLE[2]-.012-.075*back,.004),B1=frame(touch,way(base,.86,mix(.1,.42,up),.30),V(0,1,0)).multiply(M().makeTranslation(0,0,-.165));put(this.beater,B1);
+      this.reach(right,torso,point(B1,0,.03,-.02),way(base,-1,-.6,-.25),way(B1,.15,-1,0));
+      this.reach(left,torso,point(T1,.01,.035,-.01),way(base,.7,-1,-.1),way(base,-.75,-.35,.35));
+      return;
+    }
+    const lift=mix(.75,away,up);
     const grip=point(base,mix(-.09,-.25,lift),mix(1.04,1.08,lift),.31),B=frame(grip,way(base,1,.62*lift,.10+.25*lift),V(0,1,0));
     put(this.beater,B);
     this.reach(right,torso,point(B,0,.034,0),way(base,-1,-.5,-.35),way(B,.15,-1,0));

@@ -1,0 +1,1298 @@
+# Georges Bizet (1838-1875), Carmen: No. 1, Prelude.
+# 120 bars of 2/4 and 28 of 3/4. Written out from the first printed full score, Choudens, Paris, about 1877, plate A.C. 3795,
+# at IMSLP, #517383. The composer and the edition are in the public domain.
+# Notes are as printed for each player. src/shorthand.py explains the shorthand and turns them into sounding pitch.
+# "36-50 = 2-16" is a passage the print repeats note for note. Where the print is wrong, a line above the bar says so.
+# In bars 85-86 the cellos, and in 101-110 the bassoons, have a tenor clef printed over notes that are in the bass clef.
+time 2/4
+time 3/4 from 121
+repeat 1-16
+
+= Piccolo | 12 | f c g
+1 !ff a5. [a5. a5. a5. e5. d5. e5.]
+2 a5. [a5. a5. a5. b5. c6. b5.]
+3 a5. [a5. a5. b5. a5. g5. a5.]
+4 (b5%2:3.5 a#5:.25 b5:.25)
+5 d6. [d6. d6. d6. a5. gn5. a5.]
+6 d6. [d6. d6. d6. e6. f6. e6.]
+7 d6. [d6. c6.] b5. [b5. a5.]
+8 (g5%1:3.5 f5:.25 g5:.25)
+9-12 = 1-4
+13-14 e6. [e6. e6. (e6 d6) cn6. d6.]
+15 e6. [e5. f5.] g5. [e5. c6.]
+16 (b5:2 a5) r
+18 !p r:2 [c5. c5.] c5.
+20 = 18
+22 = 18
+24 [g5. g5.] g5. c5 r
+25 !f [dn5. d5.] d5. [d5. d5.] d5.
+26 = 25
+27 c5. g4. c5. d5.
+28 c5. g4. c5. r
+29 [d5 d5] d5. [e5 e5] e5.
+30 [f5 f5] f5. [d5 d5] d5.
+31 !pp g5%1:4~
+32 !cresc g5%1:4~
+33 g5%1:4~
+34 g5%1:3.5 f5:.25 g5:.25
+35 !ff a6. [a5. a5. a5. e5. d5. e5.]
+36-50 = 2-16
+74 !p r (a4:1/3 bb4:1/3 a4:1/3) fn4. d5.
+75 cn5. r:3
+78 !ff r:.5 ([cn5 d5 e5 fn5 gn5 a5 bb5]
+79 cn6) r d6 r:.5 (cn6:.5
+80 a5) r a5 r
+81 ^bb5 a5 r:.5 (gn5:.5 a5) r:.5 (bb5:.5
+82 a5:2~) a5 r
+83 bb5 r gn5 r:.5 (cn6:.5
+84 a5:2~) a5 r
+85 fn5 r d5 r:.5 (gn5:.5
+86 cn5:2~) cn5 r
+101-114 = 1-14
+115 !fff [(e6 d6) cn6. d6. (e6 d6) cn6. d6.]
+116 = 115
+117 e6%1:4~
+118 e6%1:2 ^d#6 e6. e6.
+119 a6. r a4. r
+# The player changes to the flute for this one chord. It is written here for the piccolo, at the same pitch.
+147 !ff db5. r:5
+
+= Flute 1 | 0 | f c g
+1 !ff a5. [a5. a5. a5. e5. d5. e5.]
+2 a5. [a5. a5. a5. b5. c6. b5.]
+3 a5. [a5. a5. b5. a5. g5. a5.]
+4 (b5%2:3.5 a#5:.25 b5:.25)
+5 d6. [d6. d6. d6. a5. gn5. a5.]
+6 d6. [d6. d6. d6. e6. f6. e6.]
+7 d6. [d6. c6.] b5. [b5. a5.]
+8 (g5%1:3.5 f5:.25 g5:.25)
+9-12 = 1-4
+13-14 e6. [e6. e6. (e6 d6) cn6. d6.]
+15 e6. [e5. f5.] g5. [e5. c6.]
+16 (b5:2 a5) r
+17 !p (c6 f6) c6. b5.
+18 (a5 [g5 f5]) g5. c5.
+19 f5. g5. a5. c6.
+20 (e#6 [d#6 e#6]) c6. c5.
+21-23 = 17-19
+24 (e#6 [d#6 e#6]) c6 r
+25 !f [dn6. d6.] d6. [en6. e6.] e6.
+26 [f6. f6.] f6. [d6. d6.] d6.
+27 c6. g5. c6. d6.
+28 c6. g5. c6. r
+29 [d6 d6] d6. [e6 e6] e6.
+30 [f6 f6] f6. [d6 d6] d6.
+31 !pp g6%1:4~
+32 !cresc g6%1:4~
+33 g6%1:4~
+34 g6%1:3.5 f6:.25 g6:.25
+35 !ff a6. [a5. a5. a5. e5. d5. e5.]
+36-50 = 2-16
+74 !p r (a5:1/3 bb5:1/3 a5:1/3) fn5. d6.
+75 cn6. r:3
+77 !ff r [(cn5 d5 e5 fn5 gn5 a5]
+78 [bb5 a5 bb5 cn6 d6 e6 fn6 gn6]
+79 a6) r d6 r:.5 (cn6:.5
+80 a5) r a5 r
+81 ^bb5 a5 r:.5 (gn5:.5 a5) r:.5 (bb5:.5
+82 a5:2~) a5 r
+83 bb5 r gn5 r:.5 (cn6:.5
+84 a5:2~) a5 r
+85 fn6 r d6 r:.5 (gn6:.5
+86 cn6:2~) cn6 r
+87 !p (gn5:4
+88 gn5 d6 cn6 bb5
+89 ^bb5 a5 gn5 a5 bb5
+90 a5:2~) a5 r
+91 (e5:2 a5:2
+92 a5:2 g#5:1.5 [bn5])
+93 !cresc (e6%2:3.5 d#6:.25 e6:.25)
+94 (e#6%1:3.5 d##6:.25 e#6:.25)
+95 !f g#6:.5 r:.5 (f#6:1/3 g#6:1/3 f#6:1/3) e#6. f#6.
+96 !cresc b5. c#6. dn6>:2~
+97 d6:.5 r:.5 (c#6:1/3 d6:1/3 c#6:1/3) a5. f#6.
+98 e6:2~ e6 r
+99 !ff r (a5:1/3 b5:1/3 a5:1/3) e5. d6.
+100 c#6. r b5. r
+101-114 = 1-14
+115 !fff [(e6 d6) cn6. d6. (e6 d6) cn6. d6.]
+116 = 115
+117 e6%1:4~
+118 e6%1:2 ^d#6 e6. e6.
+119 a6. r a5. r
+147 !ff en6. r:5
+
+= Oboe 1+2 | 0 | f c g
+1 !ff a5. [a5. a5. a5. e5. d5. e5.]
+2 a5. [a5. a5. a5. b5. c6. b5.]
+3 a5. [a5. a5. b5. a5. g5. a5.]
+4 (b5%2:3.5 a#5:.25 b5:.25)
+5 d6. [d5. d5. d5. a4. gn4. a4.]
+6 d5. [d5. d5. d5. e5. f5. e5.]
+7 d5. [d5. c5.] b4. [b5. a5.]
+8 (g5%1:3.5 f5:.25 g5:.25)
+9-12 = 1-4
+13-14 cn6. [cn6. cn6. (cn6 gn5) e5. gn5.]
+15 e5. [e5. f5.] g5. [e5. c6.]
+16 (b5:2 a5) r
+17 !p (c5 f5) c5. b4.
+18 (a4 [g4 f4]) g4. c4.
+19 f4. g4. a4. c5.
+20 (e#5 [d#5 e#5]) c5. c4.
+21-23 = 17-19
+24 (e#5 [d#5 e#5]) c5 r
+25 !f [dn5. d5.] d5. [en5. e5.] e5.
+26 [f5. f5.] f5. [d5. d5.] d5.
+27 c6/c5. g5/g4. c6/c5. d6/d5.
+28 c6/c5. g5/g4. c6/c5. r
+29 [d5 d5] d5. [e5 e5] e5.
+30 [f5 f5] f5. [d5 d5] d5.
+35-50 = 1-16
+74 !p r (fn5:1/3 gn5:1/3 fn5:1/3) cn5. bb5.
+75 a5. r:3
+77 !ff r [(cn5/a4 d5/bb4 en5/cn5 fn5/d5 gn5/e5 a5/fn5]
+78 [bb5/gn5 cn5/a4 d5/bb4 en5/cn5 fn5/d5 gn5/e5 a5/fn5 bb5/gn5]
+79 cn6/a5) r d6 r:.5 (cn6:.5
+80 a5) r a5 r
+81 ^bb5 a5 r:.5 (gn5:.5 a5) r:.5 (bb5:.5
+82 a5:2~) a5 r
+83 bb5 r gn5 r:.5 (cn6:.5
+84 a5:2~) a5 r
+85 fn5 r d5 r:.5 (gn5:.5
+86 cn5:2~) cn5 r
+87 !p (gn4:4
+88 gn4 d5 cn5 bb4
+89 ^bb4 a4 gn4 a4 bb4
+90 a4:2~) a4 r
+91 (e4:2 a4:2
+92 a4:2 g#4:1.5 [bn4])
+93 !cresc (e5%2:3.5 d#5:.25 e5:.25)
+94 (e#5%1:3.5 d##5:.25 e#5:.25)
+95 !f g#5:.5 r:.5 (f#5:1/3 g#5:1/3 f#5:1/3) e#5. f#5.
+96 !cresc b4. c#5. dn5>:2~
+97 d5:.5 r:.5 (c#5:1/3 d5:1/3 c#5:1/3) a4. f#5.
+98 e5:2~ e5 r
+99 !ff r (a5:1/3 b5:1/3 a5:1/3) e5. d6.
+100 c#6. r b5/g#5. r
+101-114 = 1-14
+115 !fff [(cn6 gn5) e5. gn5. (cn6 gn5) e5. gn5.]
+116 = 115
+117 e5%1:4~
+118 e5%1:2 ^d#5 e5. dn6/b5.
+119 c#6/a5. r a4. r
+147 !ff bb5/en5. r:5
+
+= Clarinet 1+2 | -3 | 
+1 !ff c5. [c5. c5. c5. g4. f4. g4.]
+2 c5. [c5. c5. c5. d5. e5. d5.]
+3 c5. [c5. c5. d5. c5. b4. c5.]
+4 (d5%2:3.5 c#5:.25 d5:.25)
+5 f5. [f5. f5. f5. c5. bb4. c5.]
+6 f5. [f5. f5. f5. g5. a5. g5.]
+7 f5. [f5. e5.] d5. [d5. c5.]
+8 (b4%1:3.5 a4:.25 b4:.25)
+9-12 = 1-4
+13-14 g5/eb5. [g5/eb5. g5/eb5. (g5/eb5 f5/bb4) eb5/g4. f5/bb4.]
+15 g5/g4. [g4. a4.] b4. [g4. e5.]
+16 (d5:2 c5) r
+17 !p (e5/c5 a5/e5) e5/c5. d5/b4.
+18 (c5/a4 [b4/g#4 a4/f#4]) b4/g#4. e4.
+19 a4/f#4. b4/g#4. c5/a4. e5.
+20 (g#5/d5 [f#5/c5 g#5/d5]) e5/b4. e4.
+21-23 = 17-19
+24 (g#5/b4 [f#5/a4 g#5/b4]) e5/g#4 r
+25 !f [f5/f4. f5/f4.] f5/f4. [f5/g4. f5/g4.] f5/g4.
+26 [f5/a4. f5/a4.] f5/a4. [f5/f4. f5/f4.] f5/f4.
+27 e5. b4. e5. f5.
+28 e5. b4. e5. r
+29-30 = 25-26
+31 !pp b5%1:4~
+32 !cresc b5%1:4~
+33 b5%1:4~
+34 b5%1:3.5 a5:.25 b5:.25
+35 !ff c6. [c5. c5. c5. g4. f4. g4.]
+36-50 = 2-16
+74 !p r (c5/ab4:1/3 db5/bb4:1/3 c5/ab4:1/3) ab4/eb4. f5/db5.
+75 eb5/c5. r:3
+77 !ff r [(eb4/c4 f4/db4 g4/eb4 ab4/f4 bb4/g4 c5/ab4]
+78 [db5/bb4 eb5/c5 f5/db5 g5/eb5 ab5/f5 bb5/g5 c6/ab5 db6/bb5]
+79 eb6/c6) r f5 r:.5 (eb5:.5
+80 c5) r c5 r
+81 ^db5 c5 r:.5 (bb4:.5 c5) r:.5 (db5:.5
+82 c5:2~) c5 r
+83 db5 r bb4 r:.5 (eb5:.5
+84 c5:2~) c5 r
+85 ab4 r f4 r:.5 (bb4:.5
+86 eb4:2~) eb4 r
+87 !p (bb4:4
+88 bb4 f5 eb5 db5
+89 ^db5 c5 bb4 c5 db5
+90 c5:2~) c5 r
+91 (g4:2 c5:2
+92 c5:2 bn4:1.5 [dn5])
+93 !cresc (g5%2:3.5 f#5:.25 g5:.25)
+94 (g#5%1:3.5 f##5:.25 g#5:.25)
+95 !f b5:.5 r:.5 (a5:1/3 b5:1/3 a5:1/3) g#5. a5.
+96 !cresc d5. e5. fn5>:2~
+97 f5:.5 r:.5 (e5:1/3 f5:1/3 e5:1/3) c5. a5.
+98 g5:2~ g5 r
+99 !ff r (c5:1/3 d5:1/3 c5:1/3) g4. f5.
+100 e5. r g5/f5. r
+101 !ff g5/e5. [c5. c5. c5. g4. f4. g4.]
+102-114 = 2-14
+115 !fff [(g5/eb5 f5/bb4) eb5/g4. f5/bb4. (g5/eb5 f5/bb4) eb5/g4. f5/bb4.]
+116 = 115
+117 g5%1:4~
+118 g5%1:2 ^f#5 g5. bn5/fn5.
+119 c6/en5. r c5/c4. r
+147 !ff db5. r:5
+
+= Clarinet 1 | -3 | 
+# Andante moderato. The motif is for the first player alone.
+123 !ff f4:2~ f4 (en4 db4 en4
+124 c4:2~) c4 r r:2
+125 c4:2~ c4 (bn3 ab3 bn3
+126 g3:2~) g3 r r:2
+127 !> bb3:2~ bb3 (an3 gb3 an3
+128 !< f3:2 gn3:2 ab3:2
+129 !> c4:4 !. bb3:2
+130 bb3:2 ab3:2~) ab3 r
+131 !ff ab4:2~ ab4 (gn4 fb4 gn4
+132 eb4:2~) eb4 r r:2
+133 eb4:2~ eb4 (dn4 cb4 dn4
+134 bb3:2~) bb3 r r:2
+135 db4:2~ db4 (cn4 an3 cn4
+136 !< ab3:2 bb3:2 cb4:2
+137 !> eb4:4 db4:2
+138 !dim db4:2 cb4:2~) cb4 r
+139 !p dn4:2~ dn4 !< (bn3 a#3 bn3
+140 !> d4:2 !. c#4:2~) c#4 r
+141 !mp en4:2~ en4 !< (c#4 b#3 c#4
+142 !> en4:2 !. d#4:2~) d#4 r
+143 !cresc f#4:2~ f#4 (eb4 dn4 eb4)
+144 an4:2~ an4 (f#4 e#4 f#4)
+145 cn5:4 c5>:2~
+146 c5 c5>:2 c5>:2 c5
+
+= Bassoon 1+2 | 0 | f c g
+1-2 !ff a2 r e2 r
+3 a2 r g2 r
+4 f2 r e2 r
+5-6 dn2 r a2 r
+7 d2 r g#2 r
+8 c2 r en2 r
+9-12 = 1-4
+13-14 cn2 r gn2 r
+15 e2 [d4/g3. d4/g3.] d4/g3. [d4/g3. d4/g3.]
+16 (d4/g3:2 c4/a3) r
+17 !p (f3 c3) f3. g3.
+18 (a3 [b3 c4]) b3. c3.
+19 a3. g3. f3. a3.
+20 (g3 [f3 g3]) e#3. c3.
+21-22 = 17-18
+23 a3. g3. f3. c4.
+24 (b#3%1:1.5 a#3:.25 b#3:.25 c4) r
+25 !f [dn4/dn3. d4/d3.] d4/d3. [d4/en3. d4/e3.] d4/e3.
+26 [d4/f3. d4/f3.] d4/f3. [d4/d3. d4/d3.] d4/d3.
+27 c4/c3. g3/g2. c4/c3. d4/d3.
+28 c4/c3. g3/g2. c4/c3. r
+29-30 = 25-26
+31 !pp g4%1:4~
+32 !cresc g4%1:4~
+33 g4%1:4~
+34 g4%1:3.5 f4:.25 g4:.25
+35 !ff a4 r e2 r
+36-50 = 2-16
+74 !p r (a3/fn3:1/3 bb3/gn3:1/3 a3/fn3:1/3) fn3/cn3. d4/bb3.
+75 cn4/a3. r:3
+77 !ff r [(cn3/a2 d3/bb2 e3/cn3 fn3/d3 gn3/e3 a3/fn3]
+78 [bb3/gn3 cn4/a3 d4/bb3 e4/cn4 fn4/d4 gn4/e4 a4/fn4 bb4/gn4]
+79 cn5/a4) r d4 r:.5 (cn4:.5
+80 a3) r a3 r
+81 ^bb3 a3 r:.5 (gn3:.5 a3) r:.5 (bb3:.5
+82 a3:2~) a3 r
+83 bb3 r gn3 r:.5 (cn4:.5
+84 a3:2~) a3 r
+85 fn3 r d3 r:.5 (gn3:.5
+86 cn3:2~) cn3 r
+87 !p (gn3:4
+88 gn3 d4 cn4 bb3
+89 ^bb3 a3 gn3 a3 bb3
+90 a3:2~) a3 r
+91 (e3:2 a3:2
+92 a3:2 g#3:1.5 [bn3])
+93 !cresc (e4%2:3.5 d#4:.25 e4:.25)
+94 (e#4%1:3.5 d##4:.25 e#4:.25)
+95 !f g#4:.5 r:.5 (f#4:1/3 g#4:1/3 f#4:1/3) e#4. f#4.
+96 !cresc b3. c#4. dn4>:2~
+97 d4:.5 r:.5 (c#4:1/3 d4:1/3 c#4:1/3) a3. f#4.
+98 e4:2~ e4 r
+99 !ff r (a3:1/3 b3:1/3 a3:1/3) e3. d4.
+100 c#4. r e3/e2. r
+101-114 = 1-14
+115 !fff cn2 gn2 cn2 gn2
+116 = 115
+117 e2 r:3
+118 r:3 e4/e3.
+119 a3/a2. r a3/a2. r
+147 !ff bb4. r:5
+
+= Bassoon 1 | 0 | 
+# Andante moderato, the first player alone.
+123 !ff d4:2~ d4 (c#4 bb3 c#4
+124 a3:2~) a3 r r:2
+125 a3:2~ a3 (g#3 fn3 g#3
+126 e3:2~) e3 r r:2
+127 !> gn3:2~ g3 (f#3 eb3 f#3
+128 !< d3:2 en3:2 fn3:2
+129 !> a3:4 !. g3:2
+130 g3:2 f3:2~) f3 r
+131 !ff f4:2~ f4 (en4 db4 en4
+132 c4:2~) c4 r r:2
+133 c4:2~ c4 (bn3 ab3 bn3
+134 g3:2~) g3 r r:2
+135 bb3:2~ bb3 (an3 gb3 an3
+136 !< f3:2 gn3:2 ab3:2
+137 !> c4:4 bb3:2
+138 !dim bb3:2 ab3:2~) ab3 r
+139 !p cb4:2~ cb4 !< (ab3 g3 ab3
+140 !> cb4:2 !. bb3:2~) bb3 r
+141 !mp db4:2~ db4 !< (bb3 an3 bb3
+142 !> db4:2 !. cn4:2~) c4 r
+143 !cresc eb4:2~ eb4 (cn4 bn3 cn4)
+144 f#4:2~ f#4 (eb4 dn4 eb4)
+145 an4:4 a4>:2~
+146 a4 a4>:2 a4>:2 a4
+
+= Horn 1+2 | -3 | 
+1-3 !ff r c5/c4. r c5/c4.
+4 r c5/c4. r g4/g3.
+5-6 r c5/c4. r c5/c4.
+7 r c5/c4. r d5.
+8 r e4. r g4/g3.
+9-12 = 1-4
+13-14 r bb4. r bb4.
+15 g5/g4 [g4/g3 g4/g3] g4/g3 [g4/g3 g4/g3]
+16 (g4/g3:2 c4) r
+34 r:3 !ff g4/g3
+35 c5/c4. c5/c4. r c5/c4.
+36-50 = 2-16
+79-82 !ff c5. r c5. r
+83 bb4. r bb4. r
+84 c5. r:3
+93-94 !p !cresc e4/c4. r e4/c4. r
+95 c5/c4. r:3
+96 d5. r d5. r
+97 !f g4/g3. r:3
+98 r [g4/g3. g4/g3.] g4/g3. c5/g3.
+99 g4/g3. r:3
+100 r:2 !ff g4/g3. r
+101 !ff g4/c4 c5/c4 r c5/c4.
+102-114 = 2-14
+115 !fff r bb4 bb4 bb4
+116 bb4:4*4
+117 g5/g4 [g4/g3 g4/g3] g4/g3:2*3
+118 g4/g3:2*3 g4/g3 g4/g3
+119 c5/e4. r c5/c4. r
+
+= Horn 1 | -3 | 
+17 !p e4:4~
+18 e4:2~ e4 r
+19-20 = 17-18
+21-22 = 17-18
+23 (e4:4
+24 d#4:2 e4) r
+
+= Horn 1+2 | -7 | 
+# Now in F. The print says "en LA", but these notes only fit the F of the drums, the harp and the basses.
+132 !p r:2 c4/c3. r c4/c3. r
+134 r:2 c4/c3. r c4/c3. r
+147 !ff d5. r:5
+
+= Horn 3+4 | -8 | 
+1-2 !ff r c5. r bb4/g4.
+3 r c5. r c5.
+4 r bn4/g4. r e5/e4.
+5-6 r d5/bb4. r c5.
+7 r d5/bb4. r d5/bb4.
+8 r e5/e4. r e4.
+9-11 = 1-3
+12 r bn4/g4. r e5/g4.
+13-14 r eb4. r eb4.
+15 c5/c4 [c5/c4 c5/c4] c5/c4 [c5/c4 c5/c4]
+16 c5/c4:2~ c5/c4 r
+27 !f e5/e4:3 [e5/e4 e5/e4]
+28 e5/e4:2~ e5/e4 r
+31-33 !p r [e5/e4 e5/e4] e5/e4:2
+34 r [e5/e4 e5/e4] e5/e4 !ff c5/c4
+35 c5/c4. c5. r bb4/g4.
+36-37 = 2-3
+38 = 12
+39-45 = 5-11
+# The print has a flat before the B here, which no other bar has.
+46 = 12
+47-50 = 13-16
+93 !p !cresc c5. r c5. r
+94 c#5. r c#5. r
+95-96 d5/bb4. r d5/bb4. r
+97 !f c5/c4. r:3
+98 r [c5/c4. c5/c4.] c5/c4. c5/c4.
+99 c5/c4. r:3
+100 r:2 !ff c5/c4. r
+101 !ff c5. c5. r bb4/g4.
+102-103 = 2-3
+104 = 12
+105-114 = 5-14
+115 !fff r eb4 eb4 eb4
+116 eb4:4*4
+117 c5/c4 [c5/c4 c5/c4] c5/c4:2*3
+118 c5/c4:2*3 c5/c4 c5/c4
+119 c5. r:3
+
+= Horn 3+4 | -10 | 
+# In D.
+124 !f r:2 c4/c3. r c4/c3. r
+126 r:2 c4/c3. r c4/c3. r
+
+= Horn 3+4 | -9 | 
+# In E flat.
+147 !ff e4. r:5
+
+= Trumpet 1+2 | -3 | 
+# Cornets in the print.
+1-3 !ff r c5/g4. r c5/g4.
+4 r c5/f#4. r b4/g4.
+5-6 r c5/a4. r c5/bb4.
+7 r c5/a4. r d5/a4.
+8 r b4/g#4. r b4/gn4.
+9-12 = 1-4
+13-14 g5/eb5. [g5/eb5. g5/eb5. (g5/eb5 f5/bb4) eb5/g4. f5/bb4.]
+15 g5/g4. [g4. a4.] b4. [g4. e5.]
+16 (d5:2 c5) r
+18 !p r:2 [e5/e4. e5/e4.] e5/e4.
+20 = 18
+22 = 18
+24 [b4/b3. b4/b3.] b4/b3. e5/e4. r
+27 !f b4/b3:3 [b4/b3 b4/b3]
+28 b4/b3:2~ b4/b3 r
+31-33 !p r [b4/b3 b4/b3] b4/b3:2
+34 r [b4/b3 b4/b3] b4/b3 !ff b4/g4
+35 c5/g4. c5/g4. r c5/g4.
+36-50 = 2-16
+51-58 !pp c5/ab4. r c5/ab4. r
+59 db5/ab4. r db5/g4. r
+60 c5/ab4. r c5/ab4. r
+61 c5/ab4. r dn5/bb4. r
+62 eb5/bb4. r eb5/bb4. r
+63-64 bb4/f4. r bb4/f4. r
+65 c5/ab4. r c5/ab4. r
+66 c5/ab4. r c5/c4. r
+67 c5/g4. r c5/g4. r
+68 c5/an4. r bn4/g4. r
+69 !< c5/g4 r c5/g4 r
+70 c5/g4 r c5/g4 r
+71-72 !cresc bb4/ab4 r bb4/ab4 r
+73 !p eb4 r:3
+76 r:2 !p g4/eb4 r
+77 ab4/eb4 r:3
+78 !ff r:.5 ([eb4/c4 f4/db4 g4/eb4 ab4/f4 bb4/g4 c5/ab4 db5/bb4])
+79 !ff eb5/c5. r eb5/ab4. r
+80-82 eb5/ab4. r eb5/ab4. r
+83 f5/db5. r g5/db5. r
+84 ab5/c5. r c5/ab4. r
+85 eb5/c5. r dn5/bb4. r
+86 eb5/bb4. r eb5/bb4. r
+87 !p bb4. r db5. r
+88 bb4. r db5/bb4. r
+89-90 c5. r f5/c5. r
+91 eb5/c5. r c5. r
+92 g4. r dn5. r
+93 !cresc c5. r c5/g4. r
+94 c5/g#4. r c5/g#4. r
+95 c5/an4. r c#5/a4. r
+96 d5/a4. r f5/d5. r
+97 !f g4. r:3
+98 r [e5/c5. e5/c5.] c5/g4. a5/f5.
+99 g5/e5. r:3
+100 r:2 !ff d5/b4. r
+101 !ff c5 c5/g4 r c5/g4.
+102-114 = 2-14
+115 !fff [(g5/eb5 f5/bb4) eb5/g4. f5/bb4. (g5/eb5 f5/bb4) eb5/g4. f5/bb4.]
+116 = 115
+117 g5/g4 [g5/g4 g5/g4] g5/g4:2*3
+118 g5/g4:2*3 g5/g4 g5/g4
+119 c5/g4. r c5/c4. r
+147 !ff db5. r:5
+
+= Trumpet 1 | -3 | 
+# Andante moderato, the first player alone.
+123 !f f4:2~ f4 (en4 db4 en4
+124 c4:2~) c4 r r:2
+125 c4:2~ c4 (bn3 ab3 bn3
+126 g3:2~) g3 r r:2
+127 !> bb3:2~ bb3 (an3 f#3 an3)
+128 !p r:2 !< (gn3:2 ab3:2
+129 !> c4:4 !. bb3:2
+130 bb3:2 ab3:2~) ab3 r
+131 !ff ab4:2~ ab4 (gn4 fb4 gn4
+132 eb4:2~) eb4 r r:2
+133 eb4:2~ eb4 (dn4 cb4 dn4
+134 bb3:2~) bb3 r r:2
+135 db4:2~ db4 (cn4 an3 cn4
+136 !< ab3:2 bb3:2 cb4:2
+137 !> eb4:4 db4:2
+138 !dim db4:2 cb4:2~) cb4 r
+139 !p dn4:2~ dn4 !< (bn3 a#3 bn3
+140 !> d4:2 !. c#4:2~) c#4 r
+141 !mp en4:2~ en4 !< (c#4 b#3 c#4
+142 !> en4:2 !. d#4:2~) d#4 r
+143 !cresc f#4:2~ f#4 (eb4 dn4 eb4)
+144 an4:2~ an4 (f#4 e#4 f#4)
+145 cn5:4 c5>:2~
+146 c5 c5>:2 c5>:2 c5
+
+= Trombone 1+2 | 0 | f c g
+1-2 !ff r c4/a3. r d4/b3.
+3 r c4/a3. r c4/a3.
+4 r b3/a3. r b3/g3.
+5-6 r d4/a3. r e4/a3.
+7 r d4/a3. r d4/b3.
+8 r c4/g3. r d4/b3.
+9-12 = 1-4
+13-14 r gn4/gn3. r gn4/gn3.
+15 e4/e3 [d4/g3 d4/g3] d4/g3 [d4/g3 d4/g3]
+16 (d4/g3:2 c4/a3) r
+34 r:3 !ff d4/b3
+35 c4/a3. c4/a3. r d4/b3.
+36-50 = 2-16
+51-58 !pp cn4/a3. r cn4/a3. r
+59 d4/bb3. r cn4/bb3. r
+60 cn4/a3. r cn4/a3. r
+61 cn4/a3. r fn4/bn3. r
+62 e4/cn4. r e4/cn4. r
+63-64 bb3/gn3. r bb3/gn3. r
+65-66 d4/a3. r d4/a3. r
+67 cn4/a3. r cn4/a3. r
+68 d4/a3. r d4/g#3. r
+69 !< cn4/a3 r cn4/a3 r
+70 c#4/a3 r c#4/a3 r
+71 !cresc d4/gn3 r bb3/gn3 r
+72 d4/gn3 r d4/gn3 r
+73 !p cn3 r:3
+76 r:2 !p bb3/gn3 r
+77 a3/fn3 r:3
+79-82 !ff cn4/a3. r cn4/a3. r
+83 fn4/d4. r e4/cn4. r
+84 fn4/cn4. r cn4/a3. r
+85 fn4/cn4. r fn4/bn3. r
+86 e4/cn4. r e4/cn4. r
+87 !p gn4/d4. r gn4/d4. r
+88 gn4/d4. r d4/bb3. r
+89-90 d4/a3. r fn4/d4. r
+91 e4/cn4. r e4/cn4. r
+92 d4. r e4/d4. r
+93 !cresc e4/c#4. r c#4/a3. r
+94 c#4/a3. r c#4/a3. r
+95 d4/a3. r d4/a#3. r
+96 d4/b3. r f#4/d4. r
+97 !f e3. r:3
+98 r [e4/c4. e4/c4.] c4/a3. a4/f4.
+99 a4/e4. r:3
+100 r:2 !ff d4/b3. r
+101 !ff c4/a3 c4/a3 r d4/b3.
+102-114 = 2-14
+115 !fff r gn4/gn3 gn4/gn3 gn4/gn3
+116 gn4/gn3:4*4
+117 e4 r:3
+118 r:3 g#4/d4.
+119 a4/c4. r a3. r
+
+= Trombone 1+2 | 0 | 
+128 !p !< bn2:6
+129 !f !> c3:6
+130 !p f2:2~ f2 r r:2
+136 !p !< d3:6
+137 !f !> eb3:6
+138 !p ab2:2~ ab2 r r:2
+147 !ff db4/en3. r:5
+
+= Trombone 3 | 0 | f c g
+1-2 !ff a3 r e3 r
+3 a3 r g3 r
+4 f3 r e3 r
+5 dn3 r a3 r
+6 d3 r a2 r
+7 d3 r g#3 r
+8 c3 r en3 r
+9-12 = 1-4
+13-14 cn3 r gn2 r
+15 e3 [e3 e3] e3 [e3 e3]
+16 (e3:2 a3) r
+34 r:3 !ff e3
+35 a3 r e3 r
+36-50 = 2-16
+51-58 !pp fn3. r cn3. r
+59 gn3. r cn3. r
+60 fn3. r e3. r
+61 d3. r gn2. r
+62 cn3. r cn4. r
+63 bb2. r d3. r
+64 bb2. r gn2. r
+65 fn2. r a2. r
+66 d3. r fn3. r
+67 e3. r cn3. r
+68 bn2. r e3. r
+69 !< a2 r e3 r
+70 c#3 r a2 r
+71 !cresc bb2 r d3 r
+72 bb2 r gn2 r
+73 !p cn3 r:3
+76 r:2 !p cn3 r
+77 fn2 r:3
+79-82 !ff fn3. r cn3. r
+83 gn3. r cn3. r
+84 fn3. r e3. r
+85 d3. r gn2. r
+86 cn3. r cn4. r
+87 !p bb3. r d4. r
+88 bb3. r gn3. r
+89 fn3. r a3. r
+# The print has a sharp here, against the F natural of the basses.
+90 fn3. r d3. r
+91 e3. r cn4. r
+92 bn3. r e3. r
+93 !cresc a3. r e3. r
+94 c#3. r a2. r
+95 d3. r f#3. r
+96 d3. r b2. r
+97 !f e2. r:3
+98 r [e3. e3.] e3. e3.
+99 e3. r:3
+100 r:2 !ff e3. r
+101-114 = 1-14
+115 !fff cn3 gn2 cn3 gn2
+116 = 115
+117 e3 r:3
+118 r:3 e3.
+119 a3. r a2. r
+
+= Trombone 3 | 0 | 
+128 !p !< bn2:6
+129 !f !> c3:6
+130 !p f2:2~ f2 r r:2
+136 !p !< d3:6
+137 !f !> eb3:6
+138 !p ab2:2~ ab2 r r:2
+139 !p ab2. r:5
+140 r:2 g2. r g2. r
+141 !mp bb2. r:5
+142 r:2 an2. r a2. r
+143 !cresc cn3. r:5
+144 eb3. r:5
+145 f#3. r:5
+147 !ff g2. r:5
+
+= Timpani | 0 | 
+1-4 !ff a2 r e3 r
+5-7 a2 r a2 r
+8 e3 r e3 r
+9-12 = 1-4
+13-14 e3 r e3 r
+15 e3 r:3
+16 r [e3 e3] a2 r
+34 r:3 !ff e3
+35-50 = 1-16
+100 r:2 !ff e3 r
+101-114 = 1-14
+115 !fff e3:4*4
+116 = 115
+117 e3 [e3 e3] e3:2*3
+118 e3:2*3 e3 e3
+119 a2 r a2 r
+# Now in F and D.
+124 !f r:2 d3 r d3 r
+126 r:2 d3 r d3 r
+132 !p r:2 f2 r f2 r
+134 r:2 f2 r f2 r
+147 !ff bb2 r:5
+
+= Triangle | 0 | 
+1-14 !ff r a5 r a5
+15 a5 r:3
+16 r [a5 a5] a5 r
+18 !p a5:2 a5:2
+20 = 18
+22 = 18
+24 = 18
+27 !f a5&:4~
+28 a5&:2~ a5 r
+31 !pp a5&:4~
+32 !cresc a5&:4~
+33 a5&:4~
+34 a5&:4
+35 !ff a5 a5 r a5
+36-50 = 2-16
+101-114 = 1-14
+115 !fff r a5 a5 a5
+116 a5:4*4
+117 a5&:4~
+118 a5&:2 a5 a5
+119 a5 r a5 r
+
+= Bass drum | 0 | 
+1 !ff c2:2 r:2
+4 r:2 c2:2
+5 c2:2 r:2
+8 r:2 c2:2
+9 c2:2 r:2
+12 r:2 c2:2
+13-14 c2:2 r:2
+15 c2 r:3
+35 = 1
+38-39 = 4-5
+42-43 = 8-9
+46-49 = 12-15
+101 = 1
+104-105 = 4-5
+108-109 = 8-9
+112-114 = 12-14
+115-116 !fff c2:2 c2:2
+117 c2:2 r:2
+119 c2 r c2 r
+147 !ff c2 r:5
+
+= Cymbals | 0 | 
+1 !ff c#3:2 r:2
+4 r:2 c#3:2
+5 c#3:2 r:2
+8 r:2 c#3:2
+9 c#3:2 r:2
+12 r:2 c#3:2
+13-14 c#3:2 r:2
+15 c#3. r:3
+17 !p c#3:4
+19 c#3:4
+21 c#3:4
+23 c#3:4
+35 = 1
+38-39 = 4-5
+42-43 = 8-9
+46-49 = 12-15
+101 = 1
+104-105 = 4-5
+108-109 = 8-9
+112-114 = 12-14
+115-116 !fff c#3:2 c#3:2
+117 c#3:2 r:2
+119 c#3. r c#3. r
+147 !ff c#3. r:5
+
+= Harp | 0 | 
+124 !f r:2 d3/d2 r d3/d2 r
+132 !f r:2 f3/f2 r f3/f2 r
+
+= Violin 1 | 0 | f c g
+1 !ff a5. [a5. a5. a5. e5. d5. e5.]
+2 a5. [a5. a5. a5. b5. c6. b5.]
+3 a5. [a5. a5. b5. a5. g5. a5.]
+4 (b5%2:3.5 a#5:.25 b5:.25)
+5 d6. [d6. d6. d6. a5. gn5. a5.]
+6 d6. [d6. d6. d6. e6. f6. e6.]
+7 d6. [d6. c6.] b5. [b5. a5.]
+8 (g5%1:3.5 f5:.25 g5:.25)
+9-12 = 1-4
+13-14 e6. [e6. e6. (e6 d6) cn6. d6.]
+15 e6 r:3
+16 r [e4 e4] a3 r
+17 !p (c5 f5) c5. b4.
+18 (a4 [g4 f4]) g4. c4.
+19 f4. g4. a4. c5.
+20 (e#5 [d#5 e#5]) c5. c4.
+21-23 = 17-19
+24 (e#5 [d#5 e#5]) c5 r
+25 !f [dn5. d5.] d5. [en5/d5. e5/d5.] e5/d5.
+26 [f5/d5. f5/d5.] f5/d5. [d5. d5.] d5.
+27 c6*3 g5*3 c6*3 d6*3
+28 c6*3 g5*3 c6 r
+29-30 = 25-26
+31 !pp g6&:4~
+32 !cresc g6&:4~
+33 g6&:4~
+34 g6&:4
+35 !ff a6. [a5. a5. a5. e5. d5. e5.]
+36-50 = 2-16
+55 !p (cn5:2 d5:1.5 [cn5]
+56 a4:2 a4:2)
+57 ^bb4 (a4:1.5 [gn4] a4:1.5 [bb4]
+58 a4:2~) a4 r
+59 (bb4:2 gn4:1.5 [cn5]
+60 a4:4
+61 fn4:2 d4:1.5 [gn4]
+62 cn4:2~) cn4 r
+63 (gn4:4
+64 gn4 d5 cn5 bb4
+65 ^bb4 a4 gn4 a4 bb4
+66 a4:2~) a4 r
+67 !< (e4:2 a4:2
+68 a4:2 g#4:1.5 [bn4])
+69 !cresc e5:4~
+70 e5:4~
+71 !f e5 (d5:1/3 e5:1/3 d5:1/3 c#5 d5
+72 gn4 a4 bb4:2~)
+73 bb4 !dim (a4:1/3 bb4:1/3 a4:1/3 fn4 d5
+74 cn5:2~) cn5 r
+75 !p r (fn4:1/3 gn4:1/3 fn4:1/3 cn4 bb4
+76 a4:2 ^gn4 ^a4 gn4:2)
+77 fn4 !ff [cn4 d4 e4 fn4 gn4 a4]
+78 [bb4 cn5 d5 e5 fn5 gn5 a5 bb5]
+79 cn6 r d6 r:.5 (cn6:.5
+80 a5) r a5 r
+81 ^bb5 a5 r:.5 (gn5:.5 a5) r:.5 (bb5:.5
+82 a5:2~) a5 r
+83 bb5 r gn5 r:.5 (cn6:.5
+84 a5:2~) a5 r
+85 fn5 r d5 r:.5 (gn5:.5
+86 cn5:2~) cn5 r
+87 !p (gn5:4
+88 gn5 d6 cn6 bb5
+89 ^bb5 a5 gn5 a5 bb5
+90 a5:2~) a5 r
+91 (e5:2 a5:2
+92 a5:2 g#5:1.5 [bn5])
+93 !cresc (e6%2:3.5 d#6:.25 e6:.25)
+94 (e#6%1:3.5 d##6:.25 e#6:.25)
+95 !f g#6:.5 r:.5 (f#6:1/3 g#6:1/3 f#6:1/3) e#6. f#6.
+96 !cresc b5. c#6. dn6>:2~
+97 d6:.5 r:.5 (c#6:1/3 d6:1/3 c#6:1/3) a5. f#6.
+98 e6:2~ e6 r
+99 !ff r (a5:1/3 b5:1/3 a5:1/3) e5. d6.
+100 c#6. r b5/b4. r
+101-114 = 1-14
+115 !fff [(e6 d6) cn6. d6. (e6 d6) cn6. d6.]
+116 = 115
+117 e6%1:4~
+118 e6%1:2 ^d#6 e6. e6.
+119 a6/a4. r a4. r
+
+= Violin 1 | 0 | 
+# Andante moderato.
+121-124 !ff a4/d4&:6
+125-126 bn4/d4&:6
+127 d5/d4&:6
+128 !< d5&:6
+129 !> c5&:6
+130 !. c5&:6
+131 bn4&:6
+132 c5&:6
+133 dn5&:6
+134 en5/db5&:6
+135 f5&:6
+136 !< f5&:6
+137 !> eb5&:6
+138 !dim eb5&:6
+139 !p dn5&:6
+140 eb5&:6
+141 !mp en5&:6
+142 f5&:6
+143 !cresc f#5/a4&:6
+144 a5/a4&:6
+145-146 c6/c5&:6
+147 !ff db6. r:5
+
+= Violin 2 | 0 | f c g
+1 !ff a4. [a4. a4. a4. e4. d4. e4.]
+2 a4. [a4. a4. a4. b4. c5. b4.]
+3 a4. [a4. a4. b4. a4. g4. a4.]
+4 (b4%2:3.5 a#4:.25 b4:.25)
+5 dn5. [d5. d5. d5. a4. gn4. a4.]
+6 d5. [d5. d5. d5. e5. f5. e5.]
+7 d5. [d5. c5.] b4. [b4. a4.]
+8 (g4%1:3.5 f4:.25 g4:.25)
+9-12 = 1-4
+13 cn5. [cn6. cn6. (cn6 gn5) e5. gn5.]
+14 cn6. [cn6. cn6. (cn6 gn5) e5. gn5.]
+15 e5 r:3
+16 r [e4 e4] a3 r
+17 !p (a4 c5) a4. g4.
+18 (f4 [e#4 d#4]) e#4. c4.
+19 d#4. e#4. f4. c5.
+20 (b4 [a4 b4]) g4. c4.
+21-23 = 17-19
+24 (g4 [f4 g4]) e#4 r
+25 !f [dn4. d4.] d4. [en4. e4.] e4.
+26 [f4. f4.] f4. [d4. d4.] d4.
+27 c5*3 g4*3 c5*3 d5*3
+28 c5*3 g4*3 c5 r
+29-30 = 25-26
+31 !pp g5&:4~
+32 !cresc g5&:4~
+33 g5&:4~
+34 g5&:4
+35 !ff a5. [a4. a4. a4. e4. d4. e4.]
+36-50 = 2-16
+55 !p (cn5:2 d5:1.5 [cn5]
+56 a4:2 a4:2)
+57 ^bb4 (a4:1.5 [gn4] a4:1.5 [bb4]
+58 a4:2~) a4 r
+59 (bb4:2 gn4:1.5 [cn5]
+60 a4:4
+61 fn4:2 d4:1.5 [gn4]
+62 cn4:2~) cn4 r
+63 (gn4:4
+64 gn4 d5 cn5 bb4
+65 ^bb4 a4 gn4 a4 bb4
+66 a4:2~) a4 r
+67 !< (e4:2 a4:2
+68 a4:2 g#4:1.5 [bn4])
+69 !cresc e5:4~
+70 e5:4~
+71 !f e5 (d5:1/3 e5:1/3 d5:1/3 c#5 d5
+72 gn4 a4 bb4:2~)
+73 bb4 !dim (a4:1/3 bb4:1/3 a4:1/3 fn4 d5
+74 cn5:2~) cn5 r
+75 !p r (fn4:1/3 gn4:1/3 fn4:1/3 cn4 bb4
+76 a4:2 ^gn4 ^a4 gn4:2)
+77 fn4 !ff [a3 bb3 cn4 d4 e4 fn4]
+78 [gn4 a4 bb4 cn5 d5 e5 fn5 gn5]
+79 a5 r d6 r:.5 (cn6:.5
+80 a5) r a5 r
+81 ^bb5 a5 r:.5 (gn5:.5 a5) r:.5 (bb5:.5
+82 a5:2~) a5 r
+83 bb5 r gn5 r:.5 (cn6:.5
+84 a5:2~) a5 r
+85 fn5 r d5 r:.5 (gn5:.5
+86 cn5:2~) cn5 r
+87 !p (gn5:4
+88 gn5 d6 cn6 bb5
+89 ^bb5 a5 gn5 a5 bb5
+90 a5:2~) a5 r
+91 (e5:2 a5:2
+92 a5:2 g#5:1.5 [bn5])
+93 !cresc (e6%2:3.5 d#6:.25 e6:.25)
+94 (e#6%1:3.5 d##6:.25 e#6:.25)
+95 !f g#6:.5 r:.5 (f#6:1/3 g#6:1/3 f#6:1/3) e#6. f#6.
+96 !cresc b5. c#6. dn6>:2~
+97 d6:.5 r:.5 (c#6:1/3 d6:1/3 c#6:1/3) a5. f#6.
+98 e6:2~ e6 r
+99 !ff r (a4:1/3 b4:1/3 a4:1/3) e4. d5.
+100 c#5. r e5/d5. r
+101 !ff e5/c#5. [a4. a4. a4. e4. d4. e4.]
+102-114 = 2-14
+115 !fff [(cn6 gn5) e5. gn5. (cn6 gn5) e5. gn5.]
+116 = 115
+117 e5%1:4~
+118 e5%1:2 ^d#5 e5. e5/dn5.
+119 e5/c#5. r a4. r
+
+= Violin 2 | 0 | 
+# Andante moderato.
+121-124 !ff a4/d4&:6
+125-126 bn4/d4&:6
+127 a4/d4&:6
+128 !< a4/fn4&:6
+129 !> bb4&:6
+130 !. a4/f4&:6
+131-133 ab4&:6
+134 en5/db5&:6
+135 c5&:6
+136 !< c5&:6
+137 !> db5&:6
+138 !dim c5&:6
+139 !p cb5&:6
+140 cb5&:2 bb4&:4
+141 !mp db5&:6
+142 db5&:2 cn5&:4
+143 !cresc eb5&:6
+144 f#5/a4&:6
+145-146 a5/a4&:6
+147 !ff en5/bb4. r:5
+
+= Viola | 0 | f c g
+1-2 !ff a3 r e3 r
+3 a3 r g3 r
+4 f3 r e3 r
+5-6 dn3 r a3 r
+7 d3 r g#3 r
+8 c3 r en3 r
+9-12 = 1-4
+13-14 e5/cn5. [e5/cn5. e5/cn5. (e5/cn5 d5/gn4) cn5/e4. d5/gn4.]
+15 e5/e4 r:3
+16 r [e3 e3] a3 r
+17 !p c4:4~
+18 (c4:2 c3:2)
+19-20 = 17-18
+21-22 = 17-18
+23 c4:4
+24 (b#3%1:1.5 a#3:.25 b#3:.25 c4) r
+25-26 !f [dn4/dn3. d4/d3.] d4/d3. [d4/d3. d4/d3.] d4/d3.
+27 c4*3 g3*3 c4*3 d4*3
+28 c4*3 g3*3 c4 r
+29-30 = 25-26
+31 !pp g4&:4~
+32 !cresc g4&:4~
+33 g4&:4~
+34 g4&:4
+35 !ff a4 r e3 r
+36-50 = 2-16
+55 !p (cn4:2 d4:1.5 [cn4]
+56 a3:2 a3:2)
+57 ^bb3 (a3:1.5 [gn3] a3:1.5 [bb3]
+58 a3:2~) a3 r
+59 (bb3:2 gn3:1.5 [cn4]
+60 a3:4
+61 fn3:2 d3:1.5 [gn3]
+62 cn3:2~) cn3 r
+63 (gn3:4
+64 gn3 d4 cn4 bb3
+65 ^bb3 a3 gn3 a3 bb3
+66 a3:2~) a3 r
+67 !< (e3:2 a3:2
+68 a3:2 g#3:1.5 [bn3])
+69 !cresc e4:4~
+70 e4:4~
+71 !f e4 (d4:1/3 e4:1/3 d4:1/3 c#4 d4
+72 gn3 a3 bb3:2~)
+73 bb3 !dim (a3:1/3 bb3:1/3 a3:1/3 fn3 d4
+74 cn4:2~) cn4 r
+75 !p r (fn3:1/3 gn3:1/3 fn3:1/3 cn3 bb3
+76 a3:2 ^gn3 ^a3 gn3:2)
+77 fn3 !ff [cn3 d3 e3 fn3 gn3 a3]
+78 [bb3 cn4 d4 e4 fn4 gn4 a4 bb4]
+79 cn5 r d5 r:.5 (cn5:.5
+80 a4) r a4 r
+81 ^bb4 a4 r:.5 (gn4:.5 a4) r:.5 (bb4:.5
+82 a4:2~) a4 r
+83 bb4 r gn4 r:.5 (cn5:.5
+84 a4:2~) a4 r
+85 fn4 r d4 r:.5 (gn4:.5
+86 cn4:2~) cn4 r
+87 !p (gn4:4
+88 gn4 d5 cn5 bb4
+89 ^bb4 a4 gn4 a4 bb4
+90 a4:2~) a4 r
+91 (e4:2 a4:2
+92 a4:2 g#4:1.5 [bn4])
+93 !cresc (e5%2:3.5 d#5:.25 e5:.25)
+94 (e#5%1:3.5 d##5:.25 e#5:.25)
+95 !f g#5:.5 r:.5 (f#5:1/3 g#5:1/3 f#5:1/3) e#5. f#5.
+96 !cresc b4. c#5. dn5>:2~
+97 d5:.5 r:.5 (c#5:1/3 d5:1/3 c#5:1/3) a4. f#5.
+98 e5:2~ e5 r
+99 !ff r (a3:1/3 b3:1/3 a3:1/3) e3. d4.
+100 c#4. r g#4/e4. r
+101 !ff a4/e4 r e3 r
+102-114 = 2-14
+115 !fff [(e5/cn5 d5/gn4) cn5/e4. d5/gn4. (e5/cn5 d5/gn4) cn5/e4. d5/gn4.]
+116 = 115
+117 e4%1:4~
+118 e4%1:2 ^d#4 e4. g#4.
+119 a4. r a4. r
+
+= Viola | 0 | 
+# Andante moderato.
+121-125 !ff f4&:6
+126 g#4&:6
+127 d5/d4&:6
+128 !< a4/fn4&:6
+129 !> e4&:6
+130 !. a4/f4&:6
+131-133 f4&:6
+134 en4&:6
+135 f4&:6
+136 !< ab4&:6
+137 !> g4&:6
+138 !dim ab4&:6
+139 !p fn4&:6
+140 eb4&:6
+141 !mp en4&:6
+142 f4&:6
+143 !cresc f#4&:6
+144 c5&:6
+145-146 eb5&:6
+147 !ff db5/en4. r:5
+
+= Violoncello | 0 | f c g
+1-2 !ff a3 r e3 r
+3 a3 r g3 r
+4 f3 r e3 r
+5-6 dn3 r a3 r
+7 d3 r g#2 r
+8 c3 r en3 r
+9 a2 r e3 r
+10-12 = 2-4
+13-14 cn3 r gn2 r
+15 e2 r:3
+16 r [e2 e2] a2 r
+17 !p (f3 c3) f3. g3.
+18 (a3 [b3 c4]) b3. c3.
+19 a3. g3. f3. a3.
+20 (g3 [f3 g3]) e#3. c3.
+21-22 = 17-18
+23 a3. g3. f3. a2.
+24 (g2:2 c3) r
+25 !f [dn3. d3.] d3. [en3. e3.] e3.
+26 [f3. f3.] f3. [d3. d3.] d3.
+27 c3*3 g2*3 c3*3 d3*3
+28 c3*3 g2*3 c3 r
+29 [d3 d3] d3. [e3 e3] e3.
+30 [f3 f3] f3. [d3 d3] d3.
+31 !pp g3*2 g2*2 a2*2 a3*2
+32 !cresc a#3*2 a#2*2 b2*2 b3*2
+33 b#3*2 b#2*2 c3*2 c4*2
+34 d4*2 d3*2 d#3*2 e3*2
+35 !ff a2 r e3 r
+36-50 = 2-16
+55 !p (cn4:2 d4:1.5 [cn4]
+56 a3:2 a3:2)
+57 ^bb3 (a3:1.5 [gn3] a3:1.5 [bb3]
+58 a3:2~) a3 r
+59 (bb3:2 gn3:1.5 [cn4]
+60 a3:4
+61 fn3:2 d3:1.5 [gn3]
+62 cn3:2~) cn3 r
+63 (gn3:4
+64 gn3 d4 cn4 bb3
+65 ^bb3 a3 gn3 a3 bb3
+66 a3:2~) a3 r
+67 !< (e3:2 a3:2
+68 a3:2 g#3:1.5 [bn3])
+69 !cresc e4:4~
+70 e4:4~
+71 !f e4 (d4:1/3 e4:1/3 d4:1/3 c#4 d4
+72 gn3 a3 bb3:2~)
+73 bb3 !dim (a3:1/3 bb3:1/3 a3:1/3 fn3 d4
+74 cn4:2~) cn4 r
+75 !p r (fn3:1/3 gn3:1/3 fn3:1/3 cn3 bb3
+76 a3:2 ^gn3 ^a3 gn3:2)
+77 fn3 !ff [a2 bb2 cn3 d3 e3 fn3]
+78 [gn3 a3 bb3 cn4 d4 e4 fn4 gn4]
+79 a4 r d4 r:.5 (cn4:.5
+80 a3) r a3 r
+81 ^bb3 a3 r:.5 (gn3:.5 a3) r:.5 (bb3:.5
+82 a3:2~) a3 r
+83 bb3 r gn3 r:.5 (cn4:.5
+84 a3:2~) a3 r
+85 fn3 r d3 r:.5 (gn3:.5
+86 cn3:2~) cn3 r
+87 !p (gn3:4
+88 gn3 d4 cn4 bb3
+89 ^bb3 a3 gn3 a3 bb3
+90 a3:2~) a3 r
+91 (e3:2 a3:2
+92 a3:2 g#3:1.5 [bn3])
+93 !cresc (e4%2:3.5 d#4:.25 e4:.25)
+94 (e#4%1:3.5 d##4:.25 e#4:.25)
+95 !f g#4:.5 r:.5 (f#4:1/3 g#4:1/3 f#4:1/3) e#4. f#4.
+96 !cresc b3. c#4. dn4>:2~
+97 d4:.5 r:.5 (c#4:1/3 d4:1/3 c#4:1/3) a3. f#4.
+98 e4:2~ e4 r
+99 !ff r (a3:1/3 b3:1/3 a3:1/3) e3. d4.
+100 c#4. r e3. r
+101-105 = 1-5
+106 d3 r a2 r
+107-114 = 7-14
+115 !fff cn3 gn2 cn3 gn2
+116 = 115
+117 e2 r:3
+118 r:3 e3
+119 a2 r a3 r
+
+= Violoncello | 0 | 
+# Andante moderato.
+123 !ff d4:2~ d4 (c#4 bb3 c#4
+124 a3:2~) a3 r r:2
+125 a3:2~ a3 (g#3 fn3 g#3
+126 e3:2~) e3 r r:2
+127 !> gn3:2~ g3 (f#3 eb3 f#3
+128 !< d3:2 en3:2 fn3:2
+129 !> a3:4 !. g3:2
+130 g3:2 f3:2~) f3 r
+131 !ff f4:2~ f4 (en4 db4 en4
+132 c4:2~) c4 r r:2
+133 c4:2~ c4 (bn3 ab3 bn3
+134 g3:2~) g3 r r:2
+135 bb3:2~ bb3 (an3 gb3 an3
+136 !< f3:2 gn3:2 ab3:2
+137 !> c4:4 bb3:2
+138 !dim bb3:2 ab3:2~) ab3 r
+139 !p cb4:2~ cb4 !< (ab3 g3 ab3
+140 !> cb4:2 !. bb3:2~) bb3 r
+141 !mp db4:2~ db4 !< (bb3 an3 bb3
+142 !> db4:2 !. cn4:2~) c4 r
+143 !cresc eb4:2~ eb4 (cn4 bn3 cn4)
+144 f#4:2~ f#4 (eb4 dn4 eb4)
+145 an4:4 a4>:2~
+146 a4 a4>:2 a4>:2 a4
+147 !ff bb4. r:5
+
+= Contrabass | -12 | f c g
+1-2 !ff a3 r e3 r
+3 a3 r g3 r
+4 f3 r e3 r
+5-6 dn3 r a3 r
+7 d3 r g#2 r
+8 c3 r en3 r
+9 a2 r e3 r
+10-12 = 2-4
+13-14 cn3 r gn2 r
+15 e2 r:3
+16 r [e2 e2] a2 r
+17 !p pizz c4/f3:2 r:2
+19 = 17
+21 = 17
+23 = 17
+24 pizz (g3:2 c4) r
+25 !f [dn3. d3.] d3. [en3. e3.] e3.
+26 [f3. f3.] f3. [d3. d3.] d3.
+27 c3. g2. c3. d3.
+28 c3. g2. c3. r
+29 [d3 d3] d3. [e3 e3] e3.
+30 [f3 f3] f3. [d3 d3] d3.
+31 !pp g3*2 g2*2 a2*2 a3*2
+32 !cresc a#3*2 a#2*2 b2*2 b3*2
+33 b#3*2 b#2*2 c3*2 c4*2
+34 d4*2 d3*2 d#3*2 e3*2
+35 !ff a2 r e3 r
+36-50 = 2-16
+79-82 !ff fn3 r cn3 r
+83 gn3 r cn3 r
+84 fn3 r e3 r
+85 d3 r gn2 r
+86 cn3 r cn4 r
+87 !p bb3 r d4 r
+88 bb3 r gn3 r
+89 fn3 r a3 r
+90 fn3 r d3 r
+# The print has a sharp here, against the C natural of the third trombone.
+91 e3 r cn4 r
+92 bn3 r e3 r
+93 !cresc a3 r e3 r
+94 c#3 r a2 r
+95 d3 r f#3 r
+96 d3 r b2 r
+97 !f e2 r:3
+100 r:2 !ff e3 r
+101-105 = 1-5
+106 d3 r a2 r
+107-114 = 7-14
+115 !fff cn3 gn2 cn3 gn2
+116 = 115
+117 e2 r:3
+118 r:3 e3
+119 a2 r a3 r
+
+= Contrabass | -12 | 
+# Andante moderato, plucked to the end.
+124 !f pizz r:2 d3 r d3 r
+126 pizz r:2 d3 r d3 r
+132 !f pizz r:2 f2 r f2 r
+134 pizz r:2 f2 r f2 r
+139 !p pizz ab2 r:5
+140 pizz r:2 g2 r g2 r
+141 !mp pizz bb2 r:5
+142 pizz r:2 an2 r a2 r
+143 !cresc pizz cn3 r:5
+144 pizz eb3 r:5
+145 pizz f#3 r:5
+147 !ff pizz g2 r:5
+148 r:6

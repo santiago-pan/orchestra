@@ -67,6 +67,13 @@ function bigDrum(){
 // The outside, with the dome and the strap, is +y.
 const plate=()=>merge([...tint('#e2bb62',turned([[0,.034],[.036,.025],[.052,.008],[.14,.001],[.227,-.008],[.226,-.006],[.14,.004],[.052,.012],[.038,.030],[.018,.039],[0,.040]],44)),...tint('#3a1a12',ball(.028,0,.052,0,1,.5,1.5,12,8))]);
 const beater=()=>merge([...tint('#b98d5a',rod(V(0,0,-.06),V(0,0,.33),.008,.007,8)),...tint('#ece4d2',ball(.045,0,0,.36,1,1,.95,14,10))]);
+// It hangs from the hand at (0, 0, 0) and is open at the lower left corner.
+const TRIANGLE=[.092,-.055,-.215];
+function triangle(){
+  const [w,top,low]=TRIANGLE,bar=(a,b)=>rod(V(...a,0),V(...b,0),.0055,.0055,8);
+  return merge([...tint(SILVER,bar([0,top],[w,low]),bar([w,low],[-w+.022,low]),bar([-w,low+.012],[0,top]),ball(.0055,0,top,0,1,1,1,8,6),ball(.0055,w,low,0,1,1,1,8,6)),...tint(BLACK,ring(.030,.0016,0,-.028,0,0,Math.PI/2))]);
+}
+const striker=()=>merge(tint(SILVER,rod(V(0,0,-.05),V(0,0,.17),.0032,.0032,6)));
 const mallet=()=>merge([...tint('#c9a878',rod(V(0,0,-.05),V(0,0,.34),.006,.005,6)),...tint('#f2ede2',ball(.024,0,0,.35,1,1,.9,12,8))]);
 function harpsichord(){
   const s=new T.Shape();s.moveTo(-.47,0);s.lineTo(.47,0);s.lineTo(.47,.75);s.bezierCurveTo(.44,1.3,.12,1.35,-.12,2.05);s.lineTo(-.47,2.1);s.closePath();

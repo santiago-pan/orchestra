@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import grieg, king, summer as vivaldi, swan
+from scores import carmen, grieg, king, summer as vivaldi, swan
 from scores.engraved import Piece
 from src.score import ROOT
 
@@ -94,9 +94,16 @@ def lake():
         chapters=[(1,'Harp'),(2,'Oboe'),(19,'Horns'),(26,'Strings'),(34,'Climbing'),(48,'The descent'),(52,'Full orchestra'),(60,'Echoes'),(68,'Last shiver')],
         credits=swan.CREDITS)
 
+def bullring():
+    return Piece('Prelude to Carmen','Georges Bizet  /  Carmen  ·  Act I',carmen.score(),None,beat=1,clock=carmen.clock(),route=carmen.ROUTE,trill='written',
+        balance={'Horn':-5,'Timpani':-1,'Violins':8.5,'Violins II':5,'Harp':-4,'Triangle':7,'Cymbals':4.5,'Bass drum':2},range=.92,leads=carmen.LEADS,
+        chapters=[(1,'The bullring'),(1,'Repeat',2),(17,'Lightly'),(35,'The bullring again'),(51,'Toreador song'),(79,'Full orchestra'),
+            (101,'Last return'),(121,'Fate'),(139,'Rising'),(147,'Last chord')],
+        credits=carmen.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
-    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake)}
+    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring)}
 
 def make(piece, out, concert):
     parts,shapes = piece.score()

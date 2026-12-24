@@ -58,8 +58,26 @@ class ShorthandTests(unittest.TestCase):
         self.assertEqual([n.pizzicato for n in line('1 pizz b4:2 arco a4:2 g4:2').notes],[True,False,False])
         self.assertEqual([n.tremolo for n in line('1 sixteenths b4:2 ^a4 g4:4\n2 b4:6').notes],[Fraction(1,4),None,Fraction(1,4),None])
 
+    def test_bars_can_be_copied(self):
+        part = line('1 !f b4:6\n2 (a4:3 g4:3)\n3-4 = 1-2\n5 = 2')
+        self.assertEqual([(n.bar,n.pitch,n.slurred) for n in part.notes],[(1,71,False),(2,69,True),(2,68,False),(3,71,False),(4,69,True),(4,68,False),(5,69,True),(5,68,False)])
+        self.assertEqual([s[0] for s in part.signs],[1,3])
+
+    def test_the_time_changes_and_bars_repeat(self):
+        s = written('time 2/4\ntime 3/4 from 3\nrepeat 1-2\n= Violin 1 | 0 |\n1-2 b4:4\n3 b4:6~\n4 b4:6')
+        self.assertEqual(s.bars,[2,2,3,3])
+        self.assertEqual(s.route(),[(1,2),(1,4)])
+        self.assertEqual([n.length for n in s.parts[0].notes],[2,2,6])
+        with self.assertRaises(ValueError):
+            written('time 2/4\ntime 3/4 from 2\n= Violin 1 | 0 |\n1-2 b4:4')
+
+    def test_strokes_and_short_rests(self):
+        notes = line('1 b4*3 a4:2*4 r:.5 g4:.5 f4:2').notes
+        self.assertEqual([n.tremolo for n in notes],[Fraction(1,6),Fraction(1,4),None,None])
+        self.assertEqual([n.at for n in notes],[0,Fraction(1,2),Fraction(7,4),2])
+
     def test_mistakes_are_refused(self):
-        for bars in ('1 b4:5','1 b4:7','1 h4:6','1 b:6','1 b4:6~','1 b4:6~\n2 a4:6','1 (b4:6\n3 b4:6','1 b4:6)','1 b4:6\n1 b4:6','1 !loud b4:6','1 b4:6x'):
+        for bars in ('1 b4:5','1 b4:7','1 h4:6','1 b:6','1 b4:6~','1 b4:6~\n2 a4:6','1 (b4:6\n3 b4:6','1 b4:6)','1 b4:6\n1 b4:6','1 !loud b4:6','1 b4:6x','1 b4:6\n2-3 = 1','1 b4:6\n3 = 2'):
             with self.assertRaises(ValueError,msg=bars):
                 line(bars)
 
