@@ -51,10 +51,11 @@ def programme(songs, places):
         text += ''.join(f'<a class="song" href="/{s["id"]}"><b>{escape(s["title"])}</b><span>{escape(s["composer"])}</span></a>' for s in songs if s['hall']==hall)
     return f'<div id="list">{text}</div>'
 
-def fill(page, title, about, composer=''):
+def fill(page, title, about, composer='', note=''):
     """Put the words of a song in the page itself, for those who read it without its script."""
     for empty,full in (('<div class="small" id="composer"></div>',f'<div class="small" id="composer">{escape(composer)}</div>'),
-                       ('<h1></h1>',f'<h1>{escape(title)}</h1>'),('<p id="about"></p>',f'<p id="about">{escape(about)}</p>')):
+                       ('<h1></h1>',f'<h1>{escape(title)}</h1>'),('<p id="about"></p>',f'<p id="about">{escape(about)}</p>'),
+                       ('<h2 id="piece"></h2>',f'<h2 id="piece">{escape(title)}</h2>'),('<p id="story"></p>',f'<p id="story">{escape(note)}</p>')):
         if page.count(empty)!=1:
             sys.exit('Orchestra.html is not as expected: '+empty)
         page = page.replace(empty,full)
@@ -144,7 +145,7 @@ def build():
         where = places[s['hall']]
         room = f"a 3D model of the {where['name']}, {where['city']}" if where['city'] else 'a 3D concert hall'
         about = f"{s['about']}. Played by a virtual orchestra in {room}. Choose your seat."
-        alone = fill(page,s['title'],s['about'],s['composer']).replace('<title>Orchestra</title>',f'<title>{escape(name)} · Orchestra</title>')
+        alone = fill(page,s['title'],s['about'],s['composer'],s.get('note','')).replace('<title>Orchestra</title>',f'<title>{escape(name)} · Orchestra</title>')
         put(OUT/'pages'/(s['id']+'.html'),alone.replace('<!--WEB-->',head(s['id'],name,about,recording(s,about))).encode())
     # What a search engine reads: every address of the site
     pages = ''.join(f'  <url><loc>{SITE}{path}</loc></url>\n' for path in ['',*(s['id'] for s in songs)])

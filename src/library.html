@@ -43,7 +43,10 @@ main{grid-area:2/2;display:flex;flex-direction:column;min-width:0;min-height:0;o
 .title{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .small{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:550}
 h1{font:normal clamp(28px,3vw,46px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:6px 0 5px}
-#about{color:var(--muted);margin:0}
+#about{color:var(--muted);margin:0;display:inline}
+#more{color:var(--gold);padding:2px 8px;margin-left:4px;white-space:nowrap}
+.close{white-space:nowrap;align-self:flex-start}
+#more[hidden]{display:none}
 .links{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:var(--muted)}
 .links a{color:inherit;text-decoration:none;padding:6px;border-radius:5px}
 .links a:hover{color:#fff;background:#ffffff10}
@@ -110,6 +113,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 }
 dialog{background:#211e1b;color:var(--paper);border:1px solid #ffffff2b;padding:24px;width:min(560px,92vw);border-radius:10px}
 dialog::backdrop{background:#0009}
+dialog h2{font:normal 27px/1.15 Georgia,serif;letter-spacing:-.02em;margin:8px 0 14px}
+#story{white-space:pre-line;line-height:1.65;font-size:15px;color:#e2d6c8;margin:0}
 dialog div{display:flex;justify-content:space-between;align-items:center}
 #credit{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:13px;color:#d0c4ba}
 #views{position:absolute;right:0;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
@@ -131,6 +136,8 @@ main:fullscreen{background:#0d0907}
   :root[data-view=live] .title{pointer-events:none;text-shadow:0 1px 14px #000c,0 0 3px #0009}
   :root[data-view=live] .links{pointer-events:auto;color:#d9cdc0}
   :root[data-view=live] #about{color:#d9cdc0}
+  :root[data-view=live] #more{pointer-events:auto;background:#0d0a08b8;text-shadow:none}
+  :root[data-view=live] #more:hover{background:#2a211a}
   :root[data-view=live] #stage{position:static;pointer-events:none}
   :root[data-view=live] #live{pointer-events:auto}
   :root[data-view=live] #views{pointer-events:auto;right:32px;top:62px;bottom:auto;z-index:1}
@@ -141,7 +148,7 @@ main:fullscreen{background:#0d0907}
 }
 /* A long line stays clear of the choice of seats. */
 @media(min-width:1321px){:root[data-view=live] #about{max-width:calc(100vw - 840px)}}
-@media(min-width:861px) and (max-width:1320px){:root[data-view=live] main #views,:root[data-view=live] main:not(:has(#mixer)) #views{left:26px;right:auto;top:118px;align-items:flex-start}}
+@media(min-width:861px) and (max-width:1320px){:root[data-view=live] main #views,:root[data-view=live] main:not(:has(#mixer)) #views{left:26px;right:auto;top:142px;align-items:flex-start}}
 @media(max-width:860px){
   html,body{height:auto}
   body{display:block}
@@ -173,7 +180,7 @@ main:fullscreen{background:#0d0907}
 <button id="world" aria-pressed="false" title="The concert halls on a map"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" fill-rule="evenodd" d="M12 1.5C7.6 1.5 4 5 4 9.4C4 15 12 22.5 12 22.5S20 15 20 9.4C20 5 16.4 1.5 12 1.5ZM12 12.6A3.3 3.3 0 1 1 12 6A3.3 3.3 0 0 1 12 12.6Z"/></svg>Map</button>
 <div id="look" role="group" aria-label="How to see the orchestra"><button data-look="live" title="In three dimensions, in the concert hall">Live</button><button data-look="stage" title="Dots, seen from above">Stage</button></div></header>
 <main>
-<div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
+<div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p> <button id="more" hidden>About this piece</button></div>
 <div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
 <div id="stage"><canvas role="img" aria-label="The orchestra on stage seen from above. A dot lights up while its player plays."></canvas><canvas id="live" tabindex="0" role="img" aria-label="The orchestra playing in a concert hall, seen from the audience. Drag to look around and scroll to zoom." hidden></canvas><div id="wait" role="status" hidden>Opening the hall…</div><div id="views" role="group" aria-label="Where to watch from" hidden></div><span id="who" hidden></span></div>
 <section id="atlas" aria-label="Map of the concert halls" hidden><div id="map"><canvas role="img" aria-label="A map with a light at every concert hall"></canvas></div><button id="elsewhere" hidden></button><article id="house" aria-live="polite"></article></section>
@@ -188,7 +195,8 @@ main:fullscreen{background:#0d0907}
 <p id="message" role="status"></p>
 </main>
 <nav aria-label="Songs"><button id="credits">Credits</button></nav>
-<dialog aria-label="Credits"><div><span class="small">Credits</span><button id="close">Close ×</button></div><p id="credit"></p></dialog>
+<dialog id="notes" aria-labelledby="piece"><div><span class="small" id="author"></span><button class="close">Close ×</button></div><h2 id="piece"></h2><p id="story"></p></dialog>
+<dialog id="sources" aria-label="Credits"><div><span class="small">Credits</span><button class="close">Close ×</button></div><p id="credit"></p></dialog>
 <script id="songs" type="application/json">/*SONGS*/</script>
 <script id="places" type="application/json">/*PLACES*/</script>
 <script>/*STAGE*/</script>
@@ -414,6 +422,7 @@ async function choose(i,go){
   if(linked()!==index&&(mine>1||linked()>=0))try{history.replaceState(null,'',address(s.id)+(online?location.search:''))}catch{}
   $('#message').textContent='';$('#play').disabled=true;$('#chapters').replaceChildren();
   tell(s);$('h1').textContent=s.title;$('#about').textContent=s.about;
+  $('#author').textContent=s.composer;$('#piece').textContent=s.title;$('#story').textContent=s.note||'';$('#more').hidden=!s.note;
   if(linked()>=0)document.title=s.title+', '+s.composer+' · Orchestra';
   describe();if(atlas)visit(shown);
   // In a narrow window the list is below the stage. Go up to the stage once something is chosen there.
@@ -513,9 +522,10 @@ $('#through').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',
 $('#volume').value=volume;$('#volume').oninput=e=>{volume=+e.target.value;keep('volume',volume);clearInterval(active().fading);active().volume=volume};
 // Someone changed the address by hand, or followed a link to another song on this page.
 addEventListener('hashchange',()=>{const i=linked();if(i>=0&&i!==index)choose(i,playing)});
-$('#credits').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();
+$('#credits').onclick=()=>$('#sources').showModal();$('#more').onclick=()=>$('#notes').showModal();
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
 document.onkeydown=e=>{
-  if($('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
+  if($('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
   if(e.target.type==='range')return;
   if(e.code==='KeyM')chart(!atlas);if(e.code==='Escape'&&atlas)chart(false);

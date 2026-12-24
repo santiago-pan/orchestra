@@ -58,12 +58,13 @@ class WebTests(unittest.TestCase):
             alone = (ROOT/'dist/pages'/(s['id']+'.html')).read_text()
             self.assertIn(f'<link rel="canonical" href="{web.SITE}{s["id"]}">',alone)
             self.assertIn(f'<meta property="og:title" content="{escape(s["title"])}, {escape(s["composer"])}">',alone)
-            for part in ('<style>','<div id="stage">'):
-                end = '<body>' if part=='<style>' else '</html>'
+            for part,end in (('<style>','<body>'),('<div id="stage">','<dialog id="notes"'),('<dialog id="sources"','</html>')):
                 self.assertEqual(alone[alone.index(part):alone.index(end)],page[page.index(part):page.index(end)])
             # Its words are there without the script, and nothing else on the page says otherwise.
             self.assertIn(f'<title>{escape(s["title"])}, {escape(s["composer"])} · Orchestra</title>',alone)
             self.assertIn(f'<h1>{escape(s["title"])}</h1>',alone)
+            self.assertIn(f'<p id="story">{escape(s["note"])}</p>',alone)
+            self.assertGreater(len(s['note'].split()),60,s['id'])
             facts = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',alone,re.S)[1])
             self.assertEqual((facts['@type'],facts['url'],facts['name']),('MusicRecording',web.SITE+s['id'],s['title']))
             self.assertEqual('composer' in facts['recordingOf'],not s['composer'].startswith('Attributed'))

@@ -85,7 +85,7 @@ def build(entries, only=None):
         else:
             data = song(entry)
             path.write_text(script('deliver',data))
-        listing.append({k:entry[k] for k in ('id','title','composer','about')}|dict(duration=data['duration'],
+        listing.append({k:entry[k] for k in ('id','title','composer','about','note') if k in entry}|dict(duration=data['duration'],
             hall=data['stage'].get('house',USUAL)))
         print(entry['title'],flush=True)
     if not listing:
