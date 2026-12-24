@@ -43,7 +43,8 @@ def distance(a, b):
 
 def place(name, small):
     p = PLACES[name]
-    return (p.close,p.close_look) if small else (p.at,p.look)
+    at,look = (p.close,p.close_look) if small else (p.at,p.look)
+    return hall.HOUSES[hall.HOUSE].seats.get(name,at),look
 
 def turned(dx, dy, at, look):
     """A direction in the hall as this listener has it: to the right, and ahead."""
@@ -59,8 +60,10 @@ def nearer(x, y, at, low=False, z=1.1):
     return gain*10**(-min(4,.45*max(0,here-6))/20) if low else gain
 
 @lru_cache(maxsize=256)
-def heard_from(name, small, chairs):
-    """(what the hall adds, loudness and delay of the direct sound at each ear, dB lost at the top) for players on these chairs."""
+def heard_from(name, small, chairs, house=hall.USUAL):
+    """(what the hall adds, loudness and delay of the direct sound at each ear, dB lost at the top) for players on these chairs.
+
+    house is only there to keep the answers for different halls apart: it has to be the one entered."""
     at,look = place(name,small)
     x,y = np.mean(chairs,axis=0)
     home = distance((x,y,1.1),hall.LISTENER)
@@ -83,7 +86,7 @@ def heard_from(name, small, chairs):
 
 def hear(mono, side, name, small, chairs, facing=1.):
     """One player or group from this place. side is the width of a section's own recording."""
-    impulse,direct,dull = heard_from(name,small,chairs)
+    impulse,direct,dull = heard_from(name,small,chairs,hall.HOUSE)
     own = mono
     if dull>.2:
         body = signal.sosfilt(signal.butter(1,3200,fs=RATE,output='sos'),mono)
@@ -144,7 +147,7 @@ def publish(out, dry, mix, gain, curves, title, credits, small=False, desks=None
             files[desk] = dry.folder/(desk+' curve.npy')
     jobs = [(name,small,voices[i::4],files) for name in PLACES for i in range(4) if voices[i::4]]
     mixes = dict.fromkeys(PLACES,0)
-    with ProcessPoolExecutor(8,initializer=hall.quiet_threads) as pool:
+    with ProcessPoolExecutor(8,initializer=hall.quiet_threads,initargs=(hall.HOUSE,)) as pool:
         for name,x in pool.map(some,jobs):
             mixes[name] = mixes[name]+x
     report = {}

@@ -8,6 +8,13 @@ const SEATS={
   inside:{name:'Among the players',at:[0,6.2,1.35],look:[0,0,1.2],fov:72,close:[0,3,1.35],closeLook:[0,0,.95],closeFov:66},
   balcony:{name:'Balcony',at:[0,-24.7,6.1],look:[0,4,.9],fov:33,close:[0,-24.7,6.1],closeLook:[0,.6,1.2],closeFov:28},
 };
+// The balcony of the Golden Hall is further back and higher.
+const GOLDEN_SEATS={...SEATS,balcony:{name:'Balcony',at:[0,-25.9,7],look:[0,4,2.2],fov:36,close:[0,-25.9,7],closeLook:[0,.6,1.6],closeFov:29}};
+// The halls that can be seen, by the names of src/halls.py. A song without one plays in the usual hall.
+const HALLS={
+  hall:{make:makeHall,seats:SEATS,riser,walls:HALL},
+  vienna:{make:makeGolden,seats:GOLDEN_SEATS,riser:goldenRiser,walls:{left:-GOLDEN.wide,right:GOLDEN.wide,ceiling:GOLDEN.ceiling,back:GOLDEN.face,far:GOLDEN.far}},
+},hallOf=info=>HALLS[info?.house||'hall'];
 // These move only the camera.
 const VIEWS={follow:'Follow the music',above:'From above'};
 // Which part to look at, chosen from how much each stands out against its own usual level
@@ -45,7 +52,12 @@ function makeLive(canvas){
   glow.add(new T.Mesh(new T.BoxGeometry(20,12,20),new T.MeshBasicMaterial({color:'#2e1d11',side:T.BackSide})));
   for(const [x,y,z,w,c] of [[-5,5.5,2,3,14],[5,5.5,2,3,14],[0,5.5,-6,5,9],[0,2,9.5,7,1.3],[-9.5,1,0,4,1.6],[9.5,1,0,4,1.6]]){const m=new T.Mesh(new T.BoxGeometry(w,.3+(y<4)*3,w),new T.MeshBasicMaterial());m.material.color.setRGB(c,c*.78,c*.5);m.position.set(x,y,z);glow.add(m)}
   const maker=new T.PMREMGenerator(renderer);scene.environment=maker.fromScene(glow,.03).texture;maker.dispose();
-  makeHall(scene);
+  // Each hall is built the first time a song plays in it. Only the one in use is drawn.
+  let room=null;const rooms=new Map();
+  function enter(hall){
+    if(!rooms.has(hall)){const r=hall.make();rooms.set(hall,r);scene.add(r)}
+    room=rooms.get(hall);for(const r of rooms.values())r.visible=r===room;
+  }
 
   let house=null,info=null,desks=[],shots=[],mode='seat',focus=null,ratio=Math.min(2,devicePixelRatio),slow=0,seen=0,quiet=0,changed=true;
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -78,7 +90,7 @@ function makeLive(canvas){
       }
       return shot([2.2*(u-.5),small?-3.6:-5.1,small?2.5:3.5],small?[0,.3,.9]:[0,4.2,1.1],small?46:54);
     }
-    const s=SEATS[mode]||SEATS.seat;
+    const all=hallOf(info).seats,s=all[mode]||all.seat;
     return small?shot(s.close,s.closeLook,s.closeFov):shot(s.at,s.look,s.fov);
   }
   const lens=()=>{
@@ -97,7 +109,7 @@ function makeLive(canvas){
     get mode(){return focus?'':mode},get house(){return house},get focus(){return focus},
     song(data,list){
       if(house){scene.remove(house.group);house.dispose()}
-      info=data;desks=list;focus=null;
+      info=data;desks=list;focus=null;enter(hallOf(info));
       for(const d of desks)d.seen=info.seats.some(s=>s[0]===d.name)&&known(d.name);
       house=new House(info,desks);scene.add(house.group);
       shots=direct(desks,Math.max(...desks.map(d=>d.levels.length))/10);
@@ -153,4 +165,4 @@ function makeLive(canvas){
   canvas.addEventListener('webglcontextrestored',()=>{changed=true});
   return api;
 }
-return {makeLive,House,Line,Baton,direct,known,seats:SEATS};
+return {makeLive,House,Line,Baton,direct,known,halls:Object.fromEntries(Object.entries(HALLS).map(([k,{seats,walls}])=>[k,{seats,walls}]))};

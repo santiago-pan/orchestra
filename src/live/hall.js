@@ -1,12 +1,6 @@
 // The concert hall of src/hall.py: 28 m wide and 17 m high, with the back wall 14.5 m behind the conductor.
-// The decoration is only for the eye. The stage is at height 0 and the audience sits a little lower.
-const HALL={left:-14,right:14,ceiling:17,back:14.5,far:-29,floor:-1.1};
-const RISERS=[[7,.2],[8.35,.42],[9.75,.68],[11.15,.94]];
-function riser(x,y){
-  const r=Math.hypot(x,y),a=Math.atan2(y,x)*180/Math.PI;
-  return a<44||a>136?0:RISERS.reduce((h,[from,to])=>r>=from?to:h,0);
-}
-function makeHall(scene){
+// Its measures are in src/plans.js. The decoration is only for the eye.
+function makeHall(){
   const {left,right,ceiling,back,far,floor}=HALL,long=back-far,middle=(back+far)/2,room=new T.Group();
   const add=(g,m,cast=false,receive=true)=>{const o=new T.Mesh(g,m);o.castShadow=cast;o.receiveShadow=receive;room.add(o);return o};
   const paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.82});
@@ -103,32 +97,26 @@ function makeHall(scene){
   const bulbs=new T.InstancedMesh(new T.SphereGeometry(.055,10,8),new T.MeshBasicMaterial({color:new T.Color(5,3.7,2.1)}),lamps.length);
   lamps.forEach((p,i)=>bulbs.setMatrixAt(i,new T.Matrix4().makeTranslation(...p)));room.add(bulbs);
 
-  audience(room);
-  scene.add(room);
+  crowd(room,hallPlaces(),SEATS,'#7a2a25');
   // Warm light on the players, and little in the hall
-  const aim=(l,x,y,h)=>{l.target.position.copy(spot(x,y,h));scene.add(l,l.target);return l};
+  const aim=(l,x,y,h)=>{l.target.position.copy(spot(x,y,h));room.add(l,l.target);return l};
   const key=aim(new T.SpotLight('#ffe6c4',1020,46,.62,.7,2),0,4.8,0);key.position.copy(spot(-5,-6.5,15.2));
   key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.near=6;key.shadow.camera.far=32;key.shadow.bias=-.0004;key.shadow.normalBias=.025;key.shadow.radius=3;
   const fill=aim(new T.SpotLight('#ffdcb4',430,46,.7,.8,2),1,5,0);fill.position.copy(spot(9,-5,14.5));
   const rim=aim(new T.SpotLight('#ffe2bd',620,40,.8,.8,2),0,4,0);rim.position.copy(spot(2,13.2,14.5));
   const organ=aim(new T.SpotLight('#ffc48a',300,30,.6,.9,2),0,14.5,7);organ.position.copy(spot(0,5,1.4));
-  for(const y of [-6,-20]){const l=new T.PointLight('#ffc88e',120,34,1.9);l.position.copy(spot(0,y,12.5));scene.add(l)}
-  scene.add(new T.HemisphereLight('#ffdcb0','#3a2418',.34));
+  for(const y of [-6,-20]){const l=new T.PointLight('#ffc88e',120,34,1.9);l.position.copy(spot(0,y,12.5));room.add(l)}
+  room.add(new T.HemisphereLight('#ffdcb0','#3a2418',.34));
+  return room;
 }
-// People in the stalls and balconies, in the half dark
-function audience(room){
-  const r=chance(41),places=[];
-  for(let y=-4.1;y>-27.5;y-=1.02)for(let x=-10.6;x<=10.7;x+=.62){
-    if(Math.abs(x)<.75||Math.abs(Math.abs(x)-7.1)<.35)continue;
-    places.push([x+(Math.round(y)%2?.14:-.14),y,HALL.floor+Math.max(0,-y-12)*.035,0]);
-  }
-  for(const side of [-1,1])for(let y=5.6;y>-23;y-=.68)for(const [k,x] of [12.0,12.95].entries())places.push([side*x,y,4.75+k*.28,-side*(1.25-(y<0?.45:0))]);
-  for(let row=0;row<4;row++)for(let x=-10.8;x<11;x+=.62)places.push([x,HALL.far+4.4-row*1.0,4.75+row*.3,0]);
+// People on these places, given as x, y, height and which way they turn, in the half dark
+function crowd(room,places,seats,velvet){
+  const r=chance(41);
   // Leave the seats of the listener free.
-  for(const s of Object.values(SEATS))for(const at of [s.at,s.close])for(let i=places.length-1;i>=0;i--){
+  for(const s of Object.values(seats))for(const at of [s.at,s.close])for(let i=places.length-1;i>=0;i--){
     const [x,y,h]=places[i];if(Math.hypot(x-at[0],y-at[1])<.5&&Math.abs(h+1.3-at[2])<.9)places.splice(i,1);
   }
-  const cloth=new T.MeshStandardMaterial({roughness:.95,side:T.DoubleSide}),skin=new T.MeshStandardMaterial({roughness:.8,vertexColors:true}),plush=new T.MeshStandardMaterial({color:'#7a2a25',roughness:.9});
+  const cloth=new T.MeshStandardMaterial({roughness:.95,side:T.DoubleSide}),skin=new T.MeshStandardMaterial({roughness:.8,vertexColors:true}),plush=new T.MeshStandardMaterial({color:velvet,roughness:.9});
   const seat=merge(tint('#fff',box(.54,.12,.5,0,.42,0),box(.54,.62,.1,0,.72,-.27),box(.05,.3,.4,-.28,.5,0),box(.05,.3,.4,.28,.5,0)));
   const person=merge(tint('#fff',turned([[0,.42],[.19,.44],[.17,.6],[.16,.78],[.2,.96],[.17,1.05],[.06,1.11],[0,1.12]],12).applyMatrix4(new T.Matrix4().makeScale(1.08,1,.68)),limb(V(.1,.52,.05),V(.1,.52,.46),.085,.07,8),limb(V(-.1,.52,.05),V(-.1,.52,.46),.085,.07,8)));
   const head=merge([...tint('#fff',ball(.1,0,1.25,.01,.86,1.14,1,14,10),ball(.014,0,1.232,.110,1,1.2,1,6,5)),...tint('#1a100c',...[1,-1].map(s=>ball(.0115,s*.034,1.257,.096,1,1.25,.7,6,5))),...tint('#8a4a40',ball(.012,0,1.196,.095,1.9,.4,.6,6,4))]),hair=merge(tint('#fff',new T.SphereGeometry(.118,14,9,0,6.2832,0,1.72).rotateX(-.45).translate(0,1.262,.001)));

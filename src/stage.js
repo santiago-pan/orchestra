@@ -1,4 +1,4 @@
-// The stage, shared by the player and the library. Every dot is a seat, placed where its player is heard.
+// The stage seen from above, shared by the player and the library. Every dot is a seat, placed where its player is heard.
 // y runs away from the audience.
 function color(name){
   if(name==='Audience')return '#aaa098';
@@ -13,24 +13,20 @@ const LABELS={'Violins':[-6.6,-.65],'Violins II':[-5.1,6.0],'Violas':[5.2,6.0],'
   'Violin I':[-3.75,-.95],'Violin II':[-1.7,-1.62],'Viola':[1.6,-1.62],'Cello':[3.5,-.95]};
 // Names of neighbours that would touch
 const ASIDE={Flute:-1,Clarinet:-1.2,Oboe:1,Bassoon:1.3};
-// desks have name, notes, tone, on and value (0 to 100). Set small for the small room.
+// desks have name, notes, tone, on and value (0 to 100). The platform and the hall are those of plans.js.
+const LOW=-6.3;
 function makeStage(platform,info,desks){
-  const seats=[],crowd=[],wide=info.scale??1,api={small:false,draw,find};
+  const seats=[],plan=PLANS[info.house||'hall'](),crowd=[],api={draw,find};
+  // A chamber group is seen from closer by.
+  const closer=(info.scale??1)<1?2.1:1;
   let view={};
   for(const [name,voice,x,y] of info.seats){
     const d=desks.find(d=>d.name===name);
     if(d)seats.push({d,voice,x,y,size:name==='Piano'?.4:.23,glow:0,pulse:0,last:-1});
   }
   for(const d of desks)d.longest=Math.max(...d.notes.map(n=>n[1]-n[0]));
-  // Four curved rows of audience in front of the stage. The small room has a few chairs from the front two.
-  for(let row=0;row<4;row++){
-    const count=26+row*2;
-    for(let i=0;i<count;i++){
-      const a=(i+.5)/count*2-1;
-      if(Math.abs(a)<.035)continue;
-      crowd.push({x:a*(9.6+row*.35),y:-2.6-row*.72-.9*(1-a*a),seed:(row*97+i*57)%101/101,close:row<2&&Math.abs(a)<.55});
-    }
-  }
+  // The nearest rows of the stalls and the boxes. The balconies are left out.
+  plan.people.forEach(([x,y,h],i)=>{if(h<2&&y>LOW-.2)crowd.push({x,y,seed:i*57%101/101})});
   function find(e){
     const r=platform.getBoundingClientRect();
     const x=(e.clientX-r.left-view.x)/view.s,y=(view.y-(e.clientY-r.top))/(view.s*view.tilt);
@@ -43,25 +39,28 @@ function makeStage(platform,info,desks){
     if(platform.width!==Math.round(w*ratio)||platform.height!==Math.round(h*ratio)){
       platform.width=Math.round(w*ratio);platform.height=Math.round(h*ratio);
     }
-    // wide shrinks the platform and the audience around a chamber group.
-    const g=platform.getContext('2d'),tilt=.82,s=Math.min(w/20.5,h/((12.9+6.2)*tilt))/wide,u=s*(wide<1?.75:1);
-    view={s,tilt,x:w/2,y:h-6.0*s*wide*tilt};
+    const g=platform.getContext('2d'),tilt=.82,low=closer>1?-4.5:LOW,s=Math.min(w/(2*plan.half),h/((plan.top-LOW)*tilt))*closer,u=s*(closer>1?.75:1);
+    view={s,tilt,x:w/2,y:h+low*s*tilt};
     const X=x=>view.x+x*s,Y=y=>view.y-y*s*tilt;
+    const path=(points,shut)=>{g.beginPath();points.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](X(x),Y(y)));if(shut)g.closePath()};
     g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h);
-    // The platform and its shell
-    const A=x=>X(x*wide),B=y=>Y(y*wide);
-    g.beginPath();
-    if(api.small){
-      // Straight walls close around the players.
-      g.moveTo(A(-9.3),B(-1.5));g.lineTo(A(-9.3),B(11.6));g.quadraticCurveTo(A(-9.3),B(12.7),A(-8),B(12.7));
-      g.lineTo(A(8),B(12.7));g.quadraticCurveTo(A(9.3),B(12.7),A(9.3),B(11.6));g.lineTo(A(9.3),B(-1.5));g.closePath();
-    }else{
-      g.moveTo(A(-9.6),B(-1.35));g.lineTo(A(-9.2),B(5));g.quadraticCurveTo(A(-8.2),B(12.7),A(0),B(12.8));
-      g.quadraticCurveTo(A(8.2),B(12.7),A(9.2),B(5));g.lineTo(A(9.6),B(-1.35));g.quadraticCurveTo(A(0),B(-2.3),A(-9.6),B(-1.35));
+    // The platform, lighter with every step, the organ behind it and the walls of the hall
+    g.lineWidth=1;g.lineJoin='round';
+    path(plan.floor,true);
+    const wood=g.createRadialGradient(X(0),Y(4),0,X(0),Y(4),13*s);
+    wood.addColorStop(0,'#5a3f2a70');wood.addColorStop(1,'#38281d60');g.fillStyle=wood;g.fill();g.strokeStyle='#ffffff1c';g.stroke();
+    g.save();g.clip();
+    for(const line of plan.steps){
+      path([...line,[line.at(-1)[0],plan.top+1],[line[0][0],plan.top+1]],true);g.fillStyle='#ffd9a80a';g.fill();
+      path(line);g.strokeStyle='#ffe2bd30';g.stroke();
     }
-    const floor=g.createRadialGradient(A(0),B(4),0,A(0),B(4),11*s*wide);
-    floor.addColorStop(0,api.small?'#5a3f2a80':'#3d2c2070');floor.addColorStop(1,api.small?'#3a291d70':'#241c1650');
-    g.fillStyle=floor;g.fill();g.strokeStyle='#ffffff1c';g.lineWidth=1;g.stroke();
+    g.restore();
+    const [side,front,back]=plan.organ;
+    path([[-side,back],[-side,front],[side,front],[side,back]],true);g.fillStyle='#1d1613';g.fill();g.strokeStyle='#fac7864d';g.stroke();
+    g.strokeStyle='#fac78638';g.beginPath();for(let x=-side+.3;x<side-.1;x+=.3){g.moveTo(X(x),Y(front+.25));g.lineTo(X(x),Y(back-.15))}g.stroke();
+    for(const line of plan.walls){path(line);g.strokeStyle='#ffffff30';g.stroke()}
+    for(const line of plan.gilt){path(line);g.strokeStyle='#fac78670';g.stroke()}
+    g.fillStyle='#d8a54ab0';for(const [x,y] of plan.dots){g.beginPath();g.arc(X(x),Y(y),Math.max(1.6,s*.13),0,7);g.fill()}
     // Which voices are playing now, and when each last began a note
     for(const d of desks){
       d.sounding=new Map();
@@ -92,12 +91,12 @@ function makeStage(platform,info,desks){
       if(p.glow>.25){g.globalAlpha=Math.min(.75,p.glow*.8*(.5+p.pulse));g.fillStyle='#fff8ea';g.beginPath();g.arc(X(p.x),Y(p.y),u*p.size*.43,0,7);g.fill()}
     }
     // Names
-    g.textAlign='center';g.textBaseline='middle';g.font='500 '+Math.max(9.5,Math.min(12,s*wide*.45))+'px -apple-system,BlinkMacSystemFont,Arial,sans-serif';
+    g.textAlign='center';g.textBaseline='middle';g.font='500 '+Math.max(9.5,Math.min(12,s/closer*.45))+'px -apple-system,BlinkMacSystemFont,Arial,sans-serif';
     for(const d of desks){
       const mine=seats.filter(p=>p.d===d);
       if(!mine.length)continue;
-      const middle=mine.reduce((a,p)=>a+p.x,0)/mine.length,aside=wide===1&&ASIDE[d.name];
-      const [x,y]=info.names?.[d.name]||wide===1&&LABELS[d.name]||[aside?Math.sign(aside)*Math.max(Math.abs(middle),Math.abs(aside)):middle,Math.min(...mine.map(p=>p.y))-mine[0].size-.32];
+      const middle=mine.reduce((a,p)=>a+p.x,0)/mine.length,aside=closer===1&&ASIDE[d.name];
+      const [x,y]=info.names?.[d.name]||closer===1&&(plan.names?.[d.name]||LABELS[d.name])||[aside?Math.sign(aside)*Math.max(Math.abs(middle),Math.abs(aside)):middle,Math.min(...mine.map(p=>p.y))-mine[0].size-.32];
       g.globalAlpha=d.on?.8:.3;g.fillStyle='#d6cabd';g.fillText(d.name,X(x),Y(y));
     }
     // The conductor walks to the podium, then beats time.
@@ -110,17 +109,22 @@ function makeStage(platform,info,desks){
       g.globalAlpha=.95;g.fillStyle='#fac786';g.beginPath();g.arc(X(x),Y(y),s*(.27+.10*beat),0,7);g.fill();
       g.globalAlpha=.25+.6*beat;g.strokeStyle='#fac786';g.lineWidth=1.5;g.beginPath();g.arc(X(x),Y(y),s*(.45+.28*beat),0,7);g.stroke();
     }
-    const people=api.small?null:desks.find(d=>d.crowd);
+    const people=desks.find(d=>d.crowd);
     {
       const now=people&&people.notes.find(([a,b])=>a<=t&&b>t),clap=people&&people.on&&now&&now[3]>60?people.value/100:0,step=Math.floor(t*9);
       for(const c of crowd){
-        if(api.small&&!c.close)continue;
         const flick=clap?Math.abs(Math.sin((c.seed*91+step)*(12.9+c.seed*7)))**2*clap:0;
         g.globalAlpha=(!people||people.on?.2:.09)+.75*flick;g.fillStyle=flick>.5?'#f3e2c8':'#aaa098';
-        g.beginPath();g.arc(A(c.x),B(c.y),s*wide*(.13+.06*flick),0,7);g.fill();
+        g.beginPath();g.arc(X(c.x),Y(c.y),s*(.13+.06*flick),0,7);g.fill();
       }
     }
     g.globalAlpha=1;
+    // The hall goes on beyond the picture, so let it fade there.
+    g.globalCompositeOperation='destination-in';
+    const fade=g.createLinearGradient(0,0,0,h);fade.addColorStop(0,closer>1?'#0000':'#000');fade.addColorStop(.14,'#000');fade.addColorStop(.88,'#000');fade.addColorStop(1,'#0003');
+    g.fillStyle=fade;g.fillRect(0,0,w,h);
+    if(closer>1){const sides=g.createLinearGradient(0,0,w,0);for(const [at,c] of [[0,'#0000'],[.18,'#000'],[.82,'#000'],[1,'#0000']])sides.addColorStop(at,c);g.fillStyle=sides;g.fillRect(0,0,w,h)}
+    g.globalCompositeOperation='source-over';
   }
   return api;
 }

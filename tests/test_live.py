@@ -7,8 +7,9 @@ import shutil
 import subprocess
 import unittest
 import library
-from src.hall import LISTENER
-from src.places import PLACES
+from src import hall
+from src.halls import HOUSES
+from src.places import PLACES, place
 from src.score import ROOT
 
 THREE = 'exxddbKNneFQQuKzdPg1ZtjHFGaXr4/etFWLD7UopYU='  # Published with three 0.159.0
@@ -23,8 +24,8 @@ class LiveTests(unittest.TestCase):
     @unittest.skipUnless((ROOT/'Orchestra.html').exists(),'Run library.py')
     def test_page_holds_the_current_live_view(self):
         page = (ROOT/'Orchestra.html').read_text()
-        for name in library.LIVE:
-            self.assertIn((ROOT/'src/live'/(name+'.js')).read_text(),page,'Run library.py')
+        for name in ['plans','stage',*('live/'+n for n in library.LIVE)]:
+            self.assertIn((ROOT/'src'/(name+'.js')).read_text(),page,'Run library.py')
         self.assertNotRegex(page,r'(src|href)="https?:')
 
     @unittest.skipUnless(READY,'Needs node and the library')
@@ -33,11 +34,18 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(run.returncode,0,run.stderr[-2000:])
         found = json.loads(run.stdout)
         # What is seen from a seat must match what was recorded there.
-        self.assertEqual(list(found['seats']),['seat',*PLACES])
-        self.assertEqual(tuple(found['seats']['seat']['at']),LISTENER)
-        for name,p in PLACES.items():
-            here = found['seats'][name]
-            self.assertEqual((tuple(here['at']),tuple(here['look'][:2]),tuple(here['close']),tuple(here['closeLook'][:2])),(p.at,p.look,p.close,p.close_look))
+        self.assertEqual(list(found['halls']),list(HOUSES))
+        self.addCleanup(hall.enter)
+        for house,shown in found['halls'].items():
+            hall.enter(house)
+            seats = shown['seats']
+            # So must the walls: an echo comes from where they are drawn.
+            self.assertEqual({k:v for k,v in shown['walls'].items() if k!='floor'},{k:v for k,v in hall.WALLS.items() if k!='floor'})
+            self.assertEqual(list(seats),['seat',*PLACES])
+            self.assertEqual(tuple(seats['seat']['at']),hall.LISTENER)
+            for name in PLACES:
+                here = seats[name]
+                self.assertEqual(((tuple(here['at']),tuple(here['look'][:2])),(tuple(here['close']),tuple(here['closeLook'][:2]))),(place(name,False),place(name,True)),(house,name))
         for name,s in found['shapes'].items():
             with self.subTest(name):
                 self.assertEqual(s['bad'],0)
@@ -53,6 +61,7 @@ class LiveTests(unittest.TestCase):
         for name,song in found['songs'].items():
             with self.subTest(name):
                 self.assertEqual(song['players'],song['seats'])
+                self.assertEqual(song['off'],[],'Not on the stage seen from above')
                 self.assertEqual((song['bad'],song['offbow']),(0,0))
                 near = min(5,song['players'])
                 self.assertEqual(song['near']['heads'],[song['people']-near,near])

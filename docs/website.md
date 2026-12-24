@@ -1,14 +1,14 @@
 # The page
 
-`Orchestra.html` holds every song in [library.json](../library.json), in both rooms. It opens from a web server or straight from the disk, with the `library` folder beside it. For the sound itself see [engine.md](engine.md).
+`Orchestra.html` holds every song in [library.json](../library.json). It opens from a web server or straight from the disk, with the `library` folder beside it. For the sound itself see [engine.md](engine.md).
 
 ## Add a song
 
-1. Render it twice, once with `--hall`: `.venv/bin/python render.py song.mid --player --out previews/Song` and `.venv/bin/python render.py song.mid --player --hall --out previews/Song-Hall`. A score in [scores](../scores) works the same way.
-2. Add an entry to [library.json](../library.json) with an id, title, composer, a short line about it, a group, and the two folders. `starts` is only for a hall version with something before the music, such as tuning.
-3. Run `.venv/bin/python library.py`, or `.venv/bin/python library.py the-id` for that song alone. It stops if the two rooms do not hold the same performance.
+1. Render it in the hall: `.venv/bin/python render.py song.mid --player --hall --out previews/Song-Hall`. A score in [scores](../scores) works the same way. A piece at home in a real hall is named in `HOMES` in [repertoire.py](../scores/repertoire.py), and the page then shows that hall, its stage and its city.
+2. Add an entry to [library.json](../library.json) with an id, title, composer, a short line about it, a group, and the folder. `audio` names another recording in it, such as one with an audience.
+3. Run `.venv/bin/python library.py`, or `.venv/bin/python library.py the-id` for that song alone.
 
-From an engraved score (MusicXML, .mxl) step 1 is shorter. Put the file in [scores/source](../scores/source) and add a piece to [scores/repertoire.py](../scores/repertoire.py): the file, the tempo at a few bars, the conductor's beat, chapters and credits. Then `.venv/bin/python -m scores.repertoire the-id` renders both rooms, in about a minute. Repeats, first and second endings, fermatas, dynamics, bowing, trills and transposing instruments are read from the score. A piece can also say who leads and where, how long each fermata lasts, and correct a mistake in the transcription. [scores/engraved.py](../scores/engraved.py) explains every choice.
+From an engraved score (MusicXML, .mxl) step 1 is shorter. Put the file in [scores/source](../scores/source) and add a piece to [scores/repertoire.py](../scores/repertoire.py): the file, the tempo at a few bars, the conductor's beat, chapters and credits. Then `.venv/bin/python -m scores.repertoire the-id` renders it. Repeats, first and second endings, fermatas, dynamics, bowing, trills and transposing instruments are read from the score. A piece can also say who leads and where, how long each fermata lasts, and correct a mistake in the transcription. [scores/engraved.py](../scores/engraved.py) explains every choice.
 
 Mutopia publishes LilyPond files instead. [src/lilypond.py](../src/lilypond.py) reads their plain notation into the same form and checks every bar line, and [scores/summer.py](../scores/summer.py) shows what a piece may add: a double bass, a harpsichord and dynamics that the edition leaves out. A `Solo violin` stands beside the conductor, and `ensemble='strings'` seats a small string orchestra instead of the full sections.
 

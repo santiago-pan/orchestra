@@ -25,10 +25,10 @@
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
 </p>
 
-- **A full orchestra.** Up to 68 players on stage. Every wind and brass player has a chair, timing and tuning of their own, and each string section is built from several independent groups, so it sounds like many people and not like one violin made louder.
+- **A full orchestra.** Up to 72 players on stage. Every wind and brass player has a chair, timing and tuning of their own, and each string section is built from several independent groups, so it sounds like many people and not like one violin made louder.
 - **A real sense of place.** Change your seat and both the view and the sound move there, without missing a beat.
 - **Players who play.** Bows, fingers and breaths follow the music. The musicians blink, read their parts and look up at the conductor.
-- **A small room too.** Switch between the concert hall and a drier, closer room at any moment.
+- **A plan of the stage.** Switch to Stage to see the real platform from above, with a light for every player.
 - **A night out.** For the finale of Beethoven's Fifth the orchestra tunes, the conductor walks on to applause, and then the music begins.
 
 ## Choose your seat
@@ -46,6 +46,14 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | ![An oboist, with bassoons and brass behind](docs/images/near-oboe.jpg) | ![The first violins with their bows in the air](docs/images/near-violins.jpg) | ![The conductor in front of the audience](docs/images/near-conductor.jpg) |
 |:---:|:---:|:---:|
 
+## A night in Vienna
+
+Brahms plays at home. His Third Symphony was first heard in the Golden Hall of the **Musikverein in Vienna** in 1883, and here it is played in a model of that hall.
+
+[![The orchestra in a golden hall with caryatids along both sides, seen from the balcony](docs/images/vienna.jpg)](https://orchestra.pancarneiro.com/brahms-3)
+
+It has the real length, width and height, and its echo lasts as long as the one measured there with an audience, from the bass to the top. The caryatids, boxes, steps and organ stand where the plan of the house has them. It is modelled on the hall and not recorded in it, and the Musikverein has no part in it. [How it was made](docs/engine.md#the-concert-hall).
+
 ## The programme
 
 | | Piece | On stage | Hall |
@@ -53,7 +61,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Beethoven** | Symphony No. 5, first movement, complete with its repeat | 63 | 6:37 |
 | **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert | 68 | 4:57 |
 | **Beethoven** | Symphony No. 7, Allegretto, complete | 63 | 8:20 |
-| **Brahms** | Symphony No. 3, Poco allegretto, complete | 60 | 6:05 |
+| **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna](#a-night-in-vienna) | 60 | 6:05 |
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
 | **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
 | **Grieg** | *Morning Mood* from *Peer Gynt*, complete | 65 | 3:52 |
@@ -74,8 +82,7 @@ Every piece has its own address, such as [orchestra.pancarneiro.com/summer](http
 | <kbd>Space</kbd> | Play or pause |
 | <kbd>←</kbd> / <kbd>→</kbd> | Move five seconds back or forward |
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Previous or next song |
-| <kbd>A</kbd> / <kbd>B</kbd> | Small room / Concert hall |
-| <kbd>L</kbd> | Switch between Live and Stage, the plan of dots |
+| <kbd>L</kbd> | Switch between Live and Stage, the plan from above |
 | <kbd>F</kbd> | Full screen |
 
 In the hall, drag to look around, scroll or pinch to zoom, and click a player to go to them.
@@ -83,7 +90,7 @@ In the hall, drag to look around, scroll or pinch to zoom, and click a player to
 </details>
 
 <p align="center">
-  <img src="docs/images/stage.jpg" width="640" alt="The Stage view: a plan of the orchestra where each dot lights up as its player plays">
+  <img src="docs/images/stage.jpg" width="640" alt="The Stage view: a plan of the hall's own platform where each dot lights up as its player plays">
   &nbsp;
   <img src="docs/images/phone.jpg" width="176" alt="Orchestra on a phone, seen from the podium">
 </p>
@@ -96,7 +103,7 @@ flowchart LR
   samples["Recordings of soloists<br/>and small groups"] --> players
   perform --> players["Players<br/>soloists and sections"]
   players --> hall["Hall<br/>distance, echoes, reverb"]
-  hall --> seats["Five seats<br/>and a small room"]
+  hall --> seats["Five seats"]
   perform --> live["3D hall<br/>bows, fingers, breaths"]
   seats --> page["Web page"]
   live --> page
@@ -104,7 +111,7 @@ flowchart LR
 
 1. **Reading.** Engraved scores are read with their slurs, dots, dynamics, repeats, trills and fermatas. A short file for each piece adds what a conductor would: tempo, balance and who leads.
 2. **Playing.** The engine draws on about 1,800 recordings of single notes and strokes, plus 571 notes found inside recorded wind scales. Long string notes move between a quiet and a loud recording, so a section grows brighter as it grows louder. Repeated notes alternate between takes where there are several, so they don't sound like copies.
-3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high.
+3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high, or in Vienna's.
 4. **Showing.** The hall, instruments, faces, hair and concert dress are all shaped in code with [three.js](https://threejs.org), without a single downloaded model. The bows, fingers and breaths all come from the notes.
 
 The sound is rendered ahead of time in Python with NumPy and SciPy. The page itself is plain HTML and JavaScript with no build tools, and also opens straight from the disk.
@@ -123,7 +130,7 @@ python3.10 -m venv .venv
 .venv/bin/python fetch.py
 ```
 
-Render the opening of Beethoven's Fifth in both rooms, then build the page:
+Render the opening of Beethoven's Fifth, then build the page:
 
 ```sh
 .venv/bin/python -m scores.repertoire fate

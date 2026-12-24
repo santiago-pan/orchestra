@@ -13,6 +13,7 @@ from scipy import signal
 import soundfile as sf
 from . import players, sections
 from .audio import RATE, dry, source
+from .halls import HOUSES, USUAL
 from .score import DESKS, WINDS
 
 # Seats in each row of a string section from the front, and the slice of the arc it fills in degrees.
@@ -58,17 +59,52 @@ def position(desk, voice):
     """The middle of a group, or the chair of a single player."""
     return tuple(np.mean([(s.x,s.y) for s in seating() if s.desk==desk and s.voice==voice],axis=0))
 
-# A shoebox hall like the famous old ones: 28 m wide, 17 m high, with the back wall behind the timpani.
-# Move LISTENER back, or lower REACH, for a more distant orchestra. The first take used (0,-8,4.2) and 13.5.
-LISTENER = (0,-5.5,3.6)
-WALLS = dict(left=-14,right=14,floor=0,ceiling=17,back=14.5,far=-29)
-# Beyond this distance the hall is louder than the player.
-REACH = 17
+# The hall the orchestra plays in now. halls.py describes them all.
+HOUSE = USUAL
+LISTENER,WALLS,REACH = HOUSES[HOUSE].listener,HOUSES[HOUSE].walls,HOUSES[HOUSE].reach
 ROOM = Path('/Library/Audio/Impulse Responses/Apple/01 Large Spaces/02 Halls/03.9s Prince Hall One-OST.SDIR')
+
+def enter(house=USUAL):
+    """Play in another hall from here on. Every process that makes sound has to enter by itself."""
+    global HOUSE,LISTENER,WALLS,REACH
+    if house==HOUSE:
+        return
+    HOUSE,h = house,HOUSES[house]
+    LISTENER,WALLS,REACH = h.listener,h.walls,h.reach
+    tail.cache_clear()
+    response.cache_clear()
+
+OCTAVES = (125,250,500,1000,2000,4000)
+
+def lasting(x, seconds):
+    """The same echo made to last this long in each of OCTAVES, and as strong in each as it would be in a real room."""
+    # An octave below and above, the bass lasts as long and the air takes the top.
+    centres = (62.5,*OCTAVES,8000)
+    wanted = (seconds[0],*seconds,seconds[-1]*.68)
+    n = len(x)
+    spectrum = np.fft.rfft(x,2*n,axis=0)
+    octave = np.log2(np.maximum(np.fft.rfftfreq(2*n,1/RATE),1)/centres[0])
+    t = np.arange(n)/RATE
+    out = 0
+    for i,(hz,want) in enumerate(zip(centres,wanted)):
+        # Neighbouring bands fade into each other and add up to the whole.
+        near = np.clip(octave,0,len(centres)-1)-i
+        share = np.where(np.abs(near)<1,np.cos(np.pi/2*np.clip(near,-1,1))**2,0)
+        band = np.fft.irfft(spectrum*share[:,None],axis=0)[:n]
+        left = np.cumsum(np.sum(band**2,axis=1)[::-1])[::-1]
+        db = 10*np.log10(left/left[0]+1e-15)
+        a,b = np.argmax(db<-5),np.argmax(db<-30)
+        now = -60/np.polyfit(t[a:b],db[a:b],1)[0]
+        band = band*np.exp(-6.91*t*(1/want-1/now))[:,None]
+        # Echo that lasts longer builds up louder. Instruments send less of their highest notes to the sides, and so to the room.
+        power = want/seconds[3]*10**(-max(0,np.log2(hz/1000))*1.5/10)*hz
+        out = out+band*np.sqrt(power/np.sum(band**2))
+    return out
 
 @lru_cache
 def tail():
     """Late reverberation, about two seconds. Uses the installed Apple hall when there is one."""
+    seconds = HOUSES[HOUSE].decay
     n = round(3.4*RATE)
     if ROOM.is_file():
         x,sr = sf.read(ROOM,always_2d=True)
@@ -85,8 +121,11 @@ def tail():
     t = np.arange(n)/RATE
     # The first reflections are worked out for each seat below. Air and an audience soften the top.
     x = x*np.sin(np.pi/2*np.clip((t-.022)/.055,0,1))[:,None]
-    body = signal.sosfiltfilt(signal.butter(2,2600,fs=RATE,output='sos'),x,axis=0)
-    x = body+(x-body)*(.75*np.exp(-t/.7))[:,None]
+    if seconds:
+        x = lasting(x,seconds)
+    else:
+        body = signal.sosfiltfilt(signal.butter(2,2600,fs=RATE,output='sos'),x,axis=0)
+        x = body+(x-body)*(.75*np.exp(-t/.7))[:,None]
     x = signal.sosfilt(signal.butter(2,45,'high',fs=RATE,output='sos'),x,axis=0)
     x[-RATE//4:] *= np.linspace(1,0,RATE//4)[:,None]
     return x/np.sqrt(np.mean(np.sum(x**2,axis=0)))
@@ -263,10 +302,11 @@ def carry(desk, at):
     return 10*np.log10(direct+np.mean(np.sum(impulse.astype('d')**2,axis=0)))
 
 def trim(desk, at):
+    asked = HOUSES[HOUSE].balance.get(desk,0)
     if desk in GROUPS:
-        return TRIM[desk]
+        return TRIM[desk]+asked
     usual = (CHAIRS.get(desk) or CHAIRS_MORE[desk])[0]
-    return TRIM.get(desk,0)+carry(desk,usual)-carry(desk,at)
+    return TRIM.get(desk,0)+asked+carry(desk,usual)-carry(desk,at)
 
 def heard(x):
     """Level with little weight on the deep bass, as the ear has it."""
@@ -317,8 +357,10 @@ def who(desk, note, divided=False):
     """Which dots light up for a note. -1 is everyone at the desk."""
     return note.player if desk in WINDS or divided and desk in DIVIDED else -1
 
-def quiet_threads():
+def quiet_threads(house=USUAL):
+    """How a process that makes sound begins."""
     os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
+    enter(house)
 
 def voice_job(task):
     kind,*rest = task
@@ -351,7 +393,7 @@ def render(parts, frames, shapes={}, recordings={}, piano=None, divided=False, s
                 mine = [n for n in notes if not (desk in WINDS or apart) or n.player==voice]
                 tasks.append((desk,('played',desk,voice,mine,frames,shapes.get(desk),at,piano,count,theirs,store)))
     stems = {}
-    with ProcessPoolExecutor(7,initializer=quiet_threads) as pool:
+    with ProcessPoolExecutor(7,initializer=quiet_threads,initargs=(HOUSE,)) as pool:
         for (desk,_),x in zip(tasks,pool.map(voice_job,[t for _,t in tasks])):
             stems[desk] = stems[desk]+x if desk in stems else x
     return stems
@@ -385,6 +427,10 @@ def beats(mid, first=None):
 def stage(parts, times, divided=False, ensemble=None):
     """What the player draws."""
     small = chamber(parts)
-    return dict(seats=[[s.desk,s.voice,s.x,s.y] for s in seats(parts,divided,ensemble)],scale=.5 if small else 1,
+    taken,depth = seats(parts,divided,ensemble),HOUSES[HOUSE].depth
+    if depth and max(s.y for s in taken)>depth:
+        raise ValueError('The stage of '+HOUSES[HOUSE].title+' is too shallow for '+', '.join(sorted({s.desk for s in taken if s.y>depth})))
+    return dict(seats=[[s.desk,s.voice,s.x,s.y] for s in taken],scale=.5 if small else 1,
         beats=[] if small else times,conductor=None if small else [0,.95] if 'Piano' in parts else [0,-.35],
-        **(dict(names=DIVIDED_NAMES) if divided else dict(names=ENSEMBLE_NAMES[ensemble]) if ensemble else {}))
+        **(dict(names=DIVIDED_NAMES) if divided else dict(names=ENSEMBLE_NAMES[ensemble]) if ensemble else {}),
+        **({} if HOUSE==USUAL else dict(house=HOUSE)))

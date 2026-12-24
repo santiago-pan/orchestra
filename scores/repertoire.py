@@ -1,4 +1,4 @@
-"""Well-known pieces from engraved scores. Run one in both rooms with python -m scores.repertoire fate.
+"""Well-known pieces from engraved scores. Run one with python -m scores.repertoire fate.
 
 The scores are in scores/source, from OpenScore Orchestra (CC0) unless a piece says otherwise. See engraved.py for what each choice means.
 """
@@ -8,6 +8,7 @@ from pathlib import Path
 from scores.common import publish
 from scores import carmen, grieg, king, summer as vivaldi, swan, tell
 from scores.engraved import Piece
+from src.halls import HOUSES, USUAL
 from src.score import ROOT
 
 SCORE = 'Score: OpenScore Orchestra, edited by Mark Gotham and others, from {}. CC0 1.0\nhttps://github.com/MarkGotham/Hauptstimme\n'
@@ -112,23 +113,23 @@ def gallop():
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
     'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop)}
 
-def make(piece, out, concert):
+# Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
+HOMES = {'brahms-3':'vienna'}
+
+def make(piece, out, house=USUAL):
     parts,shapes = piece.score()
     publish(out,piece.title,piece.subtitle,piece.credits(),parts,piece.duration,piece.midi(parts,shapes),piece.chapters(),
-            piece.balance,shapes,lossless=False,concert=concert,beats=piece.beats(),divided=piece.divided,ensemble=piece.ensemble)
+            piece.balance,shapes,lossless=False,concert=True,beats=piece.beats(),divided=piece.divided,ensemble=piece.ensemble,house=house)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('piece',choices=PIECES)
-    parser.add_argument('--only',choices=['room','hall'],help='Render one of the two rooms')
-    parser.add_argument('--out',type=Path,help='Folder of the small room version. The hall is put beside it, with -Hall in its name')
+    parser.add_argument('--house',choices=HOUSES,help='The hall to play in. Each piece has one of its own')
+    parser.add_argument('--out',type=Path,help='An unused folder. Usually previews/, the piece and its hall')
     args = parser.parse_args()
     folder,build = PIECES[args.piece]
-    room = args.out or ROOT/'previews'/folder
-    outs = [(o,c) for o,c,name in ((room,False,'room'),(room.with_name(room.name+'-Hall'),True,'hall')) if args.only in (None,name)]
-    for out,_ in outs:
-        if out.exists():
-            parser.error(f'{out} exists. Choose an unused --out folder to preserve previous renders.')
-    piece = build()
-    for out,concert in outs:
-        make(piece,out,concert)
+    house = args.house or HOMES.get(args.piece,USUAL)
+    out = args.out or ROOT/'previews'/f'{folder}-{house.title()}'
+    if out.exists():
+        parser.error(f'{out} exists. Choose an unused --out folder to preserve previous renders.')
+    make(build(),out,house)

@@ -73,26 +73,30 @@ def build():
     page = (ROOT/'Orchestra.html').read_text()
     listed = re.search(r'(<script id="songs"[^>]*>)(.*?)(</script>)',page,re.S)
     songs = json.loads(listed[2])
+    heard = set()
     for entry in songs:
         name = f"library/songs/{entry['id']}.js"
         data = json.loads((ROOT/name).read_text()[len('deliver('):-3])
-        for room in data['rooms'].values():
-            del room['mixer']
+        del data['mixer']
         if 'CC BY-SA 3.0' in data['credits'].split('\n')[0]:
             data['credits'] = AUDIENCE+data['credits']
         text = f"deliver({json.dumps(data,separators=(',',':'),ensure_ascii=False)});\n".encode()
         version = hashlib.sha256(text)
         put(OUT/name,text)
-        for path in [r['audio'] for r in data['rooms'].values()]+list(data['seats'].values()):
+        for path in data['seats'].values():
             sound = index_first((ROOT/path).read_bytes())
             version.update(sound)
             put(OUT/path,sound)
+            heard.add(OUT/path)
         entry['v'] = version.hexdigest()[:10]
     page = page.replace(listed[0],listed[1]+json.dumps(songs,ensure_ascii=False).replace('<','\\u003c')+listed[3])
     page,mixers = re.subn(r'<a id="mixer".*?</a>','',page)
     if mixers!=1 or page.count('<!--WEB-->')!=1:
         sys.exit('Orchestra.html is not as expected. Run library.py first.')
     put(OUT/'index.html',page.replace('<!--WEB-->',head()).encode())
+    # Recordings that no song uses any more
+    for old in set((OUT/'library/audio').glob('*.m4a'))-heard:
+        old.unlink()
     # The same page at the address of each song, so that a shared link shows its name. deploy.sh serves these without .html.
     for old in (OUT/'pages').glob('*.html'):
         if old.stem not in {s['id'] for s in songs}:

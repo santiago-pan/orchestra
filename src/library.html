@@ -5,7 +5,6 @@
 <!--WEB-->
 <style>
 :root{color-scheme:dark;--paper:#f6ebd9;--gold:#fac786;--muted:#b6aaa0;--line:#ffffff16;--glow:#35251d}
-:root[data-room=room]{--glow:#4d3524}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;color:var(--paper);font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#141414;display:grid;grid-template:auto minmax(0,1fr)/330px minmax(0,1fr)}
@@ -17,9 +16,9 @@ input{cursor:pointer;accent-color:var(--gold);margin:0}
 svg{display:block}
 header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:13px 28px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:3.3px;text-transform:uppercase;font-weight:550;margin-right:auto}
-#rooms,#look{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0d0d0d70}
-#rooms button,#look button{padding:8px 18px;color:var(--muted)}
-#rooms button[aria-pressed=true],#look button[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
+#look{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#0d0d0d70}
+#look button{padding:8px 18px;color:var(--muted)}
+#look button[aria-pressed=true]{color:#24190e;background:var(--gold);font-weight:550}
 nav{grid-area:2/1;display:flex;flex-direction:column;border-right:1px solid var(--line);overflow-y:auto;padding:20px 14px 16px}
 nav>*{flex:none}
 nav h2{font:550 11px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:22px 12px 8px}
@@ -110,12 +109,11 @@ main:fullscreen{background:#0d0907}
   #volume{display:none}
   nav{border-right:0;border-top:1px solid var(--line);padding:18px 6px 30px}
 }
-@media(max-width:480px){header{position:static}#rooms,#look{flex:1 0 100%}#rooms button,#look button{flex:1}}
+@media(max-width:480px){header{position:static}}
 </style></head>
 <body>
 <header><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" stroke="#fac786" stroke-width="2.4" stroke-linecap="round"><path d="M2 14v4m5-9v14m5-18v22m5-25v28m5-23v18m5-15v12m5-8v4"/></svg>Orchestra</div>
-<div id="look" role="group" aria-label="How to see the orchestra"><button data-look="live" title="In three dimensions, in the concert hall">Live</button><button data-look="stage" title="Dots, seen from above">Stage</button></div>
-<div id="rooms" role="group" aria-label="Where the orchestra plays"><button data-room="hall">Concert hall</button><button data-room="room">Small room</button></div></header>
+<div id="look" role="group" aria-label="How to see the orchestra"><button data-look="live" title="In three dimensions, in the concert hall">Live</button><button data-look="stage" title="Dots, seen from above">Stage</button></div></header>
 <main>
 <div class="title"><div><div class="small" id="composer"></div><h1></h1><p id="about"></p></div>
 <div class="links"><a id="mixer" title="Hear and balance each instrument on its own page">Open mixer</a></div></div>
@@ -138,12 +136,12 @@ main:fullscreen{background:#0d0907}
 /*LIVE*/}</script>
 <script>
 'use strict';
-const $=s=>document.querySelector(s),songs=JSON.parse($('#songs').textContent),ROOMS=['room','hall'];
+const $=s=>document.querySelector(s),songs=JSON.parse($('#songs').textContent);
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const keep=(k,v)=>{try{localStorage.setItem('orchestra.'+k,v)}catch{}},kept=k=>{try{return localStorage.getItem('orchestra.'+k)}catch{return null}};
-// One player for each place to listen from: the small room, the best seat in the hall, and the other seats
-const sound=Object.fromEntries(['room','hall','front','podium','inside','balcony'].map(k=>[k,new Audio()])),loaded={},waiting={};
-let place=ROOMS.includes(kept('room'))?kept('room'):'hall',volume=Number(kept('volume')??1);
+// One player for each seat to listen from. The first is the best one.
+const sound=Object.fromEntries(['seat','front','podium','inside','balcony'].map(k=>[k,new Audio()])),loaded={},waiting={};
+let volume=Number(kept('volume')??1);
 // Every song has an address: /brahms-3 online, and Orchestra.html#brahms-3 from the disk. Both are understood everywhere.
 const online=!!$('link[rel=canonical]'),address=id=>online?'/'+id:'#'+id;
 function linked(){
@@ -201,7 +199,7 @@ async function open(where){
   if(a.song===mine)return a.opening;
   a.song=mine;a.pause();
   return a.opening=(async()=>{
-    const url=await source(latest(mine.id,mine.rooms[where]?.audio||mine.seats[where]));
+    const url=await source(latest(mine.id,mine.seats[where]));
     if(a.song!==mine)return;
     if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);
     a.src=url;a.preload='auto';a.load();await ready(a);
@@ -212,12 +210,9 @@ function drop(a){
   if(!flows||!a.src)return;
   a.pause();a.song=null;a.removeAttribute('src');a.load();
 }
-// ear is the recording that sounds now. The other seats belong to the live view.
-let seat='seat',ear='hall',changing=0,lead=.085;
-const wanted=to=>to==='room'?'room':look==='live'&&song?.seats?.[seat]?seat:'hall';
-const active=()=>sound[ear],room=()=>song.rooms[place];
-// The clock of the hall version runs the stage in both rooms.
-const moment=()=>active().currentTime+room().offset;
+// seat is where you sit in the live view, and ear is the recording that sounds now. The stage seen from above has the best seat.
+let seat='seat',ear='seat',changing=0,lead=.085;
+const wanted=()=>look==='live'&&song?.seats[seat]?seat:'seat',active=()=>sound[ear];
 
 function fade(a,to,seconds,then){
   clearInterval(a.fading);
@@ -249,29 +244,25 @@ function show(){
 function failed(e){if(e.name==='AbortError')return;playing=false;show();$('#message').textContent=e.message;console.error(e)}
 async function start(){
   const a=active();
-  if(a.ended||a.currentTime>=room().duration-.05)a.currentTime=0;
+  if(a.ended||a.currentTime>=song.duration-.05)a.currentTime=0;
   clearInterval(a.fading);a.volume=volume;a.muted=false;playing=true;show();
   try{await a.play()}catch(e){failed(e)}
 }
 function stop(){playing=false;for(const a of Object.values(sound)){clearInterval(a.fading);a.pause()}show()}
-function jump(t){active().currentTime=Math.max(0,Math.min(room().duration-.02,t))}
+function jump(t){active().currentTime=Math.max(0,Math.min(song.duration-.02,t))}
 
 function describe(){
-  document.documentElement.dataset.room=place;
-  for(const b of document.querySelectorAll('#rooms button'))b.setAttribute('aria-pressed',String(b.dataset.room===place));
-  for(const [i,s] of songs.entries()){s.time.textContent=time(s.durations[place]);s.button.setAttribute('aria-current',String(i===index))}
+  for(const [i,s] of songs.entries()){s.time.textContent=time(s.duration);s.button.setAttribute('aria-current',String(i===index))}
   if(!song)return;
-  stage.small=place==='room';
-  for(const d of desks)d.on=!(d.crowd&&stage.small);
   see();
-  $('#duration').textContent=time(room().duration);$('#seek').max=room().duration;if($('#mixer'))$('#mixer').href=room().mixer;
-  $('#chapters').replaceChildren(...room().chapters.map(([at,name])=>{
+  $('#duration').textContent=time(song.duration);$('#seek').max=song.duration;if($('#mixer'))$('#mixer').href=song.mixer;
+  $('#chapters').replaceChildren(...song.chapters.map(([at,name])=>{
     const b=document.createElement('button');b.textContent=b.title=name;b.at=at;b.onclick=()=>jump(at);return b;
   }));
 }
-// The live view is a concert hall, so it goes with that room. The small room has the dots.
+// The orchestra in its hall, or the plan of that stage with a dot for every player
 let look=kept('look')==='stage'?'stage':'live',live=null,opening3d=null;
-const isLive=()=>look==='live'&&place==='hall';
+const isLive=()=>look==='live';
 function kit(){
   return opening3d||=new Promise((done,fail)=>{
     const s=document.createElement('script');s.src='vendor/three/three.min.js';s.onload=()=>done();s.onerror=()=>{opening3d=null;s.remove();fail(new Error('Could not open vendor/three/three.min.js'))};document.head.append(s);
@@ -305,7 +296,7 @@ async function see(){
   }
 }
 function full(){document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen?.()}
-function watch(to){look=to;keep('look',to);hear(to==='live'?'hall':place,.4);if(!song&&to==='live')place='hall';see()}
+function watch(to){look=to;keep('look',to);hear(.4);see()}
 // For the lock screen and the keys on a keyboard or headphones
 const keys=navigator.mediaSession;
 function tell(s){if(keys&&window.MediaMetadata)keys.metadata=new MediaMetadata({title:s.title,artist:s.composer,album:'Orchestra'})}
@@ -336,46 +327,35 @@ async function choose(i,go){
     stage=makeStage($('#stage canvas'),data.stage,desks);
     $('#credit').textContent=data.credits;
     describe();
-    ear=wanted(place);
+    ear=wanted();
     for(const a of Object.values(sound))if(a!==active())drop(a);
     await open(ear);
     if(mine!==turn)return;
     active().currentTime=0;$('#play').disabled=false;
     if(go)await start();
-    // Have the other room ready, so that switching is immediate.
-    if(!flows)open(place==='hall'?'room':'hall').catch(()=>{});
     if(index<songs.length-1)fetchSong(songs[index+1].id).catch(()=>{});
   }catch(e){if(mine===turn)failed(e)}
 }
-async function move(to){
-  if(to===place)return;
-  if(!song){place=to;keep('room',to);describe();return}
-  await hear(to,.25);
-}
 // Go to a seat of the hall. The view moves at once, and the sound follows as soon as it is ready.
-function sit(name){seat=name;live.view(name);hear(place,.6)}
-// Fade over to the recording for this room and the present seat.
-async function hear(to,seconds){
-  const mine=song,order=++changing,next=wanted(to);
-  if(!mine)return;
-  if(next===ear&&to===place)return;
+function sit(name){seat=name;live.view(name);hear(.6)}
+// Fade over to the recording of the present seat.
+async function hear(seconds){
+  const mine=song,order=++changing,next=wanted();
+  if(!mine||next===ear)return;
   try{await open(next)}catch(e){return failed(e)}
   if(song!==mine||order!==changing)return;
   // While an earlier change is still loading, the one before it is what you hear.
-  const [was,from]=Object.entries(sound).find(([,b])=>b.song===mine&&!b.paused&&!b.muted&&b.volume>.01)||[ear,active()];
-  const before=song.rooms[was==='room'?'room':'hall'].offset,at=from.currentTime+before;
-  place=to;keep('room',to);ear=next;
+  const from=Object.values(sound).find(b=>b.song===mine&&!b.paused&&!b.muted&&b.volume>.01)||active();
+  ear=next;
   const a=active();
-  // Before the music the hall has its own tuning and applause. The small room then begins at the first note.
-  a.currentTime=Math.max(0,Math.min(room().duration-.05,at-room().offset));
-  describe();
+  a.currentTime=Math.max(0,Math.min(song.duration-.05,from.currentTime));
   if(from===a)return;
   if(playing){
     // Both must be at the same moment, or the change sounds like an echo. Line the new one up before it is heard.
-    const late=()=>from.currentTime+before-room().offset-a.currentTime;
+    const late=()=>from.currentTime-a.currentTime;
     // Not quite zero: browsers run a silent recording on another clock.
     clearInterval(a.fading);if(soft){a.muted=false;a.volume=Math.min(volume,.001)}else a.muted=true;
-    const align=()=>{a.currentTime=Math.max(0,from.currentTime+before-room().offset+lead)};
+    const align=()=>{a.currentTime=Math.max(0,from.currentTime+lead)};
     await pause(0);align();
     try{await a.play()}catch(e){return failed(e)}
     // A recording starts a little late, always by about as much. Its clock settles within
@@ -409,17 +389,16 @@ let group='';
 for(const [i,s] of songs.entries()){
   if(s.group!==group){const h=document.createElement('h2');h.textContent=group=s.group;$('#credits').before(h)}
   const b=s.button=document.createElement('button');b.className='song';
-  const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=s.composer;s.time=document.createElement('time');
+  const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=s.composer+(s.city?'  ·  '+s.city:'');s.time=document.createElement('time');
   b.append(title,s.time,by);b.onclick=()=>choose(i,true);$('#credits').before(b);
 }
-for(const b of document.querySelectorAll('#rooms button'))b.onclick=()=>move(b.dataset.room);
 const toggle=()=>{if(song&&!$('#play').disabled)playing?stop():start()};
 $('#play').onclick=toggle;$('#previous').onclick=()=>choose(index-1,playing);$('#next').onclick=()=>choose(index+1,playing);
 $('#seek').oninput=e=>{held=true;if(song)jump(+e.target.value)};
 $('#seek').onchange=e=>{
   held=false;if(!song)return;
   const t=+e.target.value;
-  if(playing&&t>=room().duration-.05)return over();
+  if(playing&&t>=song.duration-.05)return over();
   jump(t);if(playing&&active().paused)start();
 };
 $('#through').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
@@ -432,7 +411,6 @@ document.onkeydown=e=>{
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
   if(e.target.type==='range')return;
   if(e.code==='KeyL')watch(isLive()?'stage':'live');if(e.code==='KeyF'&&isLive())full();
-  if(e.code==='KeyA')move('room');if(e.code==='KeyB')move('hall');
   if(song&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();jump(active().currentTime+(e.code==='ArrowRight'?5:-5))}
   if(e.code==='ArrowDown'||e.code==='ArrowUp'){e.preventDefault();choose(index+(e.code==='ArrowDown'?1:-1),playing)}
 };
@@ -467,19 +445,19 @@ for(const b of document.querySelectorAll('#look button'))b.onclick=()=>watch(b.d
 }
 function paint(){
   if(song){
-    const t=active().currentTime,at=moment();
+    const t=active().currentTime;
     $('#clock').textContent=time(t);if(!held)$('#seek').value=t;
     const marks=[...$('#chapters').children];
     marks.forEach((b,i)=>b.classList.toggle('on',b.at<=t&&t<(marks[i+1]?.at??Infinity)));
-    for(const d of desks)d.value=playing?d.levels[Math.floor(at*10)]||0:0;
+    for(const d of desks)d.value=playing?d.levels[Math.floor(t*10)]||0:0;
     if(isLive()&&live?.of===song){
-      live.draw(at,playing);
+      live.draw(t,playing);
       for(const b of document.querySelectorAll('#views button')){
         const mine=b.dataset.seat===seat;
         if(b.dataset.seat){b.setAttribute('aria-pressed',String(mine));b.classList.toggle('away',mine&&live.mode!==seat)}
         if(b.dataset.view)b.setAttribute('aria-pressed',String(b.dataset.view===live.mode));
       }
-    }else if(!isLive())stage.draw(at);
+    }else if(!isLive())stage.draw(t);
   }
   requestAnimationFrame(paint);
 }

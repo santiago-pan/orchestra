@@ -77,13 +77,25 @@ The long notes of the oboe come from recordings played with vibrato. They were m
 
 ## The concert hall
 
-[The hall](../src/hall.py) holds one seating plan, used for the sound, the dots and the live view. The movements are worked out from the notes, not filmed: bow strokes, fingerings and faces are believable, not those of real players. The decoration of the 3D hall is invented, with the measures of the modelled one.
+[The hall](../src/hall.py) holds one seating plan, used for the sound, the dots and the live view. The movements are worked out from the notes, not filmed: bow strokes, fingerings and faces are believable, not those of real players. The decoration of the usual 3D hall is invented, with the measures of the modelled one.
 
 **Other seats.** [places.py](../src/places.py) makes the same performance again for four more listeners, from every player's sound before the room. For each seat it works out the distance and direction of each player, the echoes from the walls, and how much of the hall is heard. In the front row the players in front cover the ones behind. Two choices are for enjoyment and not physics: only 40% of the difference in loudness between seats is kept, and a player very close to you stands out less than in life. A render made with `--hall` puts these in its `seats` folder, and `library.py` picks them up. The best seat is 5.5 m in front of the conductor and 3.6 m up.
 
 * **Sections.** 14 first violins, 12 second violins, 10 violas, 8 cellos and 6 double basses. The recordings are of small string groups, so the violins are four independent groups, the other sections three, and the basses six single players. Each has its own timing, tuning, colour and recordings. Every wind and brass player has a chair. The dots of one string group light up together.
-* **Hall.** The first reflections are calculated for each seat in a hall 28 m wide and 17 m high. The late reverberation lasts about two seconds. It uses the Apple Prince Hall response if it is installed and a generated one otherwise. Players at the back sound further away. To move the listener, change `LISTENER` and `REACH`.
+* **Hall.** The first reflections are calculated for each seat in a hall 28 m wide and 17 m high. The late reverberation lasts about two seconds. It uses the Apple Prince Hall response if it is installed and a generated one otherwise. Players at the back sound further away. To move the listener, change `listener` and `reach` in [halls.py](../src/halls.py).
 * **Audience.** Murmur and applause recorded in the Concertgebouw, before and after the music only. It has its own stem and fader. **Its licence is CC BY-SA 3.0**: anything shared with it needs the credit and the same licence. `Orchestra.wav`, `Orchestra.m4a` and the other stems do not contain it. `Concert.wav`, `Concert.m4a` and `Listen.html` do.
+
+**Real halls.** [halls.py](../src/halls.py) describes each hall: its walls, how long its echo lasts in every octave, how deep the stage is, and any seat that is somewhere else. [repertoire.py](../scores/repertoire.py) gives a piece its home there, and `--house` tries it in another. The first is the Golden Hall of the Musikverein in Vienna, where Brahms's Third Symphony was first played in 1883:
+
+| | The real hall | The model |
+|---|---|---|
+| Length, width, height | [48.9 × 19.1 × 17.75 m](https://musikverein.at/en/vermietung/grosser-saal/) | the same |
+| Echo at 125, 250, 500, 1000, 2000 and 4000 Hz, with an audience | [2.25, 2.18, 2.04, 1.96, 1.80, 1.62 s](https://doi.org/10.1121/1.2221392) | within 5%, which [a test](../tests/test_halls.py) checks |
+| Clarity (C80 at 500 and 1000 Hz) | [−3.1 and −0.6 dB when empty](https://angelofarina.it/Public/papers/243-Acoustics-08.pdf), clearer when full | −1.2 and −0.6 dB over the orchestra, from the best seat |
+
+The late reverberation is the recorded one described below, reshaped octave by octave until it lasts as long as the real one. It is modelled on the hall and not recorded in it: balconies, statues and seats do not send back echoes of their own. The double basses stand close to the wall, which makes them stronger, so they are asked to play a little softer here. The [3D hall](../src/live/vienna.js) follows [the stage plan of the house](https://musikverein.at/wp-content/uploads/2025/09/Buehnenplan_Stage-Plan_Grosser-Saal.pdf) and photographs, with the steps, the boxes and the caryatids where they are. The sculptures and paintings are free impressions of the originals. The Musikverein has no part in this.
+
+To add a hall, describe it in halls.py, put its measures and its stage in [plans.js](../src/plans.js), draw it in [src/live](../src/live), and name it in [view.js](../src/live/view.js). The 3D hall and the stage seen from above both use plans.js, so they always agree. A test compares the walls you hear with the walls you see. The stage in Vienna has no room behind the brass, so a piece with timpani needs another seating plan first.
 
 **Any piece can use it.** Add `--hall` to a score, such as `.venv/bin/python -m scores.ground --hall --out previews/GroundHallNew`, or to a MIDI file:
 

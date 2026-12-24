@@ -68,7 +68,7 @@ def pack(folder,reference=None,lossless=False):
             list(pool.map(encode,data['parts']))
     html = (ROOT/'src/player.html').read_text()
     raw = json.dumps(data,separators=(',',':')).replace('<','\\u003c')
-    (folder/'Listen.html').write_text(html.replace('/*STAGE*/',(ROOT/'src/stage.js').read_text()).replace('/*PERFORMANCE*/',raw))
+    (folder/'Listen.html').write_text(html.replace('/*STAGE*/',(ROOT/'src/plans.js').read_text()+(ROOT/'src/stage.js').read_text()).replace('/*PERFORMANCE*/',raw))
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)

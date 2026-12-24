@@ -34,8 +34,8 @@ class Player{
     Object.assign(this,{house,name,line,desk,late:(r()-.5)*.03,phase:r()*6.28,big:.9+.22*r(),stretch:0});
     this.string=STRINGS[SAME[name]||name];this.wind=WINDS[name]&&house.winds[name];
     this.solo=name==='Solo violin';this.stands=!!(this.string?.stands||this.solo||STICKS[name]||CRASH[name]);this.hip=this.stands?HIP.standing:HIP.seated;
-    let h=riser(x,y),[tx,ty]=this.solo?[x+.9,y-2]:LOOK(name),turn=Math.atan2(tx-x,y-ty);
-    if(name==='Timpani'){const far=Math.hypot(x,y),k=(far+.4)/far;x*=k;y*=k;h=RISERS[3][1]}
+    let h=house.riser(x,y),[tx,ty]=this.solo?[x+.9,y-2]:LOOK(name),turn=Math.atan2(tx-x,y-ty);
+    if(name==='Timpani'){const far=Math.hypot(x,y),k=(far+.4)/far;x*=k;y*=k;h=house.riser(x,y)}
     if(name==='Harpsichord'){x-=1.2;turn=Math.PI/2}
     this.base=pose(spot(x,y,h),euler(0,turn+(r()-.5)*.10,0));this.place=[x,y,h];this.turn=turn;
     const who=looks(r),add=(k,t)=>house.troupe.add(k,t),{woman,skin}=who,cut=woman?'B':'A';this.broad=woman?.169:SHOULDER[0];
@@ -262,7 +262,7 @@ class Conductor{
 // Everyone on stage, for one song
 class House{
   constructor(info,desks){
-    this.troupe=new Troupe();this.fixed=[];this.winds={};this.players=[];
+    this.riser=hallOf(info).riser;this.troupe=new Troupe();this.fixed=[];this.winds={};this.players=[];
     const std=o=>new T.MeshStandardMaterial({vertexColors:true,...o}),t=this.troupe;
     this.stuff={cloth:std({roughness:.80}),...complexion(),varnish:std({roughness:.28,envMapIntensity:1.1}),lacquer:std({roughness:.3}),metal:std({roughness:.24,metalness:.95}),metalwood:std({roughness:.42,metalness:.35}),paper:std({roughness:.95,emissive:'#4a3c28'})};
     const made=kept('bodies',bodies),group={bust:'skin',sheet:'paper'};
