@@ -76,7 +76,7 @@ class Note:
     end: float
     pitch: int
     velocity: int
-    # Style for all strings: pizzicato, spiccato or tremolo. For winds and brass: staccato. For timpani and percussion: tremolo, a roll. For percussion: staccato, stopped with the hand. Bowing for the sections: accent, change, slur or slide.
+    # Style for all strings: pizzicato, spiccato or tremolo. For winds and brass: staccato. For timpani and percussion: tremolo, a roll. For percussion: staccato, stopped with the hand. Bowing for the sections: accent, change, slur, slide or gliss, which glides all the way from the note before.
     mark: str = ''
     # Which player of a wind or brass desk, from 0. Each one breathes, tunes and times for themselves.
     player: int = 0

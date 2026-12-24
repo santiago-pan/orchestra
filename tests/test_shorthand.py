@@ -77,6 +77,15 @@ class ShorthandTests(unittest.TestCase):
         self.assertEqual([n.tremolo for n in notes],[Fraction(1,6),Fraction(1,4),None,None])
         self.assertEqual([n.at for n in notes],[0,Fraction(1,2),Fraction(7,4),2])
 
+    def test_signs_inside_a_long_note(self):
+        part = line('1 !pp !<@1 !>@3.5 b4:6 !.')
+        self.assertEqual([x for x in part.signs if x[2]=='wedge'],[(1,Fraction(1,2),'wedge','crescendo'),(1,Fraction(7,4),'wedge','stop'),
+            (1,Fraction(7,4),'wedge','diminuendo'),(1,3,'wedge','stop')])
+
+    def test_rests_in_triplets_and_wide_chords(self):
+        self.assertEqual([n.at for n in line('1 r:2/3 b4:2/3 a4:2/3 g4:4').notes],[Fraction(1,3),Fraction(2,3),1])
+        self.assertEqual(len(line('1 c2/g2/c3/e3/g3/c4/e4/g4:6').notes),8)
+
     def test_mistakes_are_refused(self):
         for bars in ('1 b4:5','1 b4:7','1 h4:6','1 b:6','1 b4:6~','1 b4:6~\n2 a4:6','1 (b4:6\n3 b4:6','1 b4:6)','1 b4:6\n1 b4:6','1 !loud b4:6','1 b4:6x','1 b4:6\n2-3 = 1','1 b4:6\n3 = 2'):
             with self.assertRaises(ValueError,msg=bars):

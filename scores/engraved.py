@@ -22,6 +22,8 @@ BALANCE = {'Piccolo':4.5,'Flute':-2.5,'Oboe':1,'Clarinet':-3,'Bassoon':-3.5,'Hor
 # Seconds added by a fermata, and the breath after it
 HOLD, BREATH = 1.2, .22
 TRILL = .075
+# The longest a glissando takes, in seconds
+GLISS = 1.1
 
 SEATS = [(r'Piccolo','Piccolo'),(r'Flute','Flute'),(r'Oboe','Oboe'),(r'Clarinet','Clarinet'),
     (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Trombone','Trombone'),(r'Triangle','Triangle'),(r'Bass drum','Bass drum'),(r'Cymbals','Cymbals'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
@@ -297,6 +299,14 @@ class Piece:
                 # In a tune of quick repeated notes, every stroke is still a note of its own.
                 tune = n.tremolo and n.length<=2*n.tremolo
                 fast = n.tremolo is not None and (n.tremolo==0 or not tune and unit<(.095 if desk=='Timpani' else .125)) or 'trill' in n.marks and desk=='Timpani'
+                if 'gliss' in n.marks:
+                    # Hold the note, and then slide down to the next one through every pitch, in steps that share a recording.
+                    aim = next(max(o.pitch for o in beats[r]) for r in sorted(beats) if r>q)
+                    b,cut = here(q)+whole,min(GLISS,.5*whole)
+                    count = max(1,round(abs(aim-n.pitch)/4))
+                    notes.append(Note(here(q),b-cut,n.pitch,round(100*beside(q)),'',player))
+                    notes += [Note(b-cut+cut*i/count,b-cut+cut*(i+1)/count,round(n.pitch+(aim-n.pitch)*(i+1)/count),round(100*beside(q)),'gliss',player) for i in range(count)]
+                    continue
                 pieces = [(Fraction(0),n.length)] if n.tremolo is None or fast else strokes(n)
                 hit = lambda at: at in accents or 'accent' in n.marks or 'strong-accent' in n.marks
                 if 'trill' in n.marks and desk!='Timpani':

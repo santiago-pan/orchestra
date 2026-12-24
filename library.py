@@ -26,21 +26,8 @@ def levels(path, frames):
     return np.round(100*(power/max(power.max(),1e-12))**.25).astype(int).tolist()
 
 def song(entry):
-    """What the page needs to play one song and light its stage. Every time is in seconds.
-
-    also has the same performance in other halls. The notes and the lights are those of the first.
-    """
-    data = performance(entry,ROOT/'previews'/entry['folder'],entry['id'])
-    for name in entry.get('also',[]):
-        folder = ROOT/'previews'/name
-        house = json.loads((folder/'performance.json').read_text())['stage']['house']
-        other = performance(entry,folder,entry['id']+'-'+house)
-        if abs(other['duration']-data['duration'])>.01 or {d:p['notes'] for d,p in other['parts'].items()}!={d:p['notes'] for d,p in data['parts'].items()}:
-            raise ValueError(f"{entry['id']}: {name} is not the same performance as {entry['folder']}")
-        data.setdefault('also',[]).append({k:other[k] for k in ('stage','seats','mixer','credits')})
-    return data
-
-def performance(entry, folder, name):
+    """What the page needs to play one song and light its stage. Every time is in seconds."""
+    name,folder = entry['id'],ROOT/'previews'/entry['folder']
     info = json.loads((folder/'performance.json').read_text())
     if 'stage' not in info:
         raise ValueError(f"{entry['id']}: render {folder.name} with --hall")
@@ -99,13 +86,13 @@ def build(entries, only=None):
             data = song(entry)
             path.write_text(script('deliver',data))
         listing.append({k:entry[k] for k in ('id','title','composer','about')}|dict(duration=data['duration'],
-            halls=[d['stage'].get('house',USUAL) for d in (data,*data.get('also',[]))]))
+            hall=data['stage'].get('house',USUAL)))
         print(entry['title'],flush=True)
     if not listing:
         raise SystemExit('No song has been rendered yet. Start with: python -m scores.repertoire fate')
     # The programme goes hall by hall, in the order of halls.py, with the usual hall last.
-    halls = [h for h in [*(h for h in HOUSES if h!=USUAL),USUAL] if any(h in s['halls'] for s in listing)]
-    listing.sort(key=lambda s:halls.index(s['halls'][0]))
+    halls = [h for h in [*(h for h in HOUSES if h!=USUAL),USUAL] if any(h==s['hall'] for s in listing)]
+    listing.sort(key=lambda s:halls.index(s['hall']))
     page = (ROOT/'src/library.html').read_text()
     page = page.replace('/*STAGE*/',''.join((ROOT/'src'/n).read_text() for n in ('plans.js','stage.js','land.js','map.js')))
     page = page.replace('/*PLACES*/',json.dumps({h:place(h) for h in halls},ensure_ascii=False).replace('<','\\u003c'))

@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import carmen, grieg, king, summer as vivaldi, swan, tell
+from scores import carmen, grieg, king, mahler, summer as vivaldi, swan, tell
 from scores.engraved import Piece
 from src.halls import HOUSES, USUAL
 from src.score import ROOT
@@ -109,13 +109,21 @@ def gallop():
             (315,'Quick and quiet'),(343,'Charge again'),(383,'Last return'),(399,'Racing home'),(447,'The finish'),(473,'Last chords')],
         credits=tell.CREDITS)
 
+def adagietto():
+    return Piece('Adagietto from Symphony No. 5','Gustav Mahler  /  Sehr langsam  ·  Harp and strings',mahler.score(),None,beat=1,clock=mahler.clock(),
+        balance={'Violins':8.5,'Violins II':5.5,'Harp':-.5},range=.8,leads=mahler.LEADS,
+        chapters=[(1,'Harp'),(2,'First violins'),(10,'Cellos'),(19,'Violas'),(23,'Very slowly again'),(30,'The first height'),(34,'Second violins'),
+            (39,'Flowing'),(47,'A new key'),(60,'Brighter'),(72,'Glissando'),(74,'The tune returns'),(86,'Slower still'),(95,'The last height'),(100,'Dying away')],
+        credits=mahler.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
-    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop)}
+    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop),
+    'adagietto':('Adagietto',adagietto)}
 
 # Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
-HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam',
-    'swan-lake':'berlin','brandenburg-3':'berlin'}
+HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam',
+    'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin'}
 
 def make(piece, out, house=USUAL):
     parts,shapes = piece.score()

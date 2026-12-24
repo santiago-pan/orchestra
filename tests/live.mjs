@@ -30,9 +30,7 @@ function onStage([,,x,y],{floor,organ:[side,front]=[0,0]}){
   return inside&&!(Math.abs(x)<side&&y>front);
 }
 for(const file of readdirSync(join(root,'library/songs')).sort()){
-  const whole=JSON.parse(readFileSync(join(root,'library/songs',file),'utf8').slice(8,-3));
-  // Once in every hall it plays in
-  for(const data of [whole,...(whole.also||[]).map(o=>({...whole,...o,id:whole.id+' in '+o.stage.house}))]){
+  const data=JSON.parse(readFileSync(join(root,'library/songs',file),'utf8').slice(8,-3));
   const desks=Object.entries(data.parts).map(([name,p])=>({...p,name,value:0}));
   const house=new kit.House(data.stage,desks),everyone=[...house.players,...(house.conductor?[house.conductor]:[])],length=data.duration;
   shapes(house);const near=closer(house);
@@ -53,6 +51,5 @@ for(const file of readdirSync(join(root,'library/songs')).sort()){
   // A string bow must stay on the hair, and be at the string when a note begins.
   for(const p of house.players)for(const [a,b] of p.line.bow)if(a<.069||a>.931||b<.069||b>.931)early++;
   found.songs[data.id]={off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
-  }
 }
 console.log(JSON.stringify(found));

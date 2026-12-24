@@ -34,7 +34,7 @@ class WebTests(unittest.TestCase):
         for s in songs:
             self.assertRegex(s['v'],r'^[0-9a-f]{10}$')
             data = json.loads((ROOT/'dist/library/songs'/(s['id']+'.js')).read_text()[len('deliver('):-3])
-            for path in [p for hall in (data,*data.get('also',[])) for p in hall['seats'].values()]:
+            for path in data['seats'].values():
                 with (ROOT/'dist'/path).open('rb') as f:
                     self.assertIn(b'moov',f.read(64),path)
             # Whoever hears the borrowed audience must be told its licence.

@@ -51,15 +51,18 @@ function boards(hue,light,contrast,seed){
   return (g,w,h)=>{
     const r=chance(seed),rows=8,tall=h/rows;
     for(let i=0;i<rows;i++){
-      let x=-r()*w*.5;
-      while(x<w){
-        const wide=w*(.3+.35*r()),l=light+(r()-.5)*contrast;
-        g.fillStyle=`hsl(${hue+(r()-.5)*5} 48% ${l}%)`;g.fillRect(x,i*tall,wide,tall);
-        for(let k=0;k<26;k++){
-          g.strokeStyle=`hsla(${hue-6} 50% ${l*(r()<.5?.7:1.15)}% / ${.10+.16*r()})`;g.lineWidth=.6+r();
-          const y=i*tall+r()*tall;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+wide*.3,y+r()*5-2.5,x+wide*.6,y+r()*5-2.5,x+wide,y);g.stroke();
+      // A board over the edge goes on at the other side, so that no seam shows where the pattern repeats.
+      let x=-r()*w*.5;const end=x+w;
+      while(x<end-1){
+        let wide=w*(.3+.35*r());const l=light+(r()-.5)*contrast,fill=`hsl(${hue+(r()-.5)*5} 48% ${l}%)`,grain=[];
+        if(end-x-wide<w*.3)wide=end-x;
+        for(let k=0;k<26;k++)grain.push([`hsla(${hue-6} 50% ${l*(r()<.5?.7:1.15)}% / ${.10+.16*r()})`,.6+r(),i*tall+r()*tall,r()*5-2.5,r()*5-2.5]);
+        for(const a of [x,x+w]){
+          g.fillStyle=fill;g.fillRect(a,i*tall,wide,tall);
+          for(const [ink,line,y,b,c] of grain){g.strokeStyle=ink;g.lineWidth=line;g.beginPath();g.moveTo(a,y);g.bezierCurveTo(a+wide*.3,y+b,a+wide*.6,y+c,a+wide,y);g.stroke()}
+          g.fillStyle='#0007';g.fillRect(a,i*tall,1.5,tall);
         }
-        g.fillStyle='#0007';g.fillRect(x,i*tall,1.5,tall);x+=wide;
+        x+=wide;
       }
       g.fillStyle='#0008';g.fillRect(0,i*tall,w,1.5);
     }

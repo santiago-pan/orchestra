@@ -87,6 +87,14 @@ https://imslp.org/wiki/Carmen_(Bizet,_Georges)
 The timing of the fast part was measured from the Musopen recording, CC0 1.0. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg
 
+Mahler • Symphony No. 5, fourth movement, Adagietto, typeset by Luukas Hiltunen, 2015, IMSLP #360483, CC BY 4.0
+https://imslp.org/wiki/Symphony_No.5_(Mahler,_Gustav)
+https://creativecommons.org/licenses/by/4.0/
+Changed: converted to scores/source/Mahler_Symphony_5_4.txt, and corrected from the first printed full score, C. F. Peters, Leipzig, 1904,
+IMSLP #13083, public domain. That file lists the changes. It, and every recording made from it here, keep this credit.
+Its timing was measured from the recording by Willem Mengelberg and the Concertgebouw Orchestra, May 1926. None of that sound is used.
+https://archive.org/details/willem-mengelberg-cgo-col-l-1798-wax-1548-9-1926
+
 Rossini • Guillaume Tell (William Tell), the finale of the overture, typeset by Max Wilkinson, 2008, IMSLP #22579, CC BY 3.0
 https://imslp.org/wiki/Guillaume_Tell_(Rossini,_Gioacchino)
 https://creativecommons.org/licenses/by/3.0/

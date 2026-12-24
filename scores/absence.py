@@ -113,4 +113,4 @@ def make(out, **how):
 
 if __name__=='__main__':
     args = options(argparse.ArgumentParser(description=__doc__.splitlines()[0]),'Absence')
-    make(args.out,concert=args.hall,compare=args.compare)
+    make(args.out,concert=args.hall,house=args.house,compare=args.compare)

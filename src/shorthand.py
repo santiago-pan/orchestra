@@ -5,12 +5,13 @@
     21-22 !f e5>:3 r:3           two equal bars: an accented note, then a rest
     36-50 = 2-16                 the same as earlier bars
 
-A letter is a note of the key, and # b n ## override it for that note only. Up to four, as in e5/b4/g4, sound together. Without an octave it is the nearest one.
+A letter is a note of the key, and # b n ## override it for that note only. Up to eight, as in e5/b4/g4, sound together. Without an octave it is the nearest one.
 :2 is a length in eighths, one if left out, and half of that inside [ ]. ( ) is a slur, ~ a tie, > an accent, . short,
 ^ a grace note, & a roll and %2 a trill two semitones up. c5*3 is an eighth in three equal strokes. pizz plucks the bar, or as far as arco.
 sixteenths repeats every note of the bar in that rhythm. A line with "time 4/4" sets the time signature, which is 6/8 otherwise, and "time 3/4 from 121" changes it on the way.
 "repeat 1-16" plays those bars twice.
 !p !f !ff are dynamics, !cresc and !dim are words, and !< !> !. open and close a hairpin.
+A sign holds from the next note, or from a place in the bar in eighths, as in !>@2.5 for a swell inside a long note.
 "upper" and "lower" after a name are the halves of one string section. Every bar must add up.
 """
 from fractions import Fraction
@@ -23,11 +24,11 @@ STEPS = dict(zip(LETTERS,(0,2,4,5,7,9,11)))
 SHIFT = {'':0,'n':0,'#':1,'##':2,'b':-1}
 PITCH = r'([a-g])(##|#|n|b(?=\d))?(\d)?'
 HEAD = r'[a-g](?:[#][#]?|n|b(?=\d))?\d?'
-TOKEN = re.compile(rf"""(?P<open>\()|(?P<close>\))|(?P<half>\[)|(?P<whole>\])|!(?P<sign>[<>.]|[a-zù]+)|(?P<bow>pizz|arco)|(?P<repeat>sixteenths)
-    |r(?::(?P<rest>\d*\.\d+|\d+))?(?![^\s)])
-    |(?P<grace>\^)?(?P<heads>{HEAD}(?:/{HEAD}){{0,3}})(?:%(?P<trill>\d))?(?P<accent>>)?(?P<roll>&)?
+TOKEN = re.compile(rf"""(?P<open>\()|(?P<close>\))|(?P<half>\[)|(?P<whole>\])|!(?P<sign>[<>.]|[a-zù]+)(?:@(?P<when>\d*\.\d+|\d+))?|(?P<bow>pizz|arco)|(?P<repeat>sixteenths)
+    |r(?::(?P<rest>\d*\.\d+|\d+/\d+|\d+))?(?![^\s)])
+    |(?P<grace>\^)?(?P<heads>{HEAD}(?:/{HEAD}){{0,7}})(?:%(?P<trill>\d))?(?P<accent>>)?(?P<roll>&)?
      (?::(?P<length>\d*\.\d+|\d+/\d+|\d+))?(?:\*(?P<strokes>[2-9]))?(?P<short>\.)?(?P<tie>~)?(?![^\s)\]])""",re.VERBOSE)
-DYNAMICS = {'pp','p','mp','mf','f','ff','fff','fp'}
+DYNAMICS = {'ppp','pp','p','mp','mf','f','ff','fff','fp'}
 
 def pitch(text, sharps, near):
     """Printed pitch, and its place on the staff for the next letter without an octave."""
@@ -71,17 +72,17 @@ def bar(text, number, players, shift, sharps, size, state):
         elif m['repeat']:
             repeat = Fraction(1,4)
         elif m['sign']:
-            sign = m['sign']
+            sign,when = m['sign'],(Fraction(m['when']) if m['when'] else at)/2
             if sign in '<>.':
                 if state['pin']:
-                    signs.append((number,at/2,'wedge','stop'))
+                    signs.append((number,when,'wedge','stop'))
                 state['pin'] = sign!='.'
                 if sign!='.':
-                    signs.append((number,at/2,'wedge','crescendo' if sign=='<' else 'diminuendo'))
+                    signs.append((number,when,'wedge','crescendo' if sign=='<' else 'diminuendo'))
             elif sign in ('cresc','dim'):
-                signs.append((number,at/2,'words',sign+'.'))
+                signs.append((number,when,'words',sign+'.'))
             elif sign in DYNAMICS or sign=='piùf':
-                signs.append((number,at/2,'dynamic',sign.replace('ù','ù ')))
+                signs.append((number,when,'dynamic',sign.replace('ù','ù ')))
                 state['pin'] = False
             else:
                 raise ValueError(f'Bar {number}: !{sign}')

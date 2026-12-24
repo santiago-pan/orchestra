@@ -47,7 +47,7 @@ HOUSES = {
         # The timpani have the organ right behind them.
         balance={'Double bass':-2.6,'Timpani':-1.6},
         at=(48.2006,16.3722),built='Theophil Hansen, 1870',holds='1,744 seats, and room for 300 to stand',size='48.9 × 19.1 × 17.75 m',
-        story='The Golden Hall, home of the New Year’s Concert. Everything on this programme was first heard in Vienna.',
+        story='The Golden Hall, home of the New Year’s Concert. The Beethoven and Brahms played here were first heard in Vienna, the city where Vivaldi died in 1741.',
         seats={'balcony':(0,-25.9,7.0)},
         credit="""Hall: modelled on the Golden Hall of the Musikverein in Vienna (Theophil Hansen, 1870), from published figures. It is not a recording made there,
 and the Musikverein has no part in it. Size and stage: https://www.musikverein.at
@@ -61,7 +61,7 @@ Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of Amer
         # beside the wall and 2.7 dB for the timpani.
         balance={'Double bass':-2.6,'Timpani':-1.6,'Tuba':-.9,'Bass drum':-2.4},
         at=(52.3563,4.8790),built='Adolf Leonard van Gendt, 1888',holds='nearly 2,000 seats, some of them behind the orchestra',size='44 × 27.75 × 17 m',
-        story='Edvard Grieg heard the orchestra of this house in 1897, and invited it to Norway the year after.',
+        story='Gustav Mahler conducted his Fifth Symphony with the orchestra of this house in 1906. Edvard Grieg heard it in 1897, and invited it to Norway. Henry Purcell served a king who came from Holland, William III.',
         seats={'inside':(0,5.45,1.35),'balcony':(0,-26.9,4.6)},
         credit="""Hall: modelled on the Main Hall of the Concertgebouw in Amsterdam (Adolf Leonard van Gendt, 1888), from published figures. The orchestra was not recorded there,
 and the Concertgebouw has no part in it. Size: https://www.concertgebouw.nl/en/hall-rental/halls
@@ -72,10 +72,10 @@ Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of Amer
     # The stage is 18 x 16 m. The architect's plan and section, measured, have 31 m from its edge to either end of the hall.
     'berlin':House('Philharmonie, Berlin','Berlin',dict(left=-13.5,right=13.5,floor=0,ceiling=12,back=17.4,far=-32.6),20.6,
         decay=(2.10,1.85,1.85,1.95,1.80,1.60),depth=12.4,seating='terraces',
-        # Again the lowest notes are stronger than in the usual hall, by up to 4 dB.
-        balance={'Double bass':-2.6,'Timpani':-1.6,'Tuba':-1,'Bass drum':-2.8},
+        # Again the lowest notes are stronger than in the usual hall, by up to 4 dB, and so is the triangle, by 2 dB.
+        balance={'Double bass':-2.6,'Timpani':-1.6,'Tuba':-1,'Bass drum':-2.8,'Triangle':-2},
         at=(52.5100,13.3700),built='Hans Scharoun, 1963',holds='about 2,400 seats, all around the orchestra',size='61 m long, and 21 m high above the stage',
-        story='The orchestra sits in the middle. Tchaikovsky conducted the Berlin Philharmonic in 1888, and Bach’s own score of the Brandenburg Concertos is kept in this city.',
+        story='The orchestra sits in the middle. Tchaikovsky conducted the Berlin Philharmonic in 1888, and Bach’s own score of the Brandenburg Concertos is kept in this city. Bismarck said he had seen Carmen 27 times.',
         seats={'balcony':(0,-23.1,6.7)},
         credit="""Hall: modelled on the Philharmonie in Berlin (Hans Scharoun, 1963), from published figures and drawings. The orchestra was not recorded there,
 and the Berliner Philharmoniker have no part in it. Height and clouds: https://www.berliner-philharmoniker.de/en/about-us/philharmonie/acoustic/

@@ -35,7 +35,7 @@ REACH = {'viola pizzicato':4, 'viola spiccato':4}
 # Built from strokes, since these were not recorded: lowest and highest root
 BUILT = {'cello tremolo':(36,84), 'viola tremolo':(48,84)}
 
-LINKED = {'slur','slide'}
+LINKED = {'slur','slide','gliss'}
 # Level in dB beside a long note, longest ring in seconds, the fade once the next note is due,
 # and the most sound allowed ahead of the beat. Players in a few takes start raggedly.
 SHORT = {'pizzicato': (3.,1.8,.16,.040), 'spiccato': (2.,.9,.10,.090)}
@@ -269,7 +269,7 @@ def joined(a, b):
     return b.start-a.end<=.083
 
 def bowing(line, force):
-    """How each note begins: fresh, accent, change of bow, slur or slide. A mark in the score decides.
+    """How each note begins: fresh, accent, change of bow, slur, slide or gliss. A mark in the score decides.
 
     force is the velocity of each note after expression.
     """
@@ -353,7 +353,7 @@ def play_line(desk, line, frames, rng, expression=None, chair=0, take=None):
         size = (line[i+1].start if after else n.end)-n.start
         tremolo = chosen[i]=='tremolo'
         strength = min(1,force[i]/100)
-        slide = marks[i]=='slide'
+        slide,gliss = marks[i]=='slide',marks[i]=='gliss'
         rise = .16 if slide else .10 if slur else .09 if marks[i]=='accent' else (.20 if prev else .42)-.12*strength
         fall = .10 if leads else .17 if after else .50-.15*strength
         # Quick notes need quick hands.
@@ -373,10 +373,15 @@ def play_line(desk, line, frames, rng, expression=None, chair=0, take=None):
         v = np.interp(t,tc,np.clip(ndimage.gaussian_filter1d(v,50,mode='nearest'),1,127))
         cents = np.full(count,rng.normal(0,1.8))
         cents += 3*ndimage.gaussian_filter1d(rng.normal(size=count//2400+3),2).repeat(2400)[:count]
-        if slur:
+        if gliss:
+            # Glide from the note before for the whole length of this one. Neighbours in the glissando meet at the same pitch.
+            gap,way = 100*(line[i-1].pitch-n.pitch),1-(t-lead)/size
+            first,last = marks[i-1]!='gliss',not leads or marks[i+1]!='gliss'
+            cents += gap*np.clip(way,0 if last else None,1 if first else 2)
+        elif slur:
             gap = line[i-1].pitch-n.pitch
             cents += np.sign(gap)*min(abs(gap)*(38 if slide else 16),190 if slide else 45)*np.exp(-t/(.075 if slide else .035))
-        if leads:
+        if leads and not gliss:
             gap = line[i+1].pitch-n.pitch
             cents += np.sign(gap)*min(abs(gap)*12,40)*np.exp((t-t[-1])/.035)
         share = np.sin(np.pi/2*np.clip((v-34)/55,0,1))**2

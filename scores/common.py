@@ -73,12 +73,15 @@ def publish(out, title, subtitle, credits, parts, duration, midi, chapters, bala
 TAKES = ['Small room','Concert hall']
 
 def options(parser, default):
-    """--out, --hall and --compare, for a score run from the command line."""
+    """--out, --hall, --house and --compare, for a score run from the command line."""
     parser.add_argument('--out',type=Path)
     parser.add_argument('--hall',action='store_true',help='Seat the players in the concert hall, with a stage of dots')
+    parser.add_argument('--house',choices=hall.HOUSES,help='Another hall to seat them in, instead of the usual one')
     parser.add_argument('--compare',type=Path,help='An earlier render of the same score to switch to')
     args = parser.parse_args()
-    args.out = args.out or ROOT/'previews'/(default+('-Hall' if args.hall else ''))
+    args.hall = args.hall or bool(args.house)
+    args.house = args.house or hall.USUAL
+    args.out = args.out or ROOT/'previews'/(default+(f'-{args.house.title()}' if args.hall else ''))
     if args.out.exists():
         parser.error('Choose an unused --out folder to preserve previous renders.')
     return args

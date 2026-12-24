@@ -36,34 +36,21 @@ class LibraryTests(unittest.TestCase):
             self.assertEqual(set(data['seats']),{'seat',*PLACES},e['id'])
             for path in data['seats'].values():
                 self.assertAlmostEqual(length(path),length(data['seats']['seat']),delta=.001)
-            # And in every other hall, so that you can travel there in the middle of a bar
-            self.assertEqual(len(data.get('also',[])),len(e.get('also',[])))
-            for other in data.get('also',[]):
-                self.assertTrue((ROOT/other['mixer']).exists())
-                self.assertNotEqual(other['stage']['house'],data['stage'].get('house'))
-                self.assertEqual(sorted(s[:2] for s in other['stage']['seats']),sorted(s[:2] for s in data['stage']['seats']))
-                self.assertEqual(other['stage']['beats'],data['stage']['beats'])
-                self.assertEqual(set(other['seats']),set(data['seats']))
-                self.assertFalse(set(other['seats'].values())&set(data['seats'].values()))
-                for path in other['seats'].values():
-                    self.assertAlmostEqual(length(path),length(data['seats']['seat']),delta=.001)
         # The list of songs names every hall, the page describes it, and the credits say what the hall is.
         halls = json.loads(re.search(r'<script id="places"[^>]*>(.*?)</script>',page,re.S)[1])
-        self.assertEqual(set(halls),{h for s in listed for h in s['halls']})
+        self.assertEqual(set(halls),{s['hall'] for s in listed})
         for name,p in halls.items():
             self.assertTrue((ROOT/p['picture'].split('?')[0]).exists(),name)
             self.assertTrue(p['story'] and p['size'],name)
             self.assertEqual('at' in p,name!=USUAL)
         # Hall by hall: the songs of one follow each other.
-        first = [s['halls'][0] for s in listed]
-        self.assertEqual(first,sorted(first,key=list(halls).index))
+        order = [s['hall'] for s in listed]
+        self.assertEqual(order,sorted(order,key=list(halls).index))
         for s in listed:
             data = json.loads((ROOT/'library/songs'/(s['id']+'.js')).read_text()[len('deliver('):-3])
-            here = [data,*data.get('also',[])]
-            self.assertEqual(s['halls'],[d['stage'].get('house',USUAL) for d in here])
-            for d in here:
-                if d['stage'].get('house'):
-                    self.assertIn(HOUSES[d['stage']['house']].credit,d['credits'])
+            self.assertEqual(s['hall'],data['stage'].get('house',USUAL))
+            if data['stage'].get('house'):
+                self.assertIn(HOUSES[s['hall']].credit,data['credits'])
 
 if __name__=='__main__':
     unittest.main()

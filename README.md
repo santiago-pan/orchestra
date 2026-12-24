@@ -19,7 +19,7 @@
 
 [![The orchestra seen from the conductor's podium during the finale of Beethoven's Fifth, with the list of songs beside it](docs/images/hero.jpg)](https://orchestra.pancarneiro.com/)
 
-**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Rossini, Brahms, Bach, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
+**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
 
 <p align="center">
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
@@ -50,19 +50,19 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 
 Open the **Map** to see the halls as lights on a world of dots. Each one has its own programme: choose a city to see the hall, a few facts about it and what is played there, then take a seat. The music plays on while you look around.
 
-[![A dotted map of Europe with lights at Amsterdam, Berlin and Vienna, and a card that shows the Philharmonie and its programme](docs/images/map.jpg)](https://orchestra.pancarneiro.com/)
+[![A dotted map of Europe with lights at Amsterdam, Berlin and Vienna, and a card that shows the Concertgebouw and its programme](docs/images/map.jpg)](https://orchestra.pancarneiro.com/)
 
-## Vienna or Amsterdam
+## Vienna and Amsterdam
 
 Brahms plays at home. His Third Symphony was first heard in the Golden Hall of the **Musikverein in Vienna** in 1883, and here it is played in a model of that hall.
 
 [![The orchestra in a golden hall with caryatids along both sides, seen from the balcony](docs/images/vienna.jpg)](https://orchestra.pancarneiro.com/brahms-3)
 
-Choose **Amsterdam** while it plays, and the same bar goes on in the Main Hall of the **Concertgebouw**: another room around you, another stage, another echo.
+Beethoven's Fifth opens there too, in the city where it was first heard in 1808, and so does the Allegretto of his Seventh. The storm from Vivaldi's *Summer* breaks in the city where he [died in 1741](https://en.wikipedia.org/wiki/Antonio_Vivaldi).
+
+The finale of the Fifth plays in the Main Hall of the **Concertgebouw in Amsterdam**: another room around you, another stage, another echo. The audience you hear before and after it was recorded in the real Concertgebouw. Grieg's two pieces from *Peer Gynt* are there as well: he heard the orchestra of that house in 1897, and invited it to Norway the year after. Mahler [conducted his own Fifth Symphony](https://mahlerfoundation.org/mahler/compositions/symphony-no-5/symphony-no-5-history/) in Amsterdam in 1906. Its Adagietto is played here at the pace of the [recording that Willem Mengelberg made](https://archive.org/details/willem-mengelberg-cgo-col-l-1798-wax-1548-9-1926) with the orchestra of the house in 1926, which is quicker than most since. And Purcell served a king who came from Holland, so the winter of *King Arthur* and the *Ground* are here too.
 
 [![The orchestra below a tall oak organ, between two red stairs and an audience on both sides, seen from the balcony](docs/images/amsterdam.jpg)](https://orchestra.pancarneiro.com/beethoven-5)
-
-Beethoven's Fifth opens in Vienna, where it was first heard in 1808, and so does the Allegretto of his Seventh. The finale of the Fifth plays in Amsterdam. The audience you hear before and after it was recorded in the real Concertgebouw. Grieg's two pieces from *Peer Gynt* are there as well: he heard the orchestra of that house in 1897, and invited it to Norway the year after.
 
 ## Berlin, with the audience all around
 
@@ -70,7 +70,7 @@ In the **Philharmonie in Berlin** nobody sits opposite the orchestra, because ev
 
 [![The orchestra in the middle of white terraces full of people, under hanging clouds, with an open organ on the right](docs/images/berlin.jpg)](https://orchestra.pancarneiro.com/swan-lake)
 
-*Swan Lake* plays there, because Tchaikovsky [conducted the Berlin Philharmonic](https://www.berliner-philharmoniker.de/en/stories/tchaikovsky-and-the-berliner-philharmoniker/) in 1888. So does the third Brandenburg Concerto: the score that Bach sent to the Margrave of Brandenburg is [kept in Berlin](https://en.wikipedia.org/wiki/Brandenburg_Concertos).
+*Swan Lake* plays there, because Tchaikovsky [conducted the Berlin Philharmonic](https://www.berliner-philharmoniker.de/en/stories/tchaikovsky-and-the-berliner-philharmoniker/) in 1888. So does the third Brandenburg Concerto: the score that Bach sent to the Margrave of Brandenburg is [kept in Berlin](https://en.wikipedia.org/wiki/Brandenburg_Concertos). *Carmen* had a famous admirer in the city: Bismarck [said he had seen it 27 times](https://engelsbergideas.com/?p=13321). The gallop of *William Tell* ends the evening.
 
 The halls follow the size of the real ones, and have an echo that lasts as long as the one measured there with an audience, from the bass to the top. They are modelled on the halls and not recorded in them, and none of these houses has a part in it. [How they were made](docs/engine.md#the-concert-hall).
 
@@ -78,19 +78,20 @@ The halls follow the size of the real ones, and have an echo that lasts as long 
 
 | | Piece | On stage | Hall |
 | --- | --- | ---: | ---: |
-| **Beethoven** | Symphony No. 5, first movement, complete with its repeat, in [Vienna](#vienna-or-amsterdam) | 63 | 6:37 |
-| **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert in [Amsterdam](#vienna-or-amsterdam) | 68 | 4:57 |
-| **Beethoven** | Symphony No. 7, Allegretto, complete, in [Vienna](#vienna-or-amsterdam) | 63 | 8:20 |
-| **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna or Amsterdam](#vienna-or-amsterdam) | 60 | 6:05 |
+| **Beethoven** | Symphony No. 5, first movement, complete with its repeat, in [Vienna](#vienna-and-amsterdam) | 63 | 6:37 |
+| **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert in [Amsterdam](#vienna-and-amsterdam) | 68 | 4:57 |
+| **Beethoven** | Symphony No. 7, Allegretto, complete, in [Vienna](#vienna-and-amsterdam) | 63 | 8:20 |
+| **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna](#vienna-and-amsterdam) | 60 | 6:05 |
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete, in [Berlin](#berlin-with-the-audience-all-around) | 23 | 5:53 |
-| **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
-| **Grieg** | *Morning Mood* from *Peer Gynt*, complete, in [Amsterdam](#vienna-or-amsterdam) | 65 | 3:52 |
-| **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete, in [Amsterdam](#vienna-or-amsterdam) | 72 | 2:33 |
+| **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings, in [Vienna](#vienna-and-amsterdam) | 21 | 2:42 |
+| **Mahler** | Symphony No. 5, Adagietto, complete, for harp and strings, in [Amsterdam](#vienna-and-amsterdam) | 51 | 7:16 |
+| **Grieg** | *Morning Mood* from *Peer Gynt*, complete, in [Amsterdam](#vienna-and-amsterdam) | 65 | 3:52 |
+| **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete, in [Amsterdam](#vienna-and-amsterdam) | 72 | 2:33 |
 | **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete, in [Berlin](#berlin-with-the-audience-all-around) | 70 | 2:47 |
-| **Bizet** | *Carmen*, Prelude, complete | 72 | 3:37 |
-| **Rossini** | *William Tell*, the finale of the overture, complete | 71 | 3:28 |
-| **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it | 54 | 6:15 |
-| **attr. Purcell** | *Ground in C minor*, complete, for string quartet | 4 | 3:04 |
+| **Bizet** | *Carmen*, Prelude, complete, in [Berlin](#berlin-with-the-audience-all-around) | 72 | 3:37 |
+| **Rossini** | *William Tell*, the finale of the overture, complete, in [Berlin](#berlin-with-the-audience-all-around) | 71 | 3:28 |
+| **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it, in [Amsterdam](#vienna-and-amsterdam) | 54 | 6:15 |
+| **attr. Purcell** | *Ground in C minor*, complete, for string quartet, in [Amsterdam](#vienna-and-amsterdam) | 4 | 3:04 |
 
 Every piece has its own address, such as [orchestra.pancarneiro.com/summer](https://orchestra.pancarneiro.com/summer). The address bar follows the song that is open.
 
@@ -103,7 +104,6 @@ Every piece has its own address, such as [orchestra.pancarneiro.com/summer](http
 | <kbd>←</kbd> / <kbd>→</kbd> | Move five seconds back or forward |
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Previous or next song |
 | <kbd>M</kbd> | Open or close the map |
-| <kbd>H</kbd> | Play on in the next hall, for a piece that has more than one |
 | <kbd>L</kbd> | Switch between Live and Stage, the plan from above |
 | <kbd>F</kbd> | Full screen |
 
@@ -133,7 +133,7 @@ flowchart LR
 
 1. **Reading.** Engraved scores are read with their slurs, dots, dynamics, repeats, trills and fermatas. A short file for each piece adds what a conductor would: tempo, balance and who leads.
 2. **Playing.** The engine draws on about 1,800 recordings of single notes and strokes, plus 571 notes found inside recorded wind scales. Long string notes move between a quiet and a loud recording, so a section grows brighter as it grows louder. Repeated notes alternate between takes where there are several, so they don't sound like copies.
-3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high, or in the ones of Vienna, Amsterdam and Berlin.
+3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat, in the measures of the hall in Vienna, Amsterdam or Berlin.
 4. **Showing.** The hall, instruments, faces, hair and concert dress are all shaped in code with [three.js](https://threejs.org), without a single downloaded model. The bows, fingers and breaths all come from the notes.
 
 The sound is rendered ahead of time in Python with NumPy and SciPy. The page itself is plain HTML and JavaScript with no build tools, and also opens straight from the disk.
@@ -191,6 +191,7 @@ Orchestra stands on the work of musicians, engineers and editors who gave their 
 - **Audience:** recorded in the Concertgebouw, Amsterdam, by Beeld en Geluid, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The concert recording of the Beethoven finale carries the same licence.
 - **Vivaldi:** engraved by the Mutopia Project from the 1725 print, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recordings of *Summer* carry the same licence.
 - **Rossini:** the finale of *William Tell* typeset by Max Wilkinson, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), corrected and completed here from the score of 1899.
+- **Mahler:** the Adagietto typeset by Luukas Hiltunen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), written out as text here and corrected from the first print of 1904.
 - **Purcell:** *King Arthur* engraved by Jean-Charles Malahieude for the Choral Public Domain Library, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), scored here for orchestra.
 
 The performers and full details are in [CREDITS.md](CREDITS.md). Keep them with anything you render.
