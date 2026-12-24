@@ -103,6 +103,13 @@ Breitkopf & Härtel in 1899, IMSLP #33461, public domain. That file lists the ch
 Its timing was measured from a recording by the United States Marine Band, 2000, public domain. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg
 
+Johann Strauss II • An der schönen blauen Donau (The Blue Danube), Op. 314, written out here from the printed full score at IMSLP #13693, public domain
+https://imslp.org/wiki/The_Blue_Danube,_Op.314_(Strauss_Jr.,_Johann)
+Its timing was measured from two public domain recordings, by the Vienna Philharmonic under Josef Klein, 1925, and by the United States Marine Band.
+None of that sound is used.
+https://archive.org/details/AnDerSchnenBlauenDonau
+https://commons.wikimedia.org/wiki/File:%22An_der_sch%C3%B6nen,_blauen_Donau%22_performed_by_the_US_Marine_Band.mp3
+
 Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
 https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
 https://creativecommons.org/licenses/by/3.0/

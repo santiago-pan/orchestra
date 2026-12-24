@@ -32,9 +32,10 @@ CHAIRS = {'Flute':[(-.6,7.7),(-1.7,7.6)], 'Piccolo':[(-2.8,7.5)], 'Oboe':[(.6,7.
 
 # Other ways to seat the full orchestra. On a wide and shallow stage the rows are closer together,
 # and the brass, basses and percussion spread to the sides, on steps that go around the strings.
-# In Vienna the timpani come forward, to stand between the horns and the trumpets in front of the organ.
+# In Vienna the timpani come forward, to stand between the horns and the trumpets in front of the organ,
+# and the drums are beside the horns at the left.
 # In Berlin the last two basses stand on the first of the steps that go around the orchestra.
-SEATINGS = {'organ':dict(chairs={'Timpani':[(-1.4,10.2)]}),
+SEATINGS = {'organ':dict(chairs={'Timpani':[(-1.4,10.2)],'Snare drum':[(-7.4,9.8)],'Bass drum':[(-8.4,8.9)]}),
     'terraces':dict(basses=[(6.5,1.2),(7.7,1.5),(6.3,2.4),(7.45,2.75),(6.9,5.1),(8.0,4.0)]),
     'fan':dict(rows=(2.35,3.45,4.55,5.65),basses=[(6.58,1.52),(7.7,1.78),(6.17,2.75),(7.2,3.2),(5.53,3.87),(6.47,4.53)],
     chairs={'Flute':[(-.6,6.65),(-1.7,6.45),(-3.8,5.5),(-4.7,4.8)], 'Piccolo':[(-2.8,6.05),(-5.4,3.95),(-6,3)], 'Oboe':[(.6,6.65),(1.7,6.45),(2.8,6.05),(3.8,5.5)],

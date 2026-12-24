@@ -19,7 +19,7 @@
 
 [![The orchestra seen from the conductor's podium during the finale of Beethoven's Fifth, with the list of songs beside it](docs/images/hero.jpg)](https://orchestra.pancarneiro.com/)
 
-**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
+**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Strauss, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
 
 <p align="center">
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
@@ -58,7 +58,7 @@ Brahms plays at home. His Third Symphony was first heard in the Golden Hall of t
 
 [![The orchestra in a golden hall with caryatids along both sides, seen from the balcony](docs/images/vienna.jpg)](https://orchestra.pancarneiro.com/brahms-3)
 
-The concert there begins with the storm from Vivaldi's *Summer*, in the city where he [died in 1741](https://en.wikipedia.org/wiki/Antonio_Vivaldi). The Allegretto of Beethoven's Seventh comes before the Brahms, and the first movement of his Fifth ends the evening, in the city where it was first heard in 1808.
+The concert there begins with the storm from Vivaldi's *Summer*, in the city where he [died in 1741](https://en.wikipedia.org/wiki/Antonio_Vivaldi). The Allegretto of Beethoven's Seventh comes before the Brahms, and the first movement of his Fifth comes after it, in the city where it was first heard in 1808. *The Blue Danube* ends the evening, as it does at the [New Year's Concert](https://www.wienerphilharmoniker.at/en/newyearsconcert/tradition-and-history) in the real hall. Its second beat comes a little early, by as much as in a [recording of 1925](https://archive.org/details/AnDerSchnenBlauenDonau) by the Vienna Philharmonic.
 
 The finale of the Fifth plays in the Main Hall of the **Concertgebouw in Amsterdam**: another room around you, another stage, another echo. The applause that ends the evening there, and the audience that opens the concert in every hall, were recorded in the real Concertgebouw. Grieg's two pieces from *Peer Gynt* begin the concert: he heard the orchestra of that house in 1897, and invited it to Norway the year after. Mahler [conducted his own Fifth Symphony](https://mahlerfoundation.org/mahler/compositions/symphony-no-5/symphony-no-5-history/) in Amsterdam in 1906. Its Adagietto is played here at the pace of the [recording that Willem Mengelberg made](https://archive.org/details/willem-mengelberg-cgo-col-l-1798-wax-1548-9-1926) with the orchestra of the house in 1926, which is quicker than most since. And Purcell served a king who came from Holland, so the winter of *King Arthur* and the *Ground* are here too.
 
@@ -84,6 +84,7 @@ Three concerts, one in each hall, in the order they are played. The time of a fi
 | **Beethoven** | Symphony No. 7, Allegretto, complete, in [Vienna](#vienna-and-amsterdam) | 63 | 8:20 |
 | **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna](#vienna-and-amsterdam) | 60 | 6:05 |
 | **Beethoven** | Symphony No. 5, first movement, complete with its repeat, in [Vienna](#vienna-and-amsterdam) | 63 | 6:37 |
+| **Strauss** | *The Blue Danube*, complete with its introduction and coda, in [Vienna](#vienna-and-amsterdam) | 72 | 9:38 |
 | **Grieg** | *Morning Mood* from *Peer Gynt*, complete, in [Amsterdam](#vienna-and-amsterdam) | 65 | 4:26 |
 | **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete, in [Amsterdam](#vienna-and-amsterdam) | 72 | 2:33 |
 | **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it, in [Amsterdam](#vienna-and-amsterdam) | 54 | 6:15 |

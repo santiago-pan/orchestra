@@ -64,6 +64,14 @@ function bigDrum(){
     ...tint(SILVER,...Array.from({length:10},(_,i)=>{const a=i*.62832;return rod(V(-w,Math.cos(a)*(r+.012),Math.sin(a)*(r+.012)),V(w,Math.cos(a)*(r+.012),Math.sin(a)*(r+.012)),.004,.004,6)})),
     ...tint(BLACK,...feet.map(([s,f])=>rod(V(s*.15,-.30,f*.33),V(s*.21,-1.0,f*.36),.013,.013)),...[-1,1].map(f=>rod(V(-.15,-.30,f*.33),V(.15,-.30,f*.33),.013,.013)),...[-1,1].map(s=>rod(V(s*.18,-.72,-.345),V(s*.18,-.72,.345),.010,.010)))]);
 }
+// On its stand, with the head at y = 0
+function snareDrum(){
+  const r=.178,deep=.13,around=(n,f)=>Array.from({length:n},(_,i)=>f(Math.cos(i*6.2832/n),Math.sin(i*6.2832/n)));
+  return merge([...tint('#b9853f',rod(V(0,-deep,0),V(0,-.004,0),r,r,36)),...tint('#f3eee2',new T.CylinderGeometry(r-.004,r-.004,.006,36).translate(0,-.001,0)),
+    ...tint(SILVER,ring(r+.004,.006,0,.004,0,Math.PI/2),ring(r+.004,.006,0,-deep-.002,0,Math.PI/2),...around(8,(x,z)=>rod(V(x*(r+.009),0,z*(r+.009)),V(x*(r+.009),-deep,z*(r+.009)),.0045,.0045,6))),
+    ...tint(BLACK,rod(V(0,-deep-.04,0),V(0,-.62,0),.012,.012,8),...around(3,(x,z)=>rod(V(0,-deep-.06,0),V(x*(r+.004),-deep+.01,z*(r+.004)),.008,.008,6)),...around(3,(x,z)=>rod(V(0,-.52,0),V(x*.27,-.88,z*.27),.010,.010,6)))]);
+}
+const drumstick=()=>merge(tint('#d9b783',rod(V(0,0,-.05),V(0,0,.33),.0072,.0045,8),ball(.0065,0,0,.342,1,1,1.6,8,6)));
 // The outside, with the dome and the strap, is +y.
 const plate=()=>merge([...tint('#e2bb62',turned([[0,.034],[.036,.025],[.052,.008],[.14,.001],[.227,-.008],[.226,-.006],[.14,.004],[.052,.012],[.038,.030],[.018,.039],[0,.040]],44)),...tint('#3a1a12',ball(.028,0,.052,0,1,.5,1.5,12,8))]);
 const beater=()=>merge([...tint('#b98d5a',rod(V(0,0,-.06),V(0,0,.33),.008,.007,8)),...tint('#ece4d2',ball(.045,0,0,.36,1,1,.95,14,10))]);

@@ -44,10 +44,10 @@ HOUSES = {
     'vienna':House('Musikverein, Vienna','Vienna',dict(left=-9.55,right=9.55,floor=0,ceiling=16.75,back=11.08,far=-35.5),17,
         decay=(2.25,2.18,2.04,1.96,1.80,1.62),depth=10.4,seating='organ',
         # The basses stand close to the wall, which makes them 3.7 dB stronger than in the usual hall. Leave them one of these.
-        # The timpani have the organ right behind them.
-        balance={'Double bass':-2.6,'Timpani':-1.6},
+        # The timpani have the organ right behind them. The bass drum is 3.4 dB stronger, the tuba 2.5 and the triangle 2.
+        balance={'Double bass':-2.6,'Timpani':-1.6,'Tuba':-1.6,'Bass drum':-2.6,'Triangle':-2},
         at=(48.2006,16.3722),built='Theophil Hansen, 1870',holds='1,744 seats, and room for 300 to stand',size='48.9 × 19.1 × 17.75 m',
-        story='The Golden Hall, home of the New Year’s Concert. The Beethoven and Brahms played here were first heard in Vienna, the city where Vivaldi died in 1741.',
+        story='The Golden Hall, home of the New Year’s Concert, where The Blue Danube is a yearly encore. The Beethoven and Brahms played here were first heard in Vienna, the city where Vivaldi died in 1741.',
         seats={'balcony':(0,-25.9,7.0)},
         credit="""Hall: modelled on the Golden Hall of the Musikverein in Vienna (Theophil Hansen, 1870), from published figures. It is not a recording made there,
 and the Musikverein has no part in it. Size and stage: https://www.musikverein.at

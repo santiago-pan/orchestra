@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import carmen, fifth, grieg, king, mahler, summer as vivaldi, swan, tell
+from scores import carmen, danube, fifth, grieg, king, mahler, summer as vivaldi, swan, tell
 from scores.engraved import Piece
 from src.halls import HOUSES, USUAL
 from src.score import ROOT
@@ -116,13 +116,21 @@ def adagietto():
             (39,'Flowing'),(47,'A new key'),(60,'Brighter'),(72,'Glissando'),(74,'The tune returns'),(86,'Slower still'),(95,'The last height'),(100,'Dying away')],
         credits=mahler.CREDITS)
 
+def waltz():
+    return Piece('The Blue Danube','Johann Strauss II  /  Waltz  ·  Op. 314',{1:danube.score(),2:danube.score()},None,beat={1:1.5,2:3},clock=danube.clock(),route=danube.ROUTE,trill='written',
+        balance={'Horn':-6.5,'Timpani':-4,'Violins':9,'Violins II':4.5,'Harp':-8,'Snare drum':-4},range=.78,leads=danube.LEADS,
+        chapters=[((1,1),'Daybreak'),((2,23),'Waltz time'),((2,45),'First waltz'),((2,45),'First waltz again',2),((2,99),'Second waltz'),
+            ((2,134),'Third waltz'),((2,169),'Fourth waltz'),((2,211),'Fifth waltz'),
+            ((2,275),'Coda'),((2,353),'The first tune returns'),((2,385),'Farewell'),((2,414),'Home')],
+        credits=danube.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
     'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop),
-    'adagietto':('Adagietto',adagietto),'beethoven-5':('Fifth',fifth.in_hall)}
+    'adagietto':('Adagietto',adagietto),'blue-danube':('Blue-Danube',waltz),'beethoven-5':('Fifth',fifth.in_hall)}
 
 # Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
-HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam','beethoven-5':'amsterdam',
+HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','blue-danube':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam','beethoven-5':'amsterdam',
     'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin'}
 
 # The first piece in the programme of a hall, where the orchestra tunes and the conductor walks on. library.json has the order.

@@ -24,7 +24,7 @@ const STRINGS={
   'Double bass':{size:[1.12,1.55,.19,'#5a250d',.96,false],open:[28,33,38,43],bow:.54,thick:1.7,low:true,pin:.17,stands:true},
 };
 const SAME={'Solo violin':'Violins','Violins II':'Violins','Violin I':'Violins','Violin II':'Violins',Viola:'Violas',Cello:'Cellos'};
-const STICKS={Timpani:1,Glockenspiel:1},CRASH={'Bass drum':1,Cymbals:1,Triangle:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||CRASH[n]||KEYS[n]||n==='Harp');
+const STICKS={Timpani:1,Glockenspiel:1,'Snare drum':1},CRASH={'Bass drum':1,Cymbals:1,Triangle:1},KEYS={Harpsichord:1},known=n=>!!(STRINGS[SAME[n]||n]||WINDS[n]||STICKS[n]||CRASH[n]||KEYS[n]||n==='Harp');
 // Where players look. Violins and cellos turn a little towards the audience.
 const LOOK=n=>/^(Viol|Cell)/.test(n)?[0,-1.6]:n==='Double bass'?[0,-.6]:[0,-1.2];
 
@@ -61,7 +61,11 @@ class Player{
       this.drums.forEach((d,i)=>{for(const k of house.kettle(i,d.R))house.fix(add(k),at(d.x,.88,d.z))});
     }
     if(name==='Glockenspiel')house.fix(add(house.thing('bars',bars)),at(0,0,.42));
-    if(STICKS[name]){this.sticks=new Sticks(this.line,name==='Timpani'?.62:9);this.beaters=[add(house.thing('mallet',mallet)),add('mallet')]}
+    if(name==='Snare drum')house.fix(add(house.thing('snare drum',snareDrum,'lacquer')),at(0,.90,.50,.10));
+    if(STICKS[name]){
+      this.sticks=new Sticks(this.line,{Timpani:.62,'Snare drum':.4}[name]||9);
+      const k=name==='Snare drum'?house.thing('drumstick',drumstick):house.thing('mallet',mallet);this.beaters=[add(k),add(k)];
+    }
     if(name==='Bass drum'){house.fix(add(house.thing('big drum',bigDrum,'lacquer')),at(.50,1.02,.32));this.beater=add(house.thing('beater',beater))}
     if(name==='Cymbals'){const k=house.thing('plate',plate,'metalwood');this.plates=[add(k),add(k)]}
     if(name==='Triangle'){this.hung=add(house.thing('triangle',triangle,'metalwood'));this.beater=add(house.thing('striker',striker,'metalwood'))}
@@ -153,6 +157,7 @@ class Player{
       const [h,p]=this.sticks.at(n,t),up=this.line.up(t),lift=mix(.10,h,up);
       let x,y,z;
       if(this.name==='Timpani'){const d=this.drum(p)||this.drums[0];const r=Math.hypot(d.x,d.z);x=d.x*(1-.62*d.R/r)+arm.side*.06;z=d.z*(1-.62*d.R/r);y=.89}
+      else if(this.name==='Snare drum'){x=arm.side*.045;z=.50;y=.895}
       else{const u=clamp((p-77)/32);x=.40-.8*u+arm.side*.02;z=.44;y=.915}
       const old=this['aim'+n]||(this['aim'+n]=[x,z]),k=Math.abs(t-(this.then??t))>.5?1:.28;old[0]+=(x-old[0])*k;old[1]+=(z-old[1])*k;
       const to=point(this.base,old[0],y+.02+.26*lift,old[1]),near=Math.hypot(old[0],old[1]),grip=point(this.base,old[0]*(1-.33/near)+arm.side*.05,y+.09+.13*lift,old[1]*(1-.33/near)-.02);

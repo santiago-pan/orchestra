@@ -153,7 +153,7 @@ const PLANS={
     return{half:10,top:13.9,floor:goldenStage(),steps:STEPS.map(([y])=>goldenStep(y)),
       walls:[[[-W,-7],[-W,back],[W,back],[W,-7]]],organ:[5,face,back],gilt:[[[-W,boxes],[-B,boxes],[-B,edge],[B,edge],[B,boxes],[W,boxes]],[[-B,edge],[-B,-7]],[[B,edge],[B,-7]]],dots:women,people:goldenPlaces(),
       // The usual place of this name is on the edge of the boxes.
-      names:{'Violins':[-5.4,-.8]}};
+      names:{'Violins':[-5.4,-.8],'Triangle':[-6.1,11.2],'Bass drum':[-7.6,8.1],'Trombone':[3.45,9.55]}};
   },
   amsterdam(){
     const {face,back,side,edge,front,rear,wide:W}=GEBOUW,line=[],walls=[],columns=[];

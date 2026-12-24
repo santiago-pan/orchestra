@@ -26,10 +26,10 @@ TRILL = .075
 GLISS = 1.1
 
 SEATS = [(r'Piccolo','Piccolo'),(r'Flute','Flute'),(r'Oboe','Oboe'),(r'Clarinet','Clarinet'),
-    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Trombone','Trombone'),(r'Triangle','Triangle'),(r'Bass drum','Bass drum'),(r'Cymbals','Cymbals'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
+    (r'Bassoon','Bassoon'),(r'Horn','Horn'),(r'Trumpet','Trumpet'),(r'Trombone','Trombone'),(r'Triangle','Triangle'),(r'Snare drum','Snare drum'),(r'Bass drum','Bass drum'),(r'Cymbals','Cymbals'),(r'Timpani','Timpani'),(r'Tuba','Tuba'),(r'Harp','Harp'),(r'Harpsichord','Harpsichord'),
     (r'Violin solo','Solo violin'),(r'Violins? (1|I)','Violins'),(r'Violins? (2|II)','Violins II'),(r'Violas?','Violas'),(r'(Violonc|C)ello?s?','Cellos'),(r'Contrabass|Double ?bass','Double bass')]
 
-ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani','Triangle','Bass drum','Cymbals',
+ORDER = ['Piccolo','Flute','Oboe','Clarinet','Bassoon','Horn','Trumpet','Trombone','Tuba','Timpani','Triangle','Snare drum','Bass drum','Cymbals',
     'Harp','Harpsichord','Solo violin','Violins','Violins II','Violas','Cellos','Double bass']
 # Players at a desk with another name
 EXTRA = {'Contrabassoon':('Bassoon',2),'Alto Trombone':('Trombone',0),'Tenor Trombone':('Trombone',1),'Bass Trombone':('Trombone',2)}
@@ -283,14 +283,19 @@ class Piece:
             q = bars[n.bar-1]+float(n.at)
             if opening-1e-6<=q<closing:
                 beats.setdefault(q,[]).append(n)
-        slurred = False
+        slurred,before = False,-1e9
         for q,chord in sorted(beats.items()):
             graces, chord = [n for n in chord if n.grace],[n for n in chord if not n.grace]
+            # Grace notes lead into the beat. After a very short note there is no room for that, and they start on it.
+            first,grace,late = here(q)-.072*len(graces),.072,0
+            if graces and chord and first<before+.02:
+                first,grace = here(q),min(.072,(here(q+float(min(n.length for n in chord)))-here(q))/(len(graces)+1))
+                late = grace*len(graces)
+            before = here(q)
             for i,n in enumerate(graces):
-                # Grace notes lead into the beat.
-                a = here(q)-.072*(len(graces)-i)
+                a = first+grace*i
                 v = 86*beside(q) if strings else level(q)*.86
-                notes.append(Note(a,a+.072,n.pitch,round(v),'slur' if i and (strings or bowed_alone) else '',player))
+                notes.append(Note(a,a+grace,n.pitch,round(v),'slur' if i and (strings or bowed_alone) else '',player))
             into = slurred or bool(graces)
             for n in chord:
                 plucked = strings and (n.pizzicato and n.bar<bowed or self.pluck[0]<=n.bar<=self.pluck[1])
@@ -322,6 +327,8 @@ class Piece:
                 for i,(offset,length) in enumerate(pieces):
                     at = q+float(offset)
                     a,b = here(at),here(at+float(length))
+                    if late and not offset:
+                        a += late
                     size = b-a
                     style = ''
                     joined = n.slurred or into or fast
@@ -392,12 +399,16 @@ class Piece:
         special = ('pizzicato','spiccato','staccato','tremolo')
         style_of = lambda n: n.mark if n.mark in special else ''
         channels = [c for c in range(16) if c!=9]
+        pitched = [d for d in parts if d not in KIT]
+        # There are fifteen channels for instruments with a pitch. In a larger orchestra the tuba plays on the trombones' one.
+        shared = {'Tuba':'Trombone'} if len(pitched)>len(channels) and {'Tuba','Trombone'}<=set(pitched) else {}
+        given = {d:channels.pop(0) for d in pitched if d not in shared}
         for desk,ns in parts.items():
-            channel = 9 if desk in KIT else channels.pop(0)
+            channel = 9 if desk in KIT else given[shared.get(desk,desk)]
             for player,style in sorted({(n.player,style_of(n)) for n in ns}):
                 number = f' {player+1}' if desk in WINDS and any(n.player for n in ns) else ''
                 track = mid.add_track(f'{desk}{number} {style}'.strip())
-                track.append(mido.Message('program_change',channel=channel,program=DESKS[desk][0]))
+                track.append(mido.Message('program_change',channel=channel,program=DESKS[shared.get(desk,desk)][0]))
                 events = []
                 if desk in shapes and style==next(n.mark if n.mark in ('pizzicato','spiccato','tremolo') else '' for n in ns) and player==ns[0].player:
                     events += [(ticks(t),0,'cc',0,round(127*min(1,float(np.interp(t,*zip(*shapes[desk])))/1.12))) for t in np.arange(0,times[-1],.1)]
@@ -420,12 +431,13 @@ class Piece:
 
     def beats(self):
         """When the conductor's beat falls, and whether it starts a bar."""
-        out = []
+        out,phase,full = [],Fraction(0),0
         for (m,a,skip,b),begin in zip(self.route,self.starts):
             # A piece that changes its time signature has a step in the route for each.
-            full = Counter(self.bars[m][a-1:b]).most_common(1)[0][0]
+            # A step of one short bar belongs to the time before it.
+            full = max(Counter(self.bars[m][a-1:b]).most_common(1)[0][0],full if a==b else 0)
             step = Fraction(self.beat[m]).limit_denominator(16)
-            q, phase = begin, Fraction(0)
+            q = begin
             for bar in range(a,b+1):
                 size = self.bars[m][bar-1]
                 if bar==1 and size<full:
