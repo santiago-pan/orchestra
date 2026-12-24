@@ -38,6 +38,7 @@ class ShorthandTests(unittest.TestCase):
         self.assertEqual([[n.pitch for n in p.notes] for p in s.parts],[[71,69],[68,69]])
         # A string section plays both.
         self.assertEqual(sorted(n.pitch for n in line('1 b4/g4:6').notes),[68,71])
+        self.assertEqual(sorted(n.pitch for n in line('1 e5/b4/g4/b3:6').notes),[59,68,71,76])
 
     def test_ties_join_over_the_bar(self):
         notes = line('1 b4/g4:6~\n2 b4/g4:3 b4:3').notes

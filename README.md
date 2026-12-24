@@ -19,7 +19,7 @@
 
 [![The orchestra seen from the conductor's podium during the finale of Beethoven's Fifth, with the list of songs beside it](docs/images/hero.jpg)](https://orchestra.pancarneiro.com/)
 
-**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Brahms, Bach, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
+**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Rossini, Brahms, Bach, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
 
 <p align="center">
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
@@ -60,6 +60,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 | **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete | 72 | 2:33 |
 | **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete | 70 | 2:47 |
 | **Bizet** | *Carmen*, Prelude, complete | 72 | 3:37 |
+| **Rossini** | *William Tell*, the finale of the overture, complete | 71 | 3:28 |
 | **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it | 54 | 6:15 |
 | **attr. Purcell** | *Ground in C minor*, complete, for string quartet | 4 | 3:04 |
 
@@ -160,6 +161,7 @@ Orchestra stands on the work of musicians, engineers and editors who gave their 
 - **Scores:** [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) by Mark Gotham and contributors, the [Mutopia Project](https://www.mutopiaproject.org/) and [IMSLP](https://imslp.org).
 - **Audience:** recorded in the Concertgebouw, Amsterdam, by Beeld en Geluid, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The concert recording of the Beethoven finale carries the same licence.
 - **Vivaldi:** engraved by the Mutopia Project from the 1725 print, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recordings of *Summer* carry the same licence.
+- **Rossini:** the finale of *William Tell* typeset by Max Wilkinson, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), corrected and completed here from the score of 1899.
 - **Purcell:** *King Arthur* engraved by Jean-Charles Malahieude for the Choral Public Domain Library, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), scored here for orchestra.
 
 The performers and full details are in [CREDITS.md](CREDITS.md). Keep them with anything you render.

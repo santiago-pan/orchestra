@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import carmen, grieg, king, summer as vivaldi, swan
+from scores import carmen, grieg, king, summer as vivaldi, swan, tell
 from scores.engraved import Piece
 from src.score import ROOT
 
@@ -101,9 +101,16 @@ def bullring():
             (101,'Last return'),(121,'Fate'),(139,'Rising'),(147,'Last chord')],
         credits=carmen.CREDITS)
 
+def gallop():
+    return Piece('William Tell Overture, Finale','Gioachino Rossini  /  Guillaume Tell  ·  Overture',tell.score(),None,beat=1,clock=tell.clock(),route=tell.ROUTE,trill='written',
+        balance={'Horn':-5,'Timpani':-3,'Violins':9.5,'Violins II':7,'Piccolo':6,'Flute':1.5,'Triangle':6,'Cymbals':2,'Bass drum':2},range=.92,leads=tell.LEADS,
+        chapters=[(226,'The call'),(243,'The gallop'),(259,'Full orchestra'),(275,'Whispering violins'),(283,'The gallop again'),(299,'Charge'),
+            (315,'Quick and quiet'),(343,'Charge again'),(383,'Last return'),(399,'Racing home'),(447,'The finish'),(473,'Last chords')],
+        credits=tell.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
-    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring)}
+    'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop)}
 
 def make(piece, out, concert):
     parts,shapes = piece.score()

@@ -87,6 +87,14 @@ https://imslp.org/wiki/Carmen_(Bizet,_Georges)
 The timing of the fast part was measured from the Musopen recording, CC0 1.0. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg
 
+Rossini • Guillaume Tell (William Tell), the finale of the overture, typeset by Max Wilkinson, 2008, IMSLP #22579, CC BY 3.0
+https://imslp.org/wiki/Guillaume_Tell_(Rossini,_Gioacchino)
+https://creativecommons.org/licenses/by/3.0/
+Changed: converted to scores/source/Rossini_William_Tell_Finale.txt, and corrected and completed from the full score printed by
+Breitkopf & Härtel in 1899, IMSLP #33461, public domain. That file lists the changes. It, and every recording made from it here, keep this credit.
+Its timing was measured from a recording by the United States Marine Band, 2000, public domain. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg
+
 Piano • Alexander Holm, Salamander Grand Piano, Yamaha C5, CC BY 3.0
 https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
 https://creativecommons.org/licenses/by/3.0/

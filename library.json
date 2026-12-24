@@ -19,6 +19,8 @@
   "group": "Tonight's programme", "hall": {"folder": "Swan-Lake-Hall"}, "room": {"folder": "Swan-Lake"}},
  {"id": "carmen", "title": "Carmen: Prelude", "composer": "Georges Bizet", "about": "The bullring, the Toreador song and the theme of fate, complete",
   "group": "Tonight's programme", "hall": {"folder": "Carmen-Hall"}, "room": {"folder": "Carmen"}},
+ {"id": "william-tell", "title": "William Tell: Finale", "composer": "Gioachino Rossini", "about": "The famous gallop, from the trumpet call to the last chord",
+  "group": "Tonight's programme", "hall": {"folder": "William-Tell-Hall"}, "room": {"folder": "William-Tell"}},
  {"id": "cold-song", "title": "The Cold Song", "composer": "Henry Purcell", "about": "With the winter scene around it in King Arthur",
   "group": "Tonight's programme", "hall": {"folder": "Winter-Hall"}, "room": {"folder": "Winter"}},
  {"id": "ground", "title": "Ground in C minor", "composer": "Attributed to Henry Purcell", "about": "Complete, for string quartet",

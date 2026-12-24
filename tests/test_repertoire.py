@@ -65,8 +65,9 @@ class PieceTests(unittest.TestCase):
                 desk,player = p.seats[part.name]
                 want = {n.pitch for n,k in zip(part.notes,times) if k}
                 self.assertLessEqual(want,{n.pitch for n in parts[desk]},(name,part.name))
+            shortest = .04 if name=='william-tell' else .05  # A run of seven notes into bar 300
             for desk,notes in parts.items():
-                self.assertTrue(all(n.end-n.start>.05 and 1<=n.velocity<=118 for n in notes),(name,desk))
+                self.assertTrue(all(n.end-n.start>shortest and 1<=n.velocity<=118 for n in notes),(name,desk))
                 self.assertLess(max(n.end for n in notes),p.duration)
 
     def test_through_midi(self):
