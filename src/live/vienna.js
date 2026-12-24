@@ -225,7 +225,7 @@ function makeGolden(){
   list.push([box(10,ceiling-5-deck+floor+1,back-face-.75,0,(deck+11.3)/2,-(back+face+.75)/2),'#8a6328'],[box(10,deck-floor,back-face,0,(deck+floor)/2,-(back+face)/2),cream]);
   // Below: white panels between gilded pilasters, and four columns in front
   for(const x of [-3.65,0,3.65]){list.push([hang(new T.PlaneGeometry(2.1,3.0).translate(0,2.6,0),O,x,.03),crimson],[hang(new T.PlaneGeometry(1.98,2.88).translate(0,2.6,0),O,x,.04),pale]);lace.push(hang(sheet(1.0,.5,3.4,.6),O,x,.06))}
-  for(const x of [-4.8,-2.4,-1.2,1.2,2.4,4.8]){const out=Math.abs(x)<4?.45:.08;list.push([hang(box(.34,deck-.84,.3,0,(deck+.84)/2,0),O,x,out),'#b38a42']);lace.push(hang(sheet(.24,3.0,2.7,.2,2),O,x,out+.16));gold.push(hang(box(.5,.34,.46,0,deck-.85,0),O,x,out),hang(box(.46,.2,.42,0,.96,0),O,x,out))}
+  for(const [x,out] of PILASTERS){list.push([hang(box(.34,deck-.84,.3,0,(deck+.84)/2,0),O,x,out),'#b38a42']);lace.push(hang(sheet(.24,3.0,2.7,.2,2),O,x,out+.16));gold.push(hang(box(.5,.34,.46,0,deck-.85,0),O,x,out),hang(box(.46,.2,.42,0,.96,0),O,x,out))}
   gold.push(hang(box(10.4,.2,.95,0,deck-.6,0),O,0,.35));
   for(const s of [-1,1]){
     const x=s*7.35;

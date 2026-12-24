@@ -5,7 +5,7 @@ import {join} from 'node:path';
 const root=process.argv[2],files=process.argv[3].split(',');
 console.warn=()=>{};
 const THREE=createRequire(import.meta.url)(join(root,'vendor/three/three.min.js'));
-const plans=readFileSync(join(root,'src/plans.js'),'utf8'),{PLANS,walkOn}=new Function(plans+'\nreturn{PLANS,walkOn}')();
+const plans=readFileSync(join(root,'src/plans.js'),'utf8'),{PLANS,walkOn,GOLDEN,PILASTERS}=new Function(plans+'\nreturn{PLANS,walkOn,GOLDEN,PILASTERS}')();
 const kit=new Function('THREE',"'use strict';\n"+plans+files.map(f=>readFileSync(join(root,'src/live',f+'.js'),'utf8')).join('\n'))(THREE);
 const found={halls:kit.halls,songs:{},shapes:{}};
 // Full versions are made as well, and every number in every shape must be a number.
@@ -28,6 +28,15 @@ function closer(house){
 function onStage([,,x,y],{floor,organ:[side,front]=[0,0]}){
   let inside=false;floor.forEach(([a,b],i)=>{const [c,d]=floor.at(i-1);if(b>y!==d>y&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside});
   return inside&&!(Math.abs(x)<side&&y>front);
+}
+// Players and timpani that touch a pilaster of the organ in Vienna, as they are drawn
+function squeezed(players){
+  const hits=(x,y,r)=>PILASTERS.some(([a,out])=>Math.hypot(Math.max(0,Math.abs(x-a)-.25),Math.max(0,GOLDEN.face-out-.23-y))<r),found=[];
+  for(const p of players){
+    if(hits(p.place[0],p.place[1],.12))found.push(p.name);
+    for(const d of p.drums||[]){const v=new THREE.Vector3(d.x,0,d.z).applyMatrix4(p.base);if(hits(v.x,-v.z,d.R))found.push(p.name+' drum')}
+  }
+  return found;
 }
 // The way to the podium: on the platform, clear of everyone's chair, without a jump, and there at the end
 function walks({enters,house,seats,conductor=[0,-.35]}){
@@ -61,6 +70,6 @@ for(const file of readdirSync(join(root,'library/songs')).sort()){
   }
   // A string bow must stay on the hair, and be at the string when a note begins.
   for(const p of house.players)for(const [a,b] of p.line.bow)if(a<.069||a>.931||b<.069||b>.931)early++;
-  found.songs[data.id]={walk:walks(data.stage),off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
+  found.songs[data.id]={squeezed:data.stage.house==='vienna'?squeezed(house.players):[],walk:walks(data.stage),off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
 }
 console.log(JSON.stringify(found));

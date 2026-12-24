@@ -17,7 +17,8 @@ const SCHAROUN_SEATS={...SEATS,balcony:{name:'Balcony',at:[0,-23.1,6.7],look:[0,
 // The halls that can be seen, by the names of src/halls.py. A song without one plays in the usual hall.
 const HALLS={
   hall:{make:makeHall,seats:SEATS,riser,walls:HALL},
-  vienna:{make:makeGolden,seats:GOLDEN_SEATS,riser:goldenRiser,walls:{left:-GOLDEN.wide,right:GOLDEN.wide,ceiling:GOLDEN.ceiling,back:GOLDEN.face,far:GOLDEN.far}},
+  // The timpani stand between two pilasters of the organ, where there is room for a pair of drums.
+  vienna:{make:makeGolden,seats:GOLDEN_SEATS,riser:goldenRiser,timpani:{at:[-1.8,10.6],most:2},walls:{left:-GOLDEN.wide,right:GOLDEN.wide,ceiling:GOLDEN.ceiling,back:GOLDEN.face,far:GOLDEN.far}},
   amsterdam:{make:makeGebouw,seats:GEBOUW_SEATS,riser:gebouwRiser,walls:{left:-GEBOUW.wide,right:GEBOUW.wide,ceiling:GEBOUW.ceiling,back:GEBOUW.back,far:GEBOUW.far}},
   // above is where to look down from, when something hangs over the players.
   berlin:{make:makePhilharmonie,seats:SCHAROUN_SEATS,riser:scharounRiser,walls:SCHAROUN.heard,above:[0,-3.6,10.6]},

@@ -63,6 +63,7 @@ class LiveTests(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(song['players'],song['seats'])
                 self.assertEqual(song['off'],[],'Not on the stage seen from above')
+                self.assertEqual(song['squeezed'],[],'Inside a pilaster of the organ')
                 self.assertEqual((song['bad'],song['offbow']),(0,0))
                 near = min(5,song['players'])
                 self.assertEqual(song['near']['heads'],[song['people']-near,near])

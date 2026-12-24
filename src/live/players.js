@@ -35,7 +35,7 @@ class Player{
     this.string=STRINGS[SAME[name]||name];this.wind=WINDS[name]&&house.winds[name];
     this.solo=name==='Solo violin';this.stands=!!(this.string?.stands||this.solo||STICKS[name]||CRASH[name]);this.hip=this.stands?HIP.standing:HIP.seated;
     let h=house.riser(x,y),[tx,ty]=this.solo?[x+.9,y-2]:LOOK(name),turn=Math.atan2(tx-x,y-ty);
-    if(name==='Timpani'){const far=Math.hypot(x,y),k=(far+.4)/far;x*=k;y*=k;h=house.riser(x,y)}
+    if(name==='Timpani'){const far=Math.hypot(x,y),k=(far+.4)/far;[x,y]=house.timpani?.at||[x*k,y*k];h=house.riser(x,y)}
     if(name==='Harpsichord'){x-=1.2;turn=Math.PI/2}
     this.base=pose(spot(x,y,h),euler(0,turn+(r()-.5)*.10,0));this.place=[x,y,h];this.turn=turn;
     const who=looks(r),add=(k,t)=>house.troupe.add(k,t),{woman,skin}=who,cut=woman?'B':'A';this.broad=woman?.169:SHOULDER[0];
@@ -55,7 +55,7 @@ class Player{
   furnish(add){
     const {name,house,base}=this,at=(x,y,z,rx=0,ry=0)=>M().multiplyMatrices(base,pose([x,y,z],euler(rx,ry,0)));
     if(name==='Timpani'){
-      const pitches=[...new Set(this.line.high)].sort((a,b)=>a-b),n=clamp(pitches.length,2,4);
+      const pitches=[...new Set(this.line.high)].sort((a,b)=>a-b),n=clamp(pitches.length,2,house.timpani?.most||4);
       this.drums=Array.from({length:n},(_,i)=>{const a=(n-1)/2*.98-i*.98,R=.37-.025*i;return{x:Math.sin(a)*.86,z:Math.cos(a)*.86-.06,R}});
       this.drum=p=>this.drums[Math.min(n-1,Math.max(0,Math.floor(pitches.indexOf(p)*n/Math.max(1,pitches.length))))];
       this.drums.forEach((d,i)=>{for(const k of house.kettle(i,d.R))house.fix(add(k),at(d.x,.88,d.z))});
@@ -267,7 +267,7 @@ class Conductor{
 // Everyone on stage, for one song
 class House{
   constructor(info,desks){
-    this.riser=hallOf(info).riser;this.troupe=new Troupe();this.fixed=[];this.winds={};this.players=[];
+    this.riser=hallOf(info).riser;this.timpani=hallOf(info).timpani;this.troupe=new Troupe();this.fixed=[];this.winds={};this.players=[];
     const std=o=>new T.MeshStandardMaterial({vertexColors:true,...o}),t=this.troupe;
     this.stuff={cloth:std({roughness:.80}),...complexion(),varnish:std({roughness:.28,envMapIntensity:1.1}),lacquer:std({roughness:.3}),metal:std({roughness:.24,metalness:.95}),metalwood:std({roughness:.42,metalness:.35}),paper:std({roughness:.95,emissive:'#4a3c28'})};
     const made=kept('bodies',bodies),group={bust:'skin',sheet:'paper'};

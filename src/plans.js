@@ -24,6 +24,8 @@ function hallPlaces(){
 // 48.9 m long, 19.1 m wide and 17.75 m high. The stage is a metre above the stalls. src/halls.py has the same walls.
 // face is the front of the organ, deck the floor of the balcony, and bay the distance between two caryatids.
 const GOLDEN={wide:9.55,ceiling:16.75,back:13.43,face:11.08,far:-35.5,floor:-1,deck:5.4,rail:6.4,bay:2.31,first:10.6,edge:-1.25,box:6.9,boxes:.4,rear:-25};
+// Pilasters below the organ, half a metre wide at the foot: x, and how far the middle of each is in front of the organ. Nobody can stand there.
+const PILASTERS=[-4.8,-2.4,-1.2,1.2,2.4,4.8].map(x=>[x,Math.abs(x)<4?.45:.08]);
 // Wooden steps across the whole stage, straight in the middle and coming forward at the sides
 const STEPS=[[6.78,.28],[8.03,.56],[9.28,.84]],SLANT=.63;
 const goldenRiser=(x,y)=>STEPS.reduce((h,[from,to])=>y+SLANT*Math.max(0,Math.abs(x)-4)>=from?to:h,0);
