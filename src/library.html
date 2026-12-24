@@ -27,10 +27,11 @@ nav h2{font:550 11px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-
 nav h2:first-of-type{margin-top:4px}
 .house{display:flex;align-items:center;gap:7px;text-align:left;margin:14px 6px 2px;padding:6px;font-size:12.5px;color:var(--gold)}
 h2+.house{margin-top:2px}
-.song{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:8px}
+.song{display:grid;color:inherit;text-decoration:none;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:8px}
 .song b{font:normal 18px/1.25 Georgia,serif;letter-spacing:-.01em}
 .song span{color:var(--muted);font-size:12.5px;grid-column:1}
 .song time{grid-row:1;grid-column:2;color:var(--muted);font:12px/23px ui-monospace,Menlo,monospace}
+.song:hover{color:#fff;background:#ffffff10}
 .song[aria-current=true]{background:#ffffff12}
 .song[aria-current=true] b,.song[aria-current=true] time{color:var(--gold)}
 #through{position:relative;color:var(--muted)}
@@ -413,7 +414,7 @@ async function choose(i,go){
   if(linked()!==index&&(mine>1||linked()>=0))try{history.replaceState(null,'',address(s.id)+(online?location.search:''))}catch{}
   $('#message').textContent='';$('#play').disabled=true;$('#chapters').replaceChildren();
   tell(s);$('h1').textContent=s.title;$('#about').textContent=s.about;
-  document.title=s.title+' · Orchestra';
+  if(linked()>=0)document.title=s.title+', '+s.composer+' · Orchestra';
   describe();if(atlas)visit(shown);
   // In a narrow window the list is below the stage. Go up to the stage once something is chosen there.
   if(matchMedia('(max-width:860px)').matches){if(go)scrollTo({top:0,behavior:'smooth'})}else s.button.scrollIntoView({block:'nearest'});
@@ -486,15 +487,18 @@ for(const [name,a] of Object.entries(sound)){
 
 // The programme, hall by hall
 let group='';
+// Online the list is already there for those who read the page without its script.
+$('#list')?.remove();
 $('#credits').before(card('h2','Tonight’s programme'));
 for(const [i,s] of songs.entries()){
   if(s.hall!==group){
     const p=places[group=s.hall],id=group,h=document.createElement('button');h.className='house';h.title='Show this hall on the map';h.append(document.querySelector('#world svg').cloneNode(true),p.city?p.name+', '+p.city:p.name);
     h.onclick=()=>chart(true,id);$('#credits').before(h);
   }
-  const b=s.button=document.createElement('button');b.className='song';
+  // A link, so that it can also be opened in a new tab
+  const b=s.button=document.createElement('a');b.className='song';b.href=address(s.id);
   const title=document.createElement('b'),by=document.createElement('span');title.textContent=s.title;by.textContent=s.composer;s.time=document.createElement('time');
-  b.append(title,s.time,by);b.onclick=()=>{if(atlas)chart(false);choose(i,true)};$('#credits').before(b);
+  b.append(title,s.time,by);b.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(atlas)chart(false);choose(i,true)};$('#credits').before(b);
 }
 const toggle=()=>{if(song&&!$('#play').disabled)playing?stop():start()};
 $('#play').onclick=toggle;$('#previous').onclick=()=>choose(index-1,playing);$('#next').onclick=()=>choose(index+1,playing);

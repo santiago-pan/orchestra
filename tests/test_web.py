@@ -51,13 +51,29 @@ class WebTests(unittest.TestCase):
             self.assertEqual((ROOT/'dist'/hall['picture'].split('?')[0]).read_bytes()[:2],b'\xff\xd8')
         # Every song has a page of its own, with its name in the preview of a shared link.
         self.assertEqual({p.stem for p in (ROOT/'dist/pages').glob('*.html')},{s['id'] for s in songs})
+        texts = set()
         for s in songs:
             self.assertRegex(s['id'],r'^[a-z0-9-]+$')
             self.assertFalse((ROOT/'dist'/s['id']).exists(),'This address belongs to a file')
             alone = (ROOT/'dist/pages'/(s['id']+'.html')).read_text()
             self.assertIn(f'<link rel="canonical" href="{web.SITE}{s["id"]}">',alone)
             self.assertIn(f'<meta property="og:title" content="{escape(s["title"])}, {escape(s["composer"])}">',alone)
-            self.assertEqual(alone[alone.index('<style>'):],page[page.index('<style>'):])
+            for part in ('<style>','<div id="stage">'):
+                end = '<body>' if part=='<style>' else '</html>'
+                self.assertEqual(alone[alone.index(part):alone.index(end)],page[page.index(part):page.index(end)])
+            # Its words are there without the script, and nothing else on the page says otherwise.
+            self.assertIn(f'<title>{escape(s["title"])}, {escape(s["composer"])} · Orchestra</title>',alone)
+            self.assertIn(f'<h1>{escape(s["title"])}</h1>',alone)
+            facts = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',alone,re.S)[1])
+            self.assertEqual((facts['@type'],facts['url'],facts['name']),('MusicRecording',web.SITE+s['id'],s['title']))
+            self.assertEqual('composer' in facts['recordingOf'],not s['composer'].startswith('Attributed'))
+            told = re.search(r'<meta name="description" content="(.*?)">',alone)[1]
+            self.assertLess(len(told),180,s['id'])
+            texts.add(told)
+        self.assertEqual(len(texts),len(songs))
+        # Every song can be reached by a plain link.
+        self.assertEqual(re.findall(r'<a class="song" href="/([^"]+)"',page),[s['id'] for s in songs])
+        self.assertIn(f'<title>{web.TITLE}</title>',page)
         # A search engine is told of the page and of every song.
         tree = ElementTree.parse(ROOT/'dist/sitemap.xml')
         listed = [loc.text for loc in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
