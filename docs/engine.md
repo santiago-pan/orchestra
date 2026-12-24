@@ -104,9 +104,20 @@ The second is the Main Hall of the Concertgebouw in Amsterdam:
 
 Three things are estimates, because no published figure was found: the stage is 1.5 m high, judged from photographs, and its 10.8 m from the edge to the organ and the 4.9 m behind the front of the organ are measured on [the architect's floor plan](https://commons.wikimedia.org/wiki/File:A.L._van_Gendt_Concertgebouw_1.jpg). That stage is wide and shallow, so `SEATINGS` in [hall.py](../src/hall.py) brings the rows closer together and spreads the horns, trombones, basses and percussion around the strings. Basses and timpani play a little softer here, as in Vienna. The [3D hall](../src/live/amsterdam.js) follows photographs. The names of the composers on the walls are the ones [Wikipedia lists](https://en.wikipedia.org/wiki/Concertgebouw,_Amsterdam), but which name is where is partly a guess. The Concertgebouw has no part in this.
 
+The third is the Philharmonie in Berlin, where the audience sits all around the orchestra:
+
+| | The real hall | The model |
+|---|---|---|
+| Length and height | about 61 m, measured on [the architect's section](http://aparcsoc.blogspot.com/2015/01/berlin-philharmonie-architectural.html), and [22 m above the stage](https://www.berliner-philharmoniker.de/en/about-us/philharmonie/acoustic/) | 62 m, and 21 m |
+| Stage | [18 × 16 m](https://www.ticketpiloten.de/orte/berlin/philharmonie/) | 17 to 21 m wide and 19 m deep, with the seats on its last steps |
+| Clouds over the stage | [ten, 12 m up](https://www.berliner-philharmoniker.de/en/about-us/philharmonie/acoustic/) | ten, 12 to 13 m up |
+| Echo at 125, 250, 500, 1000, 2000 and 4000 Hz, with an audience | [2.10, 1.85, 1.85, 1.95, 1.80, 1.60 s](https://doi.org/10.1121/1.2221392) | within 5%, which the same test checks |
+
+A hall like this has no four walls. The first echoes are worked out for a box of the surfaces that send them: the clouds, the fronts of the terraces beside and behind the orchestra, and the far wall. The width of that box, 27 m, is an estimate, and so are the heights of the terraces, which come from the section and from photographs. How strong the late echo is follows from the 21,000 m³ of air that acousticians give for the hall. The house itself says 26,000. The [3D hall](../src/live/berlin.js) has every block of [the seating plan](https://www.berliner-philharmoniker.de/en/concerts/ticket-info/price-list-floor-plan/), a little simplified, with 2,260 of its seats, which are about 2,400. Two of the basses stand on the first step around the orchestra, and the lowest instruments play a little softer, as in the other halls. The Berliner Philharmoniker have no part in this.
+
 **One performance in several halls.** Render the piece once for each, and name the other folders under `also` in [library.json](../library.json). The page then offers the cities, and fades from one recording to the other at the same moment of the music. The builder refuses a render with other notes or another length. The concert version of the Beethoven takes `--house` as well.
 
-To add a hall, describe it in halls.py, put its measures and its stage in [plans.js](../src/plans.js), draw it in [src/live](../src/live), and name it in [view.js](../src/live/view.js). The 3D hall and the stage seen from above both use plans.js, so they always agree. A test compares the walls you hear with the walls you see. The stage in Vienna has no room behind the brass, so a piece with timpani needs another seating plan first.
+To add a hall, describe it in halls.py, put its measures and its stage in [plans.js](../src/plans.js), draw it in [src/live](../src/live), and name it in [view.js](../src/live/view.js). The 3D hall and the stage seen from above both use plans.js, so they always agree. A test compares the walls you hear with the walls you see. In Berlin, where no box can be seen, it compares the box in plans.js. The stage in Vienna has no room behind the brass, so a piece with timpani needs another seating plan first.
 
 **Any piece can use it.** Add `--hall` to a score, such as `.venv/bin/python -m scores.ground --hall --out previews/GroundHallNew`, or to a MIDI file:
 

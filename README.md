@@ -50,7 +50,7 @@ There is also the **balcony**, at the back of the hall. **Follow the music** mov
 
 Open the **Map** to see the halls as lights on a world of dots. Each one has its own programme: choose a city to see the hall, a few facts about it and what is played there, then take a seat. The music plays on while you look around.
 
-[![A dotted map of Europe with lights at Amsterdam and Vienna, and a card that shows the Golden Hall and its programme](docs/images/map.jpg)](https://orchestra.pancarneiro.com/)
+[![A dotted map of Europe with lights at Amsterdam, Berlin and Vienna, and a card that shows the Philharmonie and its programme](docs/images/map.jpg)](https://orchestra.pancarneiro.com/)
 
 ## Vienna or Amsterdam
 
@@ -64,7 +64,15 @@ Choose **Amsterdam** while it plays, and the same bar goes on in the Main Hall o
 
 Beethoven's Fifth opens in Vienna, where it was first heard in 1808, and so does the Allegretto of his Seventh. The finale of the Fifth plays in Amsterdam. The audience you hear before and after it was recorded in the real Concertgebouw. Grieg's two pieces from *Peer Gynt* are there as well: he heard the orchestra of that house in 1897, and invited it to Norway the year after.
 
-Both halls have the real length, width and height, and an echo that lasts as long as the one measured there with an audience, from the bass to the top. They are modelled on the halls and not recorded in them, and neither house has a part in it. [How they were made](docs/engine.md#the-concert-hall).
+## Berlin, with the audience all around
+
+In the **Philharmonie in Berlin** nobody sits opposite the orchestra, because everybody sits around it: on white terraces like vineyards, under a ceiling like a tent, with ten clouds of glass fibre hanging over the players.
+
+[![The orchestra in the middle of white terraces full of people, under hanging clouds, with an open organ on the right](docs/images/berlin.jpg)](https://orchestra.pancarneiro.com/swan-lake)
+
+*Swan Lake* plays there, because Tchaikovsky [conducted the Berlin Philharmonic](https://www.berliner-philharmoniker.de/en/stories/tchaikovsky-and-the-berliner-philharmoniker/) in 1888. So does the third Brandenburg Concerto: the score that Bach sent to the Margrave of Brandenburg is [kept in Berlin](https://en.wikipedia.org/wiki/Brandenburg_Concertos).
+
+The halls follow the size of the real ones, and have an echo that lasts as long as the one measured there with an audience, from the bass to the top. They are modelled on the halls and not recorded in them, and none of these houses has a part in it. [How they were made](docs/engine.md#the-concert-hall).
 
 ## The programme
 
@@ -74,11 +82,11 @@ Both halls have the real length, width and height, and an echo that lasts as lon
 | **Beethoven** | Symphony No. 5, from the return of the scherzo into the finale, in concert in [Amsterdam](#vienna-or-amsterdam) | 68 | 4:57 |
 | **Beethoven** | Symphony No. 7, Allegretto, complete, in [Vienna](#vienna-or-amsterdam) | 63 | 8:20 |
 | **Brahms** | Symphony No. 3, Poco allegretto, complete, in [Vienna or Amsterdam](#vienna-or-amsterdam) | 60 | 6:05 |
-| **Bach** | Brandenburg Concerto No. 3, first movement, complete | 23 | 5:53 |
+| **Bach** | Brandenburg Concerto No. 3, first movement, complete, in [Berlin](#berlin-with-the-audience-all-around) | 23 | 5:53 |
 | **Vivaldi** | *Summer* from *The Four Seasons*, third movement, complete, for solo violin and strings | 21 | 2:42 |
 | **Grieg** | *Morning Mood* from *Peer Gynt*, complete, in [Amsterdam](#vienna-or-amsterdam) | 65 | 3:52 |
 | **Grieg** | *In the Hall of the Mountain King* from *Peer Gynt*, complete, in [Amsterdam](#vienna-or-amsterdam) | 72 | 2:33 |
-| **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete | 70 | 2:47 |
+| **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete, in [Berlin](#berlin-with-the-audience-all-around) | 70 | 2:47 |
 | **Bizet** | *Carmen*, Prelude, complete | 72 | 3:37 |
 | **Rossini** | *William Tell*, the finale of the overture, complete | 71 | 3:28 |
 | **Purcell** | *The Cold Song* from *King Arthur*, with the winter scene around it | 54 | 6:15 |
@@ -125,7 +133,7 @@ flowchart LR
 
 1. **Reading.** Engraved scores are read with their slurs, dots, dynamics, repeats, trills and fermatas. A short file for each piece adds what a conductor would: tempo, balance and who leads.
 2. **Playing.** The engine draws on about 1,800 recordings of single notes and strokes, plus 571 notes found inside recorded wind scales. Long string notes move between a quiet and a loud recording, so a section grows brighter as it grows louder. Repeated notes alternate between takes where there are several, so they don't sound like copies.
-3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high, or in the ones of Vienna and Amsterdam.
+3. **Seating.** Each player has a place on the stage. The direct sound and first reflections are worked out for every seat in a hall 28 m wide and 17 m high, or in the ones of Vienna, Amsterdam and Berlin.
 4. **Showing.** The hall, instruments, faces, hair and concert dress are all shaped in code with [three.js](https://threejs.org), without a single downloaded model. The bows, fingers and breaths all come from the notes.
 
 The sound is rendered ahead of time in Python with NumPy and SciPy. The page itself is plain HTML and JavaScript with no build tools, and also opens straight from the disk.

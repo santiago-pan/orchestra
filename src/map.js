@@ -10,7 +10,7 @@ function makeMap(box,places,pick){
     b.className='pin';b.dataset.place=p.id;city.textContent=p.city;name.textContent=p.name;b.append(dot,city,name);b.onclick=()=>pick(p.id);box.append(b);
   }
   // The middle of the view in degrees of longitude and of the Mercator map, and pixels to a degree
-  let view=null,drawn='';
+  let view=null,drawn='',measured='';
   function frame(w,h,room){
     const xs=halls.map(p=>p.x),ys=halls.map(p=>p.y),[a,b]=[Math.min(...xs),Math.max(...xs)],[c,d]=[Math.min(...ys),Math.max(...ys)];
     const W=Math.max(120,w-room.left-room.right),H=Math.max(120,h-room.top-room.bottom);
@@ -38,6 +38,17 @@ function makeMap(box,places,pick){
     pass(step,0,1);if(fresh>.02&&step>1)pass(step/2,step,fresh);
     ctx.globalAlpha=1;
   }
+  // A name stands to the right of its light, or to the left when another is in the way. Without room for either, only the light is left.
+  function label(w,h,chosen){
+    const size=w+' '+h,done=[],at=p=>[w/2+(p.x-view.x)*view.k,h/2-(p.y-view.y)*view.k];
+    if(size!==measured){measured=size;for(const p of halls){p.pin.classList.remove('bare');p.long=p.pin.offsetWidth}}
+    const box=(p,side)=>{const [x,y]=at(p);return side>0?[x-17,x-17+p.long,y]:[x+17-p.long,x+17,y]};
+    const free=([a,b,y],p)=>a>0&&b<w&&done.every(([c,d,v])=>b<c||d<a||Math.abs(v-y)>36)&&halls.every(o=>{if(o===p)return true;const [x,v]=at(o);return x+9<a||x-9>b||Math.abs(v-y)>27});
+    for(const p of [...halls].sort((a,b)=>(b.id===chosen)-(a.id===chosen))){
+      p.side=[1,-1].find(s=>free(box(p,s),p))||(p.id===chosen?1:0);
+      if(p.side)done.push(box(p,p.side));
+    }
+  }
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
   return {
     // chosen is the hall on the card, here the one where the music is, and force how loud it plays, from 0 to 1
@@ -52,10 +63,11 @@ function makeMap(box,places,pick){
       const now=[w,h,ratio,view.x,view.y,view.k].join();
       if(now!==drawn){const c=still.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);dots(c,w,h);drawn=now}
       g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(still,0,0);g.setTransform(ratio,0,0,ratio,0,0);
+      label(w,h,chosen);
       for(const p of halls){
         const x=w/2+(p.x-view.x)*view.k,y=h/2-(p.y-view.y)*view.k,size=(p.id===chosen?46:30)+(p.id===here?34*force:0),s=g.createRadialGradient(x,y,0,x,y,size);
         s.addColorStop(0,'#fac786'+(p.id===chosen||p.id===here?'cc':'80'));s.addColorStop(.35,'#fac78638');s.addColorStop(1,'#fac78600');g.fillStyle=s;g.fillRect(x-size,y-size,2*size,2*size);
-        p.pin.style.transform=`translate(${x}px,${y}px)`;p.pin.setAttribute('aria-pressed',String(p.id===chosen));p.pin.classList.toggle('here',p.id===here);
+        p.pin.style.transform=`translate(${x-(p.side<0?p.long-34:0)}px,${y}px)`;p.pin.classList.toggle('left',p.side<0);p.pin.classList.toggle('bare',!p.side);p.pin.setAttribute('aria-pressed',String(p.id===chosen));p.pin.classList.toggle('here',p.id===here);
       }
     },
   };

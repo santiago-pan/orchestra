@@ -22,7 +22,7 @@ An engraved file can have slips of its own. The scene from *Swan Lake* was compa
 
 The list of songs goes hall by hall, in the order of [halls.py](../src/halls.py), with the usual hall last. Within a hall it follows library.json. A song belongs to the hall of its folder, and appears on the map in the programme of every hall it plays in. Nothing else needs to be said.
 
-What the map says about a hall is in halls.py too: `at` is its place in degrees north and east, `built`, `holds`, `size` and `story` fill its card, and the echo is the one its sound is made with. Its picture is `src/pictures/<hall>.jpg`, 720 pixels wide and taken from our own balcony. A hall without `at` has a button of its own beside the map. The map frames all its halls by itself, and grows from Europe to the world when one is added far away.
+What the map says about a hall is in halls.py too: `at` is its place in degrees north and east, `built`, `holds`, `size` and `story` fill its card, and the echo is the one its sound is made with. Its picture is `src/pictures/<hall>.jpg`, 720 pixels wide and taken from our own balcony. A hall without `at` has a button of its own beside the map. The map frames all its halls by itself, and grows from Europe to the world when one is added far away. Names move to the other side of their light when two would touch, and a name without any room waits until its hall is chosen.
 
 [map.js](../src/map.js) draws it. The land is a grid of dots in `src/land.js`, 15 kB for the whole world, made once by [land.py](../src/land.py) from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. No map service is asked for anything, so nobody learns what you look at.
 

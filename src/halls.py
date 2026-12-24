@@ -66,4 +66,18 @@ Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of Amer
         credit="""Hall: modelled on the Main Hall of the Concertgebouw in Amsterdam (Adolf Leonard van Gendt, 1888), from published figures. The orchestra was not recorded there,
 and the Concertgebouw has no part in it. Size: https://www.concertgebouw.nl/en/hall-rental/halls
 Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of America 120, 1399 (2006), table I. https://doi.org/10.1121/1.2221392"""),
+    # The Philharmonie: the audience sits all around the orchestra, on terraces like vineyards, so no box fits it. These walls are the surfaces
+    # that send the first echoes to the listener: the clouds that hang 12 m above the stage, the terraces beside it and behind it, and the far wall.
+    # The hall itself is far larger. For 21,000 m3 of air and this echo, reach is the Musikverein's by the square root, as in Amsterdam.
+    # The stage is 18 x 16 m. The architect's plan and section, measured, have 31 m from its edge to either end of the hall.
+    'berlin':House('Philharmonie, Berlin','Berlin',dict(left=-13.5,right=13.5,floor=0,ceiling=12,back=17.4,far=-32.6),20.6,
+        decay=(2.10,1.85,1.85,1.95,1.80,1.60),depth=12.4,seating='terraces',
+        # Again the lowest notes are stronger than in the usual hall, by up to 4 dB.
+        balance={'Double bass':-2.6,'Timpani':-1.6,'Tuba':-1,'Bass drum':-2.8},
+        at=(52.5100,13.3700),built='Hans Scharoun, 1963',holds='about 2,400 seats, all around the orchestra',size='61 m long, and 21 m high above the stage',
+        story='The orchestra sits in the middle. Tchaikovsky conducted the Berlin Philharmonic in 1888, and Bach’s own score of the Brandenburg Concertos is kept in this city.',
+        seats={'balcony':(0,-23.1,6.7)},
+        credit="""Hall: modelled on the Philharmonie in Berlin (Hans Scharoun, 1963), from published figures and drawings. The orchestra was not recorded there,
+and the Berliner Philharmoniker have no part in it. Height and clouds: https://www.berliner-philharmoniker.de/en/about-us/philharmonie/acoustic/
+Echo with an audience: Leo L. Beranek, Journal of the Acoustical Society of America 120, 1399 (2006), table I. https://doi.org/10.1121/1.2221392"""),
 }

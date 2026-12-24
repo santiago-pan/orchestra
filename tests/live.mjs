@@ -24,8 +24,8 @@ function closer(house){
   for(let t=20;t<34;t+=1/30){house.pose(t,.5);const [n,i]=who.look.lids[0],m=house.troupe.kinds[n].place;lids.add(Math.round(1e3*m[i*16+6]))}
   const now=heads();house.players.forEach(p=>{p.near=false});return{heads:now,lids:lids.size};
 }
-// Whether a player seen from above is on the platform, and not inside the organ
-function onStage([,,x,y],{floor,organ:[side,front]}){
+// Whether a player seen from above is on the platform, and not inside an organ that stands on it
+function onStage([,,x,y],{floor,organ:[side,front]=[0,0]}){
   let inside=false;floor.forEach(([a,b],i)=>{const [c,d]=floor.at(i-1);if(b>y!==d>y&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside});
   return inside&&!(Math.abs(x)<side&&y>front);
 }

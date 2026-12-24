@@ -72,6 +72,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #map{position:absolute;inset:0;overflow:hidden}
 .pin{position:absolute;left:-17px;top:-21px;height:42px;display:grid;grid-template:auto auto/14px auto;column-gap:9px;align-content:center;text-align:left;padding:0 10px;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 3px #000}
 .pin i{grid-row:1/3;align-self:center;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid #24190e;box-shadow:0 0 0 1.5px var(--gold)}
+/* The name on the other side of its light, and a light without a name */
+.pin.left{grid-template-columns:auto 14px;text-align:right}
+.pin.left i{grid-column:2;grid-row:1/3}
+.pin.left b{grid-column:1;grid-row:1}
+.pin.left span{grid-column:1;grid-row:2}
+.pin.bare{padding-right:10px;column-gap:0}
+.pin.bare b,.pin.bare span{display:none}
 .pin b{font:normal 18px/1.15 Georgia,serif}
 .pin span{font-size:11.5px;line-height:1.2;color:#cbbeb1}
 .pin[aria-pressed=true]{background:#1a1613c9}
@@ -576,7 +583,7 @@ function paint(){
   if(atlas&&map){
     // Leave room for the card beside the map.
     const side=matchMedia('(min-width:861px)').matches;
-    map.draw({left:side?30:20,right:side?410:70,top:30,bottom:30},shown,songs[index].halls[hall],playing&&desks.length?desks.reduce((a,d)=>a+d.value,0)/desks.length/60:0);
+    map.draw({left:side?30:60,right:side?410:70,top:30,bottom:30},shown,songs[index].halls[hall],playing&&desks.length?desks.reduce((a,d)=>a+d.value,0)/desks.length/60:0);
   }
   requestAnimationFrame(paint);
 }

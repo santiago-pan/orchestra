@@ -12,11 +12,15 @@ const SEATS={
 const GOLDEN_SEATS={...SEATS,balcony:{name:'Balcony',at:[0,-25.9,7],look:[0,4,2.2],fov:36,close:[0,-25.9,7],closeLook:[0,.6,1.6],closeFov:29}};
 // In Amsterdam the balcony is lower, and the winds begin a step closer to the strings.
 const GEBOUW_SEATS={...SEATS,inside:{...SEATS.inside,at:[0,5.45,1.35],close:[0,5.45,1.35]},balcony:{name:'Balcony',at:[0,-26.9,4.6],look:[0,4,2.0],fov:36,close:[0,-26.9,4.6],closeLook:[0,.6,1.4],closeFov:29}};
+// In Berlin it is the first row of the highest terrace.
+const SCHAROUN_SEATS={...SEATS,balcony:{name:'Balcony',at:[0,-23.1,6.7],look:[0,4,2.6],fov:44,close:[0,-23.1,6.7],closeLook:[0,.6,1.6],closeFov:32}};
 // The halls that can be seen, by the names of src/halls.py. A song without one plays in the usual hall.
 const HALLS={
   hall:{make:makeHall,seats:SEATS,riser,walls:HALL},
   vienna:{make:makeGolden,seats:GOLDEN_SEATS,riser:goldenRiser,walls:{left:-GOLDEN.wide,right:GOLDEN.wide,ceiling:GOLDEN.ceiling,back:GOLDEN.face,far:GOLDEN.far}},
   amsterdam:{make:makeGebouw,seats:GEBOUW_SEATS,riser:gebouwRiser,walls:{left:-GEBOUW.wide,right:GEBOUW.wide,ceiling:GEBOUW.ceiling,back:GEBOUW.back,far:GEBOUW.far}},
+  // above is where to look down from, when something hangs over the players.
+  berlin:{make:makePhilharmonie,seats:SCHAROUN_SEATS,riser:scharounRiser,walls:SCHAROUN.heard,above:[0,-3.6,10.6]},
 },hallOf=info=>HALLS[info?.house||'hall'];
 // These move only the camera.
 const VIEWS={follow:'Follow the music',above:'From above'};
@@ -82,7 +86,7 @@ function makeLive(canvas){
       const [x,y,h]=focus.place;if(focus.name==='Harp')return beside(x,y,h);return near(x,y,h+(focus.stands?.35:0),0,false);
     }
     const small=(info.scale??1)<1;
-    if(mode==='above')return shot(small?[0,-3.4,6.4]:[0,-3.2,12.8],small?[0,.2,.4]:[0,5.2,0],small?44:52);
+    if(mode==='above')return shot(small?[0,-3.4,6.4]:hallOf(info).above||[0,-3.2,12.8],small?[0,.2,.4]:[0,5.2,0],small?44:hallOf(info).above?60:52);
     if(mode==='follow'){
       const [from,what]=shots[Math.max(0,last(shots.map(s=>s[0]),t))]||[0,'wide'],u=(t-from)/8;
       if(what==='conductor'&&house.conductor)return shot([1.8-1.1*u,3.5,2.5],[0,-.3,1.5],38);

@@ -17,7 +17,7 @@ from src.score import ROOT
 STEP = 10  # Levels per second, for the lights on stage
 OUT = ROOT/'library'
 # The live view, in the order the files need each other. It takes the measures of the halls from src/plans.js.
-LIVE = ('shapes','hall','vienna','amsterdam','instruments','faces','people','motion','players','view')
+LIVE = ('shapes','hall','vienna','amsterdam','berlin','instruments','faces','people','motion','players','view')
 
 def levels(path, frames):
     x,sr = sf.read(path,dtype='float32')

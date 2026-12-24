@@ -25,8 +25,8 @@ function makeStage(platform,info,desks){
     if(d)seats.push({d,voice,x,y,size:name==='Piano'?.4:.23,glow:0,pulse:0,last:-1});
   }
   for(const d of desks)d.longest=Math.max(...d.notes.map(n=>n[1]-n[0]));
-  // The nearest rows of the stalls and the boxes. The balconies are left out.
-  plan.people.forEach(([x,y,h],i)=>{if(h<2&&y>LOW-.2)crowd.push({x,y,seed:i*57%101/101})});
+  // The nearest rows of the stalls and the boxes, or whoever sits around the stage. The balconies are left out.
+  plan.people.forEach(([x,y,h],i)=>{if(h<(plan.crowd||2)&&y>LOW-.2)crowd.push({x,y,seed:i*57%101/101})});
   function find(e){
     const r=platform.getBoundingClientRect();
     const x=(e.clientX-r.left-view.x)/view.s,y=(view.y-(e.clientY-r.top))/(view.s*view.tilt);
@@ -55,9 +55,11 @@ function makeStage(platform,info,desks){
       path(line);g.strokeStyle='#ffe2bd30';g.stroke();
     }
     g.restore();
-    const [side,front,back]=plan.organ;
-    path([[-side,back],[-side,front],[side,front],[side,back]],true);g.fillStyle='#1d1613';g.fill();g.strokeStyle='#fac7864d';g.stroke();
-    g.strokeStyle='#fac78638';g.beginPath();for(let x=-side+.3;x<side-.1;x+=.3){g.moveTo(X(x),Y(front+.25));g.lineTo(X(x),Y(back-.15))}g.stroke();
+    if(plan.organ){
+      const [side,front,back]=plan.organ;
+      path([[-side,back],[-side,front],[side,front],[side,back]],true);g.fillStyle='#1d1613';g.fill();g.strokeStyle='#fac7864d';g.stroke();
+      g.strokeStyle='#fac78638';g.beginPath();for(let x=-side+.3;x<side-.1;x+=.3){g.moveTo(X(x),Y(front+.25));g.lineTo(X(x),Y(back-.15))}g.stroke();
+    }
     for(const line of plan.walls){path(line);g.strokeStyle='#ffffff30';g.stroke()}
     for(const line of plan.gilt){path(line);g.strokeStyle='#fac78670';g.stroke()}
     g.fillStyle='#d8a54ab0';for(const [x,y] of plan.dots){g.beginPath();g.arc(X(x),Y(y),Math.max(1.6,s*.13),0,7);g.fill()}

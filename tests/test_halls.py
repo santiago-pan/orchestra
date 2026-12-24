@@ -60,10 +60,11 @@ class HallsTests(unittest.TestCase):
                 for b in chairs[:i]:
                     self.assertGreater(np.hypot(a[0]-b[0],a[1]-b[1]),.6,(name,a,b))
 
-    def test_a_large_orchestra_fits_in_amsterdam(self):
-        hall.enter('amsterdam')
+    def test_a_large_orchestra_fits_in_amsterdam_and_berlin(self):
         parts = {d:[Note(0,1,60,60)] for d in ('Violins','Violins II','Violas','Cellos','Double bass','Timpani','Harp','Tuba','Bass drum','Cymbals')}
-        self.assertEqual(hall.stage(parts,[])['house'],'amsterdam')
+        for name in ('amsterdam','berlin'):
+            hall.enter(name)
+            self.assertEqual(hall.stage(parts,[])['house'],name)
 
     def test_a_stage_that_is_too_shallow_says_so(self):
         hall.enter('vienna')

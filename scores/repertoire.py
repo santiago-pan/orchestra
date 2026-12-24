@@ -114,7 +114,8 @@ PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3'
     'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop)}
 
 # Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
-HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam'}
+HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam',
+    'swan-lake':'berlin','brandenburg-3':'berlin'}
 
 def make(piece, out, house=USUAL):
     parts,shapes = piece.score()
