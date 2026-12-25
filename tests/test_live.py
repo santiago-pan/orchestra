@@ -72,6 +72,11 @@ class LiveTests(unittest.TestCase):
                 self.assertLess(song['reach'],.02)      # Metres between a hand and where it should be
                 self.assertLess(song['fastest'],7)      # Metres a second. Faster would be a jump.
                 self.assertGreater(song['shots'],3)
+                if d := song['drummed']:
+                    self.assertGreater(d['front'],.18)      # Hands before the body, not beside or behind it
+                    self.assertGreater(d['apart'],.05)      # and never crossed
+                    self.assertLess(d['turn'],3)            # Radians a second
+                    self.assertLess(d['miss'],1.1)          # Every stroke on its drum
                 # The first piece in each hall begins with the conductor walking on.
                 self.assertEqual(bool(song['walk']),name in OPENS)
                 if walk := song['walk']:

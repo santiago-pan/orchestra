@@ -28,6 +28,19 @@ const STICKS={Timpani:1,Glockenspiel:1,'Snare drum':1},CRASH={'Bass drum':1,Cymb
 // Where players look. Violins and cellos turn a little towards the audience.
 const LOOK=n=>/^(Viol|Cell)/.test(n)?[0,-1.6]:n==='Double bass'?[0,-.6]:[0,-1.2];
 
+// Which drum plays which pitch, from low to high. Notes that follow each other quickly are on drums side by side, and rare ones share a drum, which is tuned again.
+function sharing(line,pitches,n){
+  const quick=[];line.high.forEach((p,i)=>{if(i&&p!==line.high[i-1]&&line.start[i]-line.start[i-1]<1.5)quick.push([pitches.indexOf(line.high[i-1]),pitches.indexOf(p)])});
+  let best=pitches.map((_,i)=>Math.min(i,n-1)),least=1e9;
+  // Every way to cut the row of pitches into n groups
+  for(let cuts=0;cuts<1<<Math.max(0,pitches.length-1);cuts++){
+    const on=[0];for(let i=1;i<pitches.length;i++)on.push(on[i-1]+(cuts>>(i-1)&1));
+    if(on[on.length-1]!==Math.min(n,pitches.length)-1)continue;
+    const cost=quick.reduce((a,[p,q])=>a+[3,1,2.5][Math.abs(on[p]-on[q])],0);if(cost<least){least=cost;best=on}
+  }
+  return best;
+}
+
 class Player{
   constructor(house,name,x,y,line,desk,seed){
     const r=chance(seed*7919+13);for(let i=0;i<4;i++)r();
@@ -55,15 +68,18 @@ class Player{
   furnish(add){
     const {name,house,base}=this,at=(x,y,z,rx=0,ry=0)=>M().multiplyMatrices(base,pose([x,y,z],euler(rx,ry,0)));
     if(name==='Timpani'){
-      const pitches=[...new Set(this.line.high)].sort((a,b)=>a-b),n=clamp(pitches.length,2,house.timpani?.most||4);
-      this.drums=Array.from({length:n},(_,i)=>{const a=(n-1)/2*.98-i*.98,R=.37-.025*i;return{x:Math.sin(a)*.86,z:Math.cos(a)*.86-.06,R}});
-      this.drum=p=>this.drums[Math.min(n-1,Math.max(0,Math.floor(pitches.indexOf(p)*n/Math.max(1,pitches.length))))];
+      const pitches=[...new Set(this.line.high)].sort((a,b)=>a-b),n=clamp(pitches.length,2,house.timpani?.most||3),on=sharing(this.line,pitches,n);
+      // In an arc before the player. Three of them stand as close as they can, so that none is at the player's side.
+      const size=i=>.37-.025*i,step=i=>n>2?2*Math.asin((size(i)+size(i+1)+.03)/2/.86):.98,angles=[0];
+      for(let i=0;i<n-1;i++)angles.push(angles[i]-step(i));
+      this.drums=angles.map((v,i)=>{const a=v-angles[n-1]/2;return{x:Math.sin(a)*.86,z:Math.cos(a)*.86-(n>2?.10:.06),R:size(i)}});
+      this.drum=p=>this.drums[on[pitches.indexOf(p)]??0];
       this.drums.forEach((d,i)=>{for(const k of house.kettle(i,d.R))house.fix(add(k),at(d.x,.88,d.z))});
     }
     if(name==='Glockenspiel')house.fix(add(house.thing('bars',bars)),at(0,0,.42));
     if(name==='Snare drum')house.fix(add(house.thing('snare drum',snareDrum,'lacquer')),at(0,.90,.50,.10));
     if(STICKS[name]){
-      this.sticks=new Sticks(this.line,{Timpani:.62,'Snare drum':.4}[name]||9);
+      this.sticks=new Sticks(this.line,{Timpani:.62,'Snare drum':.4}[name]||9,this.drums?p=>this.drum(p).x:null);
       const k=name==='Snare drum'?house.thing('drumstick',drumstick):house.thing('mallet',mallet);this.beaters=[add(k),add(k)];
     }
     if(name==='Bass drum'){house.fix(add(house.thing('big drum',bigDrum,'lacquer')),at(.50,1.02,.32));this.beater=add(house.thing('beater',beater))}
@@ -93,12 +109,13 @@ class Player{
     let lean=.02+into+.035*push-.05*breath+(this.string?.stands?.17:0)+(STICKS[this.name]?.10:0),twist=sway*.8,roll=sway*(.6+force);
     const u=this.string&&line.bow.length?clamp(line.bowAt(t,i)+(this.phase-3.14)*.012,.05,.95):.4;
     if(this.string)twist+=(u-.5)*-.09*up;
-    const torso=M().multiplyMatrices(this.seat,pose([0,0,0],euler(lean,twist,roll)));
-    for(const k of this.chest)put(k,torso);if(this.stands)put(this.legs,this.seat);
+    const seat=this.drums?this.turned(t):this.seat,torso=M().multiplyMatrices(seat,pose([0,0,0],euler(lean,twist,roll)));
+    for(const k of this.chest)put(k,torso);if(this.stands)put(this.legs,seat);
     let nod=[.06+.05*push+.03*Math.sin(t*.5+phase),sway*2,0];
     if(this.string&&!this.string.low){const v=up;nod=[mix(.06,.12,v)+.03*push,mix(sway*3,.52,v),mix(0,-.13,v)]}
     else if(this.string)nod=[.14+.05*push,.10*up+sway*2,.06*up];
     else if(this.wind)nod=[mix(.05,0,up)*1+.02,mix(sway*3,0,up),0];
+    if(this.drums)nod[1]-=.4*this.facing;
     const head=M().multiplyMatrices(torso,pose(NECK,euler(...nod)));
     // Eyes on the music, and now and then on the conductor
     const lead=house.conductor,far=this.string?.low?.98:.80;
@@ -152,17 +169,42 @@ class Player{
       this.reach(arm,torso,point(I,x,y,z+pull2+tap).addScaledVector(p,-off),way(this.base,...elbow),p);
     });
   }
+  // Whoever plays the timpani turns to the drums of the next moment, no faster than a person would.
+  turned(t){
+    const way=p=>{const d=this.drum(p)||this.drums[0];return Math.atan2(d.x,d.z)},{all,tune}=this.sticks,since=Math.abs(t-(this.then??-9));
+    let sum=0,n=0;for(let i=last(all,t-.25)+1;i<all.length&&all[i]<t+.8;i++){sum+=way(tune[i]);n++}
+    const want=.85*(n?sum/n:way(this.sticks.now(t))),most=2.6*since;
+    this.facing=since>.5?want:this.facing+clamp((want-this.facing)*(1-Math.exp(-7*since)),-most,most);
+    return M().multiplyMatrices(this.seat,M().makeRotationY(this.facing));
+  }
   striking(t,torso){
+    if(this.drums)return this.drumming(t,torso);
     this.arms.forEach((arm,n)=>{
       const [h,p]=this.sticks.at(n,t),up=this.line.up(t),lift=mix(.10,h,up);
       let x,y,z;
-      if(this.name==='Timpani'){const d=this.drum(p)||this.drums[0];const r=Math.hypot(d.x,d.z);x=d.x*(1-.62*d.R/r)+arm.side*.06;z=d.z*(1-.62*d.R/r);y=.89}
-      else if(this.name==='Snare drum'){x=arm.side*.045;z=.50;y=.895}
+      if(this.name==='Snare drum'){x=arm.side*.045;z=.50;y=.895}
       else{const u=clamp((p-77)/32);x=.40-.8*u+arm.side*.02;z=.44;y=.915}
       const old=this['aim'+n]||(this['aim'+n]=[x,z]),k=Math.abs(t-(this.then??t))>.5?1:.28;old[0]+=(x-old[0])*k;old[1]+=(z-old[1])*k;
       const to=point(this.base,old[0],y+.02+.26*lift,old[1]),near=Math.hypot(old[0],old[1]),grip=point(this.base,old[0]*(1-.33/near)+arm.side*.05,y+.09+.13*lift,old[1]*(1-.33/near)-.02);
       const z1=to.sub(grip);const B=frame(grip,z1,V(0,1,0));this.house.troupe.put(this.beaters[n],B);
       this.reach(arm,torso,point(B,0,.032,0),way(this.base,arm.side,-.45,-.25),way(B,-arm.side*.25,-1,0));
+    });
+    this.then=t;
+  }
+  // Both sticks on the timpani. Everything is measured from the player as they stand turned, so that the hands stay in front and on their own sides.
+  drumming(t,torso){
+    const front=M().multiplyMatrices(this.base,M().makeRotationY(this.facing)),c=Math.cos(this.facing),s=Math.sin(this.facing);
+    this.arms.forEach((arm,n)=>{
+      const [h,p]=this.sticks.at(n,t),lift=mix(.10,h,this.line.up(t)),d=this.drum(p)||this.drums[0],r=1-.62*d.R/Math.hypot(d.x,d.z);
+      const aim=[d.x*r+arm.side*.07*c,d.z*r-arm.side*.07*s],old=this['aim'+n]||(this['aim'+n]=aim),since=Math.abs(t-(this.then??-9)),k=since>.5?1:1-Math.exp(-30*since);
+      old[0]+=(aim[0]-old[0])*k;old[1]+=(aim[1]-old[1])*k;
+      const x=old[0]*c-old[1]*s,z=old[0]*s+old[1]*c,near=Math.hypot(x,z),back=1-.33/near;
+      const grip=point(front,arm.side*Math.max(.04,arm.side*x*back+.05),.98+.13*lift,Math.max(.27,z*back-.02)),aimed=point(front,x,.91+.26*lift,z).sub(grip),far=aimed.length();
+      // For a drum further off, the hand goes along until the stick reaches it.
+      if(far>.345)grip.addScaledVector(aimed,1-.345/far);
+      const B=frame(grip,aimed,V(0,1,0));
+      this.house.troupe.put(this.beaters[n],B);
+      this.reach(arm,torso,point(B,0,.032,0),way(front,arm.side,-.7,-.25),way(B,-arm.side*.25,-1,0));
     });
     this.then=t;
   }

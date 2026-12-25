@@ -59,10 +59,15 @@ class Line{
   }
 }
 // Strikes for sticks, taking turns between the hands. A long note is a roll.
+// With several drums, side(pitch) says how far to the left a drum stands. The hand on that side goes there first, so that the arms do not cross.
 class Sticks{
-  constructor(line,roll=.62){
-    this.hands=[[],[]];this.pitch=[[],[]];let hand=0,before=-9;
-    const hit=(t,p)=>{if(t-before>1)hand=0;this.hands[hand].push(t);this.pitch[hand].push(p);hand=1-hand;before=t};
+  constructor(line,roll=.62,side=null){
+    this.hands=[[],[]];this.pitch=[[],[]];this.side=side;this.all=[];this.tune=[];let hand=0,before=-9,old=null;
+    const hit=(t,p)=>{
+      if(t-before>1)hand=0;
+      if(side&&old!==null&&t-before>.2&&side(p)!==side(old))hand=side(p)>side(old)?0:1;
+      this.hands[hand].push(t);this.pitch[hand].push(p);this.all.push(t);this.tune.push(p);hand=1-hand;before=t;old=p;
+    };
     line.start.forEach((a,i)=>{
       const long=line.end[i]-a;
       if(long<roll)return hit(a,line.high[i]);
@@ -72,8 +77,11 @@ class Sticks{
   // How high the stick is, and the pitch it is on its way to
   at(hand,t){
     const list=this.hands[hand],i=last(list,t),to=(list[i+1]??1e9)-t,since=i<0?1e9:t-list[i];
-    return[Math.min(clamp(to/.17)**.8,clamp(since/.15)**.6),this.pitch[hand][to<.3?i+1:Math.max(i,0)]??0];
+    const p=to<.3&&since>(this.side?.035:0)?this.pitch[hand][i+1]:this.side&&since>.2?this.now(t):this.pitch[hand][Math.max(i,0)];
+    return[Math.min(clamp(to/.17)**.8,clamp(since/.15)**.6),p??0];
   }
+  // The pitch both hands are at, or soon will be
+  now(t,soon=.35){const i=last(this.all,t);return this.tune[this.all[i+1]-t<soon||i<0?i+1:i]??this.tune[i]}
 }
 // The beat: where the right hand of the conductor is, in metres from between the shoulders
 class Baton{

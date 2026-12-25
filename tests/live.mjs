@@ -38,6 +38,23 @@ function squeezed(players){
   }
   return found;
 }
+// Whoever plays the timpani, over the minute with the most changes of drum: how far in front of the body the hands stay, how far they are from crossing,
+// how fast the player turns, and how far from the middle of the drum a stroke lands, in radii.
+function drummed(house){
+  const p=house.players.find(p=>p.drums);if(!p)return null;
+  const {all,tune}=p.sticks,moves=all.filter((t,i)=>i&&tune[i]!==tune[i-1]),put=house.troupe.put,sticks=[];let torso,front=9,apart=9,turn=0,miss=0,from=0,old=null;
+  all.forEach((t,i)=>{const n=s=>moves.filter(u=>u>=s&&u<s+60).length;if(i%10===0&&n(t)>n(from))from=t});
+  house.troupe.put=(k,m)=>{if(k===p.chest[0])torso=m.clone();const n=p.beaters.indexOf(k);if(n>=0)sticks[n]=m.clone()};
+  const hits=p.sticks.hands.map((h,n)=>h.map((t,i)=>[t,p.sticks.pitch[n][i]]));
+  for(let t=from-3;t<from+60;t+=1/60){
+    p.pose(t);if(t<from-1)continue;
+    const back=torso.clone().invert(),[a,b]=p.arms.map(({at:{elements:m}})=>new THREE.Vector3(...[12,13,14].map(i=>m[i]+m[i-8]*.33)).applyMatrix4(back));
+    front=Math.min(front,a.z,b.z);apart=Math.min(apart,a.x-b.x);
+    if(old!==null)turn=Math.max(turn,Math.abs(p.facing-old)*60);old=p.facing;
+    hits.forEach((h,n)=>h.forEach(([s,pitch])=>{if(Math.abs(s-p.late-t)>1/120)return;const d=p.drum(pitch),c=new THREE.Vector3(d.x,.88,d.z).applyMatrix4(p.base),e=new THREE.Vector3(0,0,.35).applyMatrix4(sticks[n]);miss=Math.max(miss,Math.hypot(e.x-c.x,e.z-c.z)/d.R)}));
+  }
+  house.troupe.put=put;return{front,apart,turn,miss,drums:p.drums.length};
+}
 // The way to the podium: on the platform, clear of everyone's chair, without a jump, and there at the end
 function walks({enters,house,seats,conductor=[0,-.35]}){
   if(!enters)return null;
@@ -70,6 +87,6 @@ for(const file of readdirSync(join(root,'library/songs')).sort()){
   }
   // A string bow must stay on the hair, and be at the string when a note begins.
   for(const p of house.players)for(const [a,b] of p.line.bow)if(a<.069||a>.931||b<.069||b>.931)early++;
-  found.songs[data.id]={squeezed:data.stage.house==='vienna'?squeezed(house.players):[],walk:walks(data.stage),off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
+  found.songs[data.id]={squeezed:data.stage.house==='vienna'?squeezed(house.players):[],walk:walks(data.stage),drummed:drummed(house),off:data.stage.seats.filter(s=>!onStage(s,PLANS[data.stage.house||'hall']())).map(s=>s[0]),seats:data.stage.seats.length,players:house.players.length,people:everyone.length,near,bad,fastest,offbow:early,up:Math.min(...house.players.flatMap(p=>p.line.start.slice(0,200).map(t=>p.line.up(t)))),reach:Math.max(...everyone.map(p=>p.stretch)),shots:kit.direct(desks.map(d=>({...d,seen:kit.known(d.name)})),length).length};
 }
 console.log(JSON.stringify(found));
