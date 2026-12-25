@@ -19,7 +19,7 @@
 
 [![The orchestra seen from the conductor's podium during the finale of Beethoven's Fifth, with the list of songs beside it](docs/images/hero.jpg)](https://orchestra.pancarneiro.com/)
 
-**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Mozart, Strauss, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
+**Orchestra** is a virtual symphony orchestra that plays Beethoven, Vivaldi, Mozart, Strauss, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Dvořák, Bizet and Purcell in your browser. No recording of an orchestra is used. The performance is built note by note from recordings of soloists and small string groups, following the score, and every player on the stage moves with the notes they play.
 
 <p align="center">
   <a href="https://orchestra.pancarneiro.com/"><img src="docs/images/playing.webp" width="800" alt="The first violins bowing together"></a>
@@ -70,7 +70,7 @@ In the **Philharmonie in Berlin** nobody sits opposite the orchestra, because ev
 
 [![The orchestra in the middle of white terraces full of people, under hanging clouds, with an open organ on the right](docs/images/berlin.jpg)](https://orchestra.pancarneiro.com/swan-lake)
 
-*Swan Lake* plays there, because Tchaikovsky [conducted the Berlin Philharmonic](https://www.berliner-philharmoniker.de/en/stories/tchaikovsky-and-the-berliner-philharmoniker/) in 1888. So does the third Brandenburg Concerto: the score that Bach sent to the Margrave of Brandenburg is [kept in Berlin](https://en.wikipedia.org/wiki/Brandenburg_Concertos). *Carmen* had a famous admirer in the city: Bismarck [said he had seen it 27 times](https://engelsbergideas.com/?p=13321). The prelude to *Carmen* opens the concert, and the gallop of *William Tell* ends it.
+*Swan Lake* plays there, because Tchaikovsky [conducted the Berlin Philharmonic](https://www.berliner-philharmoniker.de/en/stories/tchaikovsky-and-the-berliner-philharmoniker/) in 1888. So does the third Brandenburg Concerto: the score that Bach sent to the Margrave of Brandenburg is [kept in Berlin](https://en.wikipedia.org/wiki/Brandenburg_Concertos). *Carmen* had a famous admirer in the city: Bismarck [said he had seen it 27 times](https://engelsbergideas.com/?p=13321). The prelude to *Carmen* opens the concert. The gallop of *William Tell* leads to the last movement of Dvořák's symphony *From the New World*, which he wrote in America and which was [first printed in Berlin](https://imslp.org/wiki/Symphony_No.9,_Op.95_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)).
 
 The halls follow the size of the real ones, and have an echo that lasts as long as the one measured there with an audience, from the bass to the top. They are modelled on the halls and not recorded in them, and none of these houses has a part in it. [How they were made](docs/engine.md#the-concert-hall).
 
@@ -96,6 +96,7 @@ Three concerts, one in each hall, in the order they are played. The time of a fi
 | **Bach** | Brandenburg Concerto No. 3, first movement, complete, in [Berlin](#berlin-with-the-audience-all-around) | 23 | 5:53 |
 | **Tchaikovsky** | *Swan Lake*, the famous scene from Act II, complete, in [Berlin](#berlin-with-the-audience-all-around) | 70 | 2:47 |
 | **Rossini** | *William Tell*, the finale of the overture, complete, in [Berlin](#berlin-with-the-audience-all-around) | 71 | 3:28 |
+| **Dvořák** | Symphony No. 9, *From the New World*, last movement, complete, in [Berlin](#berlin-with-the-audience-all-around) | 69 | 11:46 |
 
 Every piece has its own address, such as [orchestra.pancarneiro.com/summer](https://orchestra.pancarneiro.com/summer). The address bar follows the song that is open.
 

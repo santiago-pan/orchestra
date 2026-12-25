@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import carmen, danube, fifth, grieg, king, mahler, mozart, summer as vivaldi, swan, tell
+from scores import carmen, danube, fifth, grieg, king, mahler, mozart, newworld, summer as vivaldi, swan, tell
 from scores.engraved import Piece
 from src.halls import HOUSES, USUAL
 from src.score import ROOT
@@ -132,14 +132,21 @@ def forty():
             (285,'Last whisper'),(293,'Last chords')],
         credits=mozart.CREDITS)
 
+def new_world():
+    return Piece('From the New World, last movement','Antonín Dvořák  /  Symphony No. 9  ·  Allegro con fuoco',newworld.score(),None,beat=1,clock=newworld.clock(),trill='written',
+        balance={'Horn':-5,'Timpani':-1.5,'Violins':8.5,'Violins II':5,'Cymbals':2},range=.85,leads=newworld.LEADS,
+        chapters=[(1,'Gathering speed'),(10,'The march'),(44,'Dance'),(64,'One cymbal stroke'),(66,'Clarinet'),(92,'Full orchestra'),(128,'Echoes'),(178,'Storm'),
+            (227,'Violins'),(267,'Horn alone'),(275,'All the themes'),(309,'Almost nothing'),(327,'Last march'),(348,'Last chord')],
+        credits=newworld.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
     'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop),
-    'adagietto':('Adagietto',adagietto),'blue-danube':('Blue-Danube',waltz),'mozart-40':('Mozart-40',forty),'beethoven-5':('Fifth',fifth.in_hall)}
+    'adagietto':('Adagietto',adagietto),'blue-danube':('Blue-Danube',waltz),'mozart-40':('Mozart-40',forty),'new-world':('New-World',new_world),'beethoven-5':('Fifth',fifth.in_hall)}
 
 # Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
 HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','blue-danube':'vienna','mozart-40':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam','beethoven-5':'amsterdam',
-    'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin'}
+    'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin','new-world':'berlin'}
 
 # The first piece in the programme of a hall, where the orchestra tunes and the conductor walks on. library.json has the order.
 OPENS = {'summer','morning-mood','carmen'}

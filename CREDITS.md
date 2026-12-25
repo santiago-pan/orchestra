@@ -111,6 +111,13 @@ Breitkopf & Härtel in 1880, IMSLP #492601, public domain. That file lists the c
 Its timing was measured from a recording by the Fulda Symphonic Orchestra under Simon Schindler, 2001. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Symphony_40_g-moll_-_1._Molto_allegro.ogg
 
+Antonín Dvořák • Symphony No. 9 in E minor, From the New World, Op. 95, last movement, typeset by Brandon Amaro, 2024, IMSLP #922878, public domain
+https://imslp.org/wiki/Symphony_No.9,_Op.95_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)
+Converted to scores/source/Dvorak_Op95_4.txt, and corrected from the first edition of the full score, N. Simrock, Berlin, 1894,
+IMSLP #405834, public domain. That file lists the changes.
+Its timing was measured from a recording published by Musopen, public domain. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg
+
 Johann Strauss II • An der schönen blauen Donau (The Blue Danube), Op. 314, written out here from the printed full score at IMSLP #13693, public domain
 https://imslp.org/wiki/The_Blue_Danube,_Op.314_(Strauss_Jr.,_Johann)
 Its timing was measured from two public domain recordings, by the Vienna Philharmonic under Josef Klein, 1925, and by the United States Marine Band.
