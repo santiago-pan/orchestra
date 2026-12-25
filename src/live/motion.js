@@ -60,18 +60,27 @@ class Line{
 }
 // Strikes for sticks, taking turns between the hands. A long note is a roll.
 // With several drums, side(pitch) says how far to the left a drum stands. The hand on that side goes there first, so that the arms do not cross.
+// If that hand would only just have struck, the other one takes that stroke, or a roll ends without it.
 class Sticks{
   constructor(line,roll=.62,side=null){
-    this.hands=[[],[]];this.pitch=[[],[]];this.side=side;this.all=[];this.tune=[];let hand=0,before=-9,old=null;
+    this.hands=[[],[]];this.pitch=[[],[]];this.side=side;this.all=[];this.tune=[];let hand=0,before=-9,old=null,rolled=false;
     const hit=(t,p)=>{
       if(t-before>1)hand=0;
-      if(side&&old!==null&&t-before>.2&&side(p)!==side(old))hand=side(p)>side(old)?0:1;
+      if(side&&old!==null&&side(p)!==side(old)){
+        const near=side(p)>side(old)?0:1;
+        if(t-before>.2)hand=near;
+        else if(hand!==near&&(rolled||t-(this.hands[1-near].at(-1)??-9)>.3)){
+          this.hands[near].pop();this.pitch[near].pop();hand=near;
+          if(rolled){this.all.pop();this.tune.pop()}else{this.hands[1-near].push(before);this.pitch[1-near].push(old)}
+        }
+      }
       this.hands[hand].push(t);this.pitch[hand].push(p);this.all.push(t);this.tune.push(p);hand=1-hand;before=t;old=p;
     };
     line.start.forEach((a,i)=>{
       const long=line.end[i]-a;
-      if(long<roll)return hit(a,line.high[i]);
+      if(long<roll){hit(a,line.high[i]);rolled=false;return}
       const n=Math.round(long*12);for(let k=0;k<n;k++)hit(a+k*long/n,line.high[i]);
+      rolled=true;
     });
   }
   // How high the stick is, and the pitch it is on its way to

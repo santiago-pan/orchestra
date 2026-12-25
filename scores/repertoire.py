@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from scores.common import publish
-from scores import carmen, danube, fifth, grieg, king, mahler, mozart, newworld, summer as vivaldi, swan, tell
+from scores import carmen, danube, fifth, grieg, king, mahler, mozart, newworld, summer as vivaldi, swan, tell, wedding
 from scores.engraved import Piece
 from src.halls import HOUSES, USUAL
 from src.score import ROOT
@@ -139,14 +139,21 @@ def new_world():
             (227,'Violins'),(267,'Horn alone'),(275,'All the themes'),(309,'Almost nothing'),(327,'Last march'),(348,'Last chord')],
         credits=newworld.CREDITS)
 
+def march():
+    return Piece('Wedding March','Felix Mendelssohn  /  A Midsummer Night’s Dream  ·  Op. 61',wedding.score(),None,beat=2,clock=wedding.clock(),route=wedding.ROUTE,trill='written',
+        balance={'Horn':-5,'Timpani':-1.5,'Violins':8.5,'Violins II':5,'Cymbals':2},range=.9,leads=wedding.LEADS,
+        chapters=[(1,'Trumpets'),(6,'The march'),(18,'Second strain'),(35,'Dance'),(51,'The march again'),(59,'Softly'),(67,'Low and tender'),(77,'Rising'),
+            (93,'Last return'),(109,'Racing strings'),(117,'Trumpets again'),(121,'Trills'),(137,'Last chords')],
+        credits=wedding.CREDITS)
+
 # id: (folder in previews, piece)
 PIECES = {'fate':('Fate',fate),'allegretto':('Allegretto',allegretto),'brahms-3':('Brahms-3',brahms),'brandenburg-3':('Brandenburg-3',brandenburg),'summer':('Summer',summer),
     'morning-mood':('Morning-Whole',morning),'mountain-king':('Mountain-King',mountain),'swan-lake':('Swan-Lake',lake),'carmen':('Carmen',bullring),'william-tell':('William-Tell',gallop),
-    'adagietto':('Adagietto',adagietto),'blue-danube':('Blue-Danube',waltz),'mozart-40':('Mozart-40',forty),'new-world':('New-World',new_world),'beethoven-5':('Fifth',fifth.in_hall)}
+    'adagietto':('Adagietto',adagietto),'blue-danube':('Blue-Danube',waltz),'mozart-40':('Mozart-40',forty),'new-world':('New-World',new_world),'wedding-march':('Wedding-March',march),'beethoven-5':('Fifth',fifth.in_hall)}
 
 # Pieces at home in one of the real halls of src/halls.py. The others play in the usual one.
 HOMES = {'brahms-3':'vienna','fate':'vienna','allegretto':'vienna','summer':'vienna','blue-danube':'vienna','mozart-40':'vienna','morning-mood':'amsterdam','mountain-king':'amsterdam','adagietto':'amsterdam','beethoven-5':'amsterdam',
-    'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin','new-world':'berlin'}
+    'swan-lake':'berlin','brandenburg-3':'berlin','carmen':'berlin','william-tell':'berlin','new-world':'berlin','wedding-march':'berlin'}
 
 # The first piece in the programme of a hall, where the orchestra tunes and the conductor walks on. library.json has the order.
 OPENS = {'summer','morning-mood','carmen'}

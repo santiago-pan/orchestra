@@ -118,6 +118,12 @@ IMSLP #405834, public domain. That file lists the changes.
 Its timing was measured from a recording published by Musopen, public domain. None of that sound is used.
 https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg
 
+Felix Mendelssohn Bartholdy • Hochzeitsmarsch (Wedding March) from A Midsummer Night's Dream, Op. 61, written out here from the printed full score,
+edited by Julius Rietz, Breitkopf & Härtel, Leipzig, IMSLP #86146, public domain
+https://imslp.org/wiki/Ein_Sommernachtstraum,_Op.61_(Mendelssohn,_Felix)
+Its timing was measured from a recording in the European Archive, public domain. None of that sound is used.
+https://commons.wikimedia.org/wiki/File:A_Midsummer_Night%27s_Dream_Op._61_Wedding_March_(Mendelssohn)_European_Archive.ogg
+
 Johann Strauss II • An der schönen blauen Donau (The Blue Danube), Op. 314, written out here from the printed full score at IMSLP #13693, public domain
 https://imslp.org/wiki/The_Blue_Danube,_Op.314_(Strauss_Jr.,_Johann)
 Its timing was measured from two public domain recordings, by the Vienna Philharmonic under Josef Klein, 1925, and by the United States Marine Band.

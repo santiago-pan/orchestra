@@ -11,7 +11,7 @@ import sys
 from src.score import ROOT
 
 SITE = 'https://orchestra.pancarneiro.com/'
-ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Mozart, Strauss, Rossini, Brahms, Bach, Mahler, Grieg, Tchaikovsky, Dvořák, Bizet and Purcell. Choose your seat, or stand among the players.'
+ABOUT = 'Sit in a concert hall and hear a virtual orchestra play Beethoven, Vivaldi, Mozart, Strauss, Rossini, Brahms, Bach, Mendelssohn, Mahler, Grieg, Tchaikovsky, Dvořák, Bizet and Purcell. Choose your seat, or stand among the players.'
 TITLE = 'Orchestra: classical music in 3D concert halls'
 OUT = ROOT/'dist'
 
